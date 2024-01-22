@@ -1,0 +1,39 @@
+{
+  "dockerComposeFile": "../ContainerCompose.yaml",
+  "service": "development",
+  "remoteUser": "root",
+  "workspaceFolder": "/root/sc2006_project",
+  "customizations": {
+    "vscode": {
+      "settings": { 
+				"mssql.connections": [
+					{
+						"server": "localhost,1433",
+						"database": "",
+						"authenticationType": "SqlLogin",
+						"user": "SA",
+						"password": "SC2006_Project",
+						"emptyPasswordInput": false,
+						"savePassword": false,
+						"profileName": "mssql-container"
+					}
+				],
+				"sqlDatabaseProjects.dotnetSDK Location": "/usr/bin/"
+			},
+      "extensions": [
+        "visualstudioexptteam.vscodeintellicode",
+        "yzhang.markdown-all-in-one", // MarkDown
+        "Atlassian.atlascode", // Project Management
+        "vscjava.vscode-java-debug", // Java related
+        "vscjava.vscode-java-pack",
+        "redhat.java",
+        "vscjava.vscode-maven",
+        "vscjava.vscode-java-dependency",
+        "vscjava.vscode-java-test",
+        "ms-mssql.mssql", // MS SQL
+        "bigmodelingtools.umldiagram", // UML
+        "BIGModelingTools.erdiagram" // Entity Relation diagram
+      ]
+    }
+  }
+}
