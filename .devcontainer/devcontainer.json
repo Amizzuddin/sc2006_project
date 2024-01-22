@@ -32,7 +32,8 @@
         "vscjava.vscode-java-test",
         "ms-mssql.mssql", // MS SQL
         "bigmodelingtools.umldiagram", // UML
-        "BIGModelingTools.erdiagram" // Entity Relation diagram
+        "BIGModelingTools.erdiagram", // Entity Relation diagram
+        "tomoki1207.pdf" //pdf reader
       ]
     }
   }
