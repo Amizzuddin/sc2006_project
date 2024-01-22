@@ -12,7 +12,7 @@
 						"database": "",
 						"authenticationType": "SqlLogin",
 						"user": "SA",
-						"password": "SC2006_Project",
+						"password": "Sc2006_Project",
 						"emptyPasswordInput": false,
 						"savePassword": false,
 						"profileName": "mssql-container"

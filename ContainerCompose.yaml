@@ -5,11 +5,19 @@ services:
     container_name: sc2006_project
     image: sc2006_project:latest
     working_dir: /root/sc2006_project/
-    network_mode: "host"
+    # network_mode: "host"
+    hostname: sql1
     privileged: true
+    stdin_open: true
     ipc: host
+    security_opt:
+      - seccomp:unconfined
+    cap_add:
+      - ALL
     environment:
       DISPLAY: $DISPLAY
+    ports:
+      - "1433:1433"
     volumes:
       - $HOME/.ssh:/root/.ssh
       - $HOME/.gitconfig:/etc/.gitconfig
