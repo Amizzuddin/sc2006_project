@@ -8,14 +8,17 @@
       "settings": { 
 				"mssql.connections": [
 					{
-						"server": "localhost,1433",
+						"server": "localhost",
 						"database": "",
 						"authenticationType": "SqlLogin",
 						"user": "SA",
 						"password": "Sc2006_Project",
 						"emptyPasswordInput": false,
-						"savePassword": false,
-						"profileName": "mssql-container"
+						"savePassword": true,
+						"profileName": "mssql-container",
+            "options": {
+              "trustServerCertificate": true
+            }
 					}
 				],
 				"sqlDatabaseProjects.dotnetSDK Location": "/usr/bin/"
