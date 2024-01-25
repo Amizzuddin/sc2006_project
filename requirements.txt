@@ -1,0 +1,7 @@
+numba
+cuda-python
+typing
+pyyaml
+yamldataclassconfig
+black
+Flask
