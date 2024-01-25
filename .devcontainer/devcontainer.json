@@ -27,16 +27,10 @@
         "visualstudioexptteam.vscodeintellicode",
         "yzhang.markdown-all-in-one", // MarkDown
         "Atlassian.atlascode", // Project Management
-        "vscjava.vscode-java-debug", // Java related
-        "vscjava.vscode-java-pack",
-        "redhat.java",
-        "vscjava.vscode-maven",
-        "vscjava.vscode-java-dependency",
-        "vscjava.vscode-java-test",
-        "ms-mssql.mssql", // MS SQL
         "bigmodelingtools.umldiagram", // UML
         "BIGModelingTools.erdiagram", // Entity Relation diagram
-        "tomoki1207.pdf" //pdf reader
+        "tomoki1207.pdf", //pdf reader
+        "ms-python.python"
       ]
     }
   }
