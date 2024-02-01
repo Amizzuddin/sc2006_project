@@ -12,6 +12,7 @@ Software Engineering
       - [Pull Request](#pull-request)
       - [Rebase](#rebase)
       - [Other Notes](#other-notes)
+    - [Linking Commits to JIRA](#linking-commits-to-jira)
 
 ## Getting Started
 
@@ -89,3 +90,7 @@ ALWAY REBASE your working branch if there is ANY branch merge with origin/main b
 
 #### Other Notes
 If you have any problems with github, Dont hesistate to contact me. make a habbit to do small commit and push cause this will keep a record of your changes on server which is safer than placing them on your local machine. Once your code lost there is no way to retrieve it if you leave it on local machine
+
+
+### Linking Commits to JIRA
+
