@@ -13,6 +13,7 @@
         "BIGModelingTools.erdiagram", // Entity Relation diagram
         "tomoki1207.pdf", //pdf reader
         "ms-python.python",
+        "ms-python.flake8",
         "atlassian.atlascode" // JIRA Related
       ]
     }
