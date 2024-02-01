@@ -5,3 +5,4 @@ pyyaml
 yamldataclassconfig
 black
 Flask
+pandas
