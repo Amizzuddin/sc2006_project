@@ -12,7 +12,8 @@
         "bigmodelingtools.umldiagram", // UML
         "BIGModelingTools.erdiagram", // Entity Relation diagram
         "tomoki1207.pdf", //pdf reader
-        "ms-python.python"
+        "ms-python.python",
+        "atlassian.atlascode" // JIRA Related
       ]
     }
   }
