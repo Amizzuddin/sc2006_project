@@ -14,7 +14,8 @@
         "tomoki1207.pdf", //pdf reader
         "ms-python.python",
         "ms-python.flake8",
-        "atlassian.atlascode" // JIRA Related
+        "atlassian.atlascode", // JIRA Related
+        "hediet.vscode-drawio" //drawio
       ]
     }
   }
