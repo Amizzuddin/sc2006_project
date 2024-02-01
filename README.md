@@ -9,6 +9,9 @@ Software Engineering
     - [Github](#github)
       - [Create New Branch](#create-new-branch)
       - [Commit and Push (Sync)](#commit-and-push-sync)
+        - [Linking Commits to JIRA via smart commit](#linking-commits-to-jira-via-smart-commit)
+        - [Demo on Smart Commit](#demo-on-smart-commit)
+        - [Commit practices](#commit-practices)
       - [Pull Request](#pull-request)
       - [Rebase](#rebase)
       - [Other Notes](#other-notes)
@@ -54,9 +57,11 @@ Once you have the step [above](#prerequisites), you will need to do the followin
    you should have the following printout:
    ```
    REPOSITORY                       TAG           IMAGE ID       CREATED        SIZE
-    sc2006_project                   latest        2fc2cb0d7727   2 days ago     2.45GB
-    mcr.microsoft.com/mssql/server   2022-latest   ffdd6981a89e   2 months ago   1.58GB
+   sc2006_project                   latest        633becd50066   7 days ago     576MB
+   sc2006_project_dev               latest        66863a2e457c   7 days ago     647MB
+   mcr.microsoft.com/mssql/server   2022-latest   ffdd6981a89e   2 months ago   1.58GB
    ```
+   **NOTE**: Running this script will build both Development and Production image. I understand it is not a smart way to build both image when Production is not ready but let it be this way for now.
    REMARKS: If you have issue and not sure how to go about, DO NOT HESITATE to contact me. Please do it over teams cause I can at least see your screen
 10. Run VSCode by the following command:
    ```
@@ -76,7 +81,17 @@ The practice for creating new branch is based on your name. DO NOT USE MAIN BRAN
 ![Git Create Branch Guide](/media/GitCreateNewBranchGuide.gif)
 
 #### Commit and Push (Sync)
-The practice for GIT commit is to put meaningful message so its easier for you to track the history
+
+##### Linking Commits to JIRA via smart commit
+
+Smart commit only requires you to identify the JIRA task you are currently working. You can either view your task via [webpage](https://amiz0001.atlassian.net/jira/software/projects/SWENG/boards/1/backlog) or from JIRA VSCode extension as per below screenshot:
+![JIRA VSCode Extension View](/media/JiraVSCodeExtensionView.png)
+
+##### Demo on Smart Commit
+![Smart Commit Demo](/media/SmartCommitGuide.gif)
+
+##### Commit practices
+The practice for GIT commit is to put meaningful message so its easier for you to track the history. Here are some addition guide regarding Git commits
 ![Git Commit guide](/media/GitCommitGuide.gif)
 
 #### Pull Request
@@ -89,3 +104,6 @@ ALWAY REBASE your working branch if there is ANY branch merge with origin/main b
 
 #### Other Notes
 If you have any problems with github, Dont hesistate to contact me. make a habbit to do small commit and push cause this will keep a record of your changes on server which is safer than placing them on your local machine. Once your code lost there is no way to retrieve it if you leave it on local machine
+
+
+
