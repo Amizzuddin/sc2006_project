@@ -12,7 +12,8 @@ Software Engineering
       - [Pull Request](#pull-request)
       - [Rebase](#rebase)
       - [Other Notes](#other-notes)
-    - [Linking Commits to JIRA](#linking-commits-to-jira)
+    - [Linking Commits to JIRA via smart commit](#linking-commits-to-jira-via-smart-commit)
+      - [Demo on Smart Commit](#demo-on-smart-commit)
 
 ## Getting Started
 
@@ -80,6 +81,8 @@ The practice for creating new branch is based on your name. DO NOT USE MAIN BRAN
 The practice for GIT commit is to put meaningful message so its easier for you to track the history
 ![Git Commit guide](/media/GitCommitGuide.gif)
 
+**NOTE**: You will need to commit according to your JIRA ticket. For more information please refer to [JIRA smart commits](#linking-commits-to-jira-via-smart-commit)
+
 #### Pull Request
 When your changes are updated, raise a PR to merge into the `origin/main` branch
 ![Git Pull Request Guide](/media/GitPullRequestGuide.gif)
@@ -92,6 +95,10 @@ ALWAY REBASE your working branch if there is ANY branch merge with origin/main b
 If you have any problems with github, Dont hesistate to contact me. make a habbit to do small commit and push cause this will keep a record of your changes on server which is safer than placing them on your local machine. Once your code lost there is no way to retrieve it if you leave it on local machine
 
 
-### Linking Commits to JIRA
+### Linking Commits to JIRA via smart commit
 
-Test
+Smart commit only requires you to identify the JIRA task you are currently working. You can either view your task via [webpage](https://amiz0001.atlassian.net/jira/software/projects/SWENG/boards/1/backlog) or from JIRA VSCode extension as per below screenshot:
+![JIRA VSCode Extension View](/media/JiraVSCodeExtensionView.png)
+
+#### Demo on Smart Commit
+![Smart Commit Demo]
