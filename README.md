@@ -57,9 +57,11 @@ Once you have the step [above](#prerequisites), you will need to do the followin
    you should have the following printout:
    ```
    REPOSITORY                       TAG           IMAGE ID       CREATED        SIZE
-    sc2006_project                   latest        2fc2cb0d7727   2 days ago     2.45GB
-    mcr.microsoft.com/mssql/server   2022-latest   ffdd6981a89e   2 months ago   1.58GB
+   sc2006_project                   latest        633becd50066   7 days ago     576MB
+   sc2006_project_dev               latest        66863a2e457c   7 days ago     647MB
+   mcr.microsoft.com/mssql/server   2022-latest   ffdd6981a89e   2 months ago   1.58GB
    ```
+   **NOTE**: Running this script will build both Development and Production image. I understand it is not a smart way to build both image when Production is not ready but let it be this way for now.
    REMARKS: If you have issue and not sure how to go about, DO NOT HESITATE to contact me. Please do it over teams cause I can at least see your screen
 10. Run VSCode by the following command:
    ```
