@@ -5,6 +5,13 @@ Software Engineering
   - [Getting Started](#getting-started)
     - [Prerequisites](#prerequisites)
     - [Getting things running](#getting-things-running)
+  - [Guides](#guides)
+    - [Github](#github)
+      - [Create New Branch](#create-new-branch)
+      - [Commit and Push (Sync)](#commit-and-push-sync)
+      - [Pull Request](#pull-request)
+      - [Rebase](#rebase)
+      - [Other Notes](#other-notes)
 
 ## Getting Started
 
@@ -59,3 +66,26 @@ Once you have the step [above](#prerequisites), you will need to do the followin
    ![Devcontainer Guide](/media/DevcontainerGuide.gif)
 12. You should be good for develoment now
 
+## Guides
+
+### Github
+Some of you may not be familiar with Github, I have include images on how to get you get up and running.
+
+#### Create New Branch
+The practice for creating new branch is based on your name. DO NOT USE MAIN BRANCH FOR YOUR DEVELOPMENT!!! This is because its easier to backtrack for any problems with newly merge changes. Remember we do not do any CI/CD. Meaning the only way to tell is merge is good is to manually run the program
+![Git Create Branch Guide](/media/GitCreateNewBranchGuide.gif)
+
+#### Commit and Push (Sync)
+The practice for GIT commit is to put meaningful message so its easier for you to track the history
+![Git Commit guide](/media/GitCommitGuide.gif)
+
+#### Pull Request
+When your changes are updated, raise a PR to merge into the `origin/main` branch
+![Git Pull Request Guide](/media/GitPullRequestGuide.gif)
+
+#### Rebase
+ALWAY REBASE your working branch if there is ANY branch merge with origin/main branch. This way, your code is always to date with origin/main. At the same time, changes made by other developer does not reflect on your branch when you raise a PR
+![Git Rebase Guide](/media/GitRebaseGuide.gif)
+
+#### Other Notes
+If you have any problems with github, Dont hesistate to contact me. make a habbit to do small commit and push cause this will keep a record of your changes on server which is safer than placing them on your local machine. Once your code lost there is no way to retrieve it if you leave it on local machine
