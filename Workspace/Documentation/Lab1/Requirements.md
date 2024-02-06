@@ -18,6 +18,14 @@
     - [7. Wishlist Page](#7-wishlist-page)
   - [Non-functional Requirements](#non-functional-requirements)
   - [Data Dictionary](#data-dictionary)
+  - [Use Case Model](#use-case-model)
+  - [UI Mockups](#ui-mockups)
+    - [Homepage](#homepage)
+    - [Browse](#browse)
+      - [Search Page (By HDB Type)](#search-page-by-hdb-type)
+      - [Search Page (By HDB Price)](#search-page-by-hdb-price)
+      - [Search Result (By HDB Type)](#search-result-by-hdb-type)
+      - [Search Selection (By HDB Type)](#search-selection-by-hdb-type)
 
 <!-- /code_chunk_output -->
 
@@ -75,6 +83,8 @@ The target users include:
 4) The system is required to display the desired search results in 15-20 seconds
 5) User should not take more than 10 minutes to create an new account
 
+<!-- pagebreak -->
+
 ## Data Dictionary
 
 |   |   |
@@ -83,3 +93,29 @@ The target users include:
 |Date Created|6th February 2024|
 |User Account|   |
 |Database|   |
+
+<!-- pagebreak -->
+
+## Use Case Model
+
+To be Added
+
+<!-- pagebreak -->
+
+## UI Mockups
+
+### Homepage
+![homePage](/Workspace/Documentation/Lab1/mockups/Homepage.png)
+
+### Browse
+#### Search Page (By HDB Type)
+![SearchPage](/Workspace/Documentation/Lab1/mockups/Search%20Page.png)
+
+#### Search Page (By HDB Price)
+![SearchPage](/Workspace/Documentation/Lab1/mockups/Price%20Page.png)
+
+#### Search Result (By HDB Type)
+![SearchResult](/Workspace/Documentation/Lab1/mockups/Results%20Page.png)
+
+#### Search Selection (By HDB Type)
+![SearchResult](/Workspace/Documentation/Lab1/mockups/House%20Details%20Page.png)
