@@ -4,9 +4,10 @@ ARG ROOT_DIRECTORY=/root
 ############################################### BASE IMAGE ###############################################
 FROM ubuntu:22.04 as base
 
-# ARG DEBIAN_FRONTEND=noninteractive
+ARG DEBIAN_FRONTEND=noninteractive
 
 SHELL ["/bin/bash", "-c"]
+# ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Using RUN cache to speed up and prevent fetch all of your packages from the internet each time
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
@@ -19,6 +20,23 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     apt-get install -y --no-install-recommends \
     python3-dev \
     python3-pip
+
+# Common packages required by application
+RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+    --mount=target=/var/cache/apt,type=cache,id=apt \
+    apt-get install -y \
+    wget \
+    gpg \
+    python-landslide
+
+RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmour -o /usr/share/keyrings/chrome-keyring.gpg 
+
+RUN sh -c 'echo "deb [arch=amd64 signed-by=/usr/share/keyrings/chrome-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list' 
+
+RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+    --mount=target=/var/cache/apt,type=cache,id=apt \
+    apt-get update && apt-get install -y --no-install-recommends \
+    google-chrome-stable 
 
 # install python packages required by application
 COPY requirements.txt .

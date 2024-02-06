@@ -7,7 +7,6 @@
     "vscode": {
       "extensions": [
         "visualstudioexptteam.vscodeintellicode",
-        "yzhang.markdown-all-in-one", // MarkDown
         "Atlassian.atlascode", // Project Management
         "bigmodelingtools.umldiagram", // UML
         "BIGModelingTools.erdiagram", // Entity Relation diagram
@@ -15,7 +14,9 @@
         "ms-python.python",
         "ms-python.flake8",
         "atlassian.atlascode", // JIRA Related
-        "hediet.vscode-drawio" //drawio
+        "hediet.vscode-drawio", //drawio
+        "pairprog.ui-sketcher", // UI mockup
+        "shd101wyy.markdown-preview-enhanced"
       ]
     }
   }
