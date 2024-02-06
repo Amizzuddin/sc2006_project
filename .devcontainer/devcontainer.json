@@ -16,10 +16,6 @@
         "atlassian.atlascode", // JIRA Related
         "hediet.vscode-drawio", //drawio
         "pairprog.ui-sketcher", // UI mockup
-        // "yzhang.markdown-all-in-one", // MarkDown
-        // "cweijan.vscode-office", // MS office viewer
-        // "toramameseven.markdown-docx", // Markdown to Docx
-        // "yzane.markdown-pdf", // Markdown to PDF
         "shd101wyy.markdown-preview-enhanced"
       ]
     }
