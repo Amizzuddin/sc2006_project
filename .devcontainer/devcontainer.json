@@ -15,7 +15,11 @@
         "ms-python.python",
         "ms-python.flake8",
         "atlassian.atlascode", // JIRA Related
-        "hediet.vscode-drawio" //drawio
+        "hediet.vscode-drawio", //drawio
+        "pairprog.ui-sketcher", // UI mockup
+        "cweijan.vscode-office", // MS office viewer
+        "toramameseven.markdown-docx", // Markdown to Docx
+        "yzane.markdown-pdf" // Markdown to PDF
       ]
     }
   }
