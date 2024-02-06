@@ -20,8 +20,8 @@ services:
       - $HOME/.gitconfig:/etc/.gitconfig
       - .:/root/sc2006_project/
   
-  production:
-    container_name: sc2006_project
-    image: sc2006_project:latest
+  # production:
+  #   container_name: sc2006_project
+  #   image: sc2006_project:latest
     #command
 
