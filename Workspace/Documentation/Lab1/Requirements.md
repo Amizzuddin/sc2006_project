@@ -20,12 +20,17 @@
   - [Data Dictionary](#data-dictionary)
   - [Use Case Model](#use-case-model)
   - [UI Mockups](#ui-mockups)
-    - [Homepage](#homepage)
-    - [Browse](#browse)
-      - [Search Page (By HDB Type)](#search-page-by-hdb-type)
-      - [Search Page (By HDB Price)](#search-page-by-hdb-price)
-      - [Search Result (By HDB Type)](#search-result-by-hdb-type)
-      - [Search Selection (By HDB Type)](#search-selection-by-hdb-type)
+    - [Homepage](#uhomepageu)
+    - [Browse Page](#ubrowse-pageu)
+      - [Filter by Type](#filter-by-type)
+      - [Filter by Price](#filter-by-price)
+      - [Filter by Area](#filter-by-area)
+    - [Search Result](#usearch-resultu)
+        - [Result By Type/Area](#result-by-typearea)
+        - [Result By Price](#result-by-price)
+    - [Selection](#uselectionu)
+        - [Selection by Type/Area](#selection-by-typearea)
+        - [Selection by Price](#selection-by-price)
 
 <!-- /code_chunk_output -->
 
@@ -87,12 +92,12 @@ The target users include:
 
 ## Data Dictionary
 
-|   |   |
-|---|---|
-|Created by|Teng Fanru|
-|Date Created|6th February 2024|
-|User Account|   |
-|Database|   |
+|              |                   |
+| ------------ | ----------------- |
+| Created by   | Teng Fanru        |
+| Date Created | 6th February 2024 |
+| User Account |                   |
+| Database     |                   |
 
 <!-- pagebreak -->
 
@@ -104,18 +109,35 @@ To be Added
 
 ## UI Mockups
 
-### Homepage
+### <u>Homepage</u>
 ![homePage](/Workspace/Documentation/Lab1/mockups/Homepage.png)
 
-### Browse
-#### Search Page (By HDB Type)
-![SearchPage](/Workspace/Documentation/Lab1/mockups/Search%20Page.png)
+### <u>Browse Page</u>
+![SearchPage](/Workspace/Documentation/Lab1/mockups/SearchPage.png)
 
-#### Search Page (By HDB Price)
-![SearchPage](/Workspace/Documentation/Lab1/mockups/Price%20Page.png)
+#### Filter by Type
+![SearchByType](/Workspace/Documentation/Lab1/mockups/FilterByType.png)
 
-#### Search Result (By HDB Type)
-![SearchResult](/Workspace/Documentation/Lab1/mockups/Results%20Page.png)
+#### Filter by Price
+![SearchByPrice](/Workspace/Documentation/Lab1/mockups/PricePage.png)
 
-#### Search Selection (By HDB Type)
-![SearchResult](/Workspace/Documentation/Lab1/mockups/House%20Details%20Page.png)
+#### Filter by Area
+![SearchByArea](/Workspace/Documentation/Lab1/mockups/FilterByArea.png)
+
+### <u>Search Result</u>
+
+##### Result By Type/Area
+![SearchTypeResult](/Workspace/Documentation/Lab1/mockups/ResultsByTypePage.png)
+
+##### Result By Price
+![SearchPriceResult](/Workspace/Documentation/Lab1/mockups/ResultsByPricePage.png)
+
+### <u>Selection</u>
+
+##### Selection by Type/Area
+![SearchTypeOrAreaSelection](/Workspace/Documentation/Lab1/mockups/HouseDetailsByTypePage.png)
+
+##### Selection by Price
+![SearchPriceSelection](/Workspace/Documentation/Lab1/mockups/HouseDetailsByPricePage.png)
+
+
