@@ -17,7 +17,8 @@
         "hediet.vscode-drawio", //drawio
         "pairprog.ui-sketcher", // UI mockup
         "shd101wyy.markdown-preview-enhanced", // Markdown Editor and PDF generator
-        "TakumiI.markdowntable" // Markdown Table Formatter
+        "TakumiI.markdowntable", // Markdown Table Formatter
+        "GrapeCity.gc-excelviewer" // Excel/CSVC viewer
       ]
     }
   }
