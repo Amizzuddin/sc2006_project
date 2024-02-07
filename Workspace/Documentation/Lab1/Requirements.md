@@ -26,14 +26,15 @@
       - [Filter by Price](#filter-by-price)
       - [Filter by Area](#filter-by-area)
     - [Search Result](#usearch-resultu)
-        - [Result By Type/Area](#result-by-typearea)
-        - [Result By Price](#result-by-price)
+      - [Result By Type/Area](#result-by-typearea)
+      - [Result By Price](#result-by-price)
     - [Selection](#uselectionu)
-        - [Selection by Type/Area](#selection-by-typearea)
-        - [Selection by Price](#selection-by-price)
+      - [Selection by Type/Area](#selection-by-typearea)
+      - [Selection by Price](#selection-by-price)
 
 <!-- /code_chunk_output -->
 
+<!-- pagebreak -->
 
 ## Problem Description
 Housing is essential for everyone, especially in Singapore, a popular destination for foreigners working or studying. Foreign students require rental accommodation, while workers may choose to rent or, in some cases, purchase a resale house if their families relocate with them. Additionally, locals, including young couples not eligible for buying BTO houses, also seek resale options.
@@ -47,6 +48,7 @@ The target users include:
 • Foreign students studying in Singapore.
 • Foreign workers employed in Singapore.
 
+<!-- pagebreak -->
 
 ## Functional Requirements
 
@@ -92,12 +94,22 @@ The target users include:
 
 ## Data Dictionary
 
-|              |                   |
-| ------------ | ----------------- |
-| Created by   | Teng Fanru        |
-| Date Created | 6th February 2024 |
-| User Account |                   |
-| Database     |                   |
+|                                   |                                                                                                                                              |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Created by                        | Teng Fanru                                                                                                                                   |
+| Date Created                      | 6th February 2024                                                                                                                            |
+| User Account                      | Users can access their accounts by inputting their password                                                                                  |
+| Database                          | A spreadsheet that includes users’ account information, such as usernames, registered email addresses, passwords and wishlist items          |
+| Wishlist                          | A list where users can add properties to save them for future reference                                                                      |
+| Application Programming Interface | An API acts as a bridge between the frontend and backend, enabling communication and data exchange                                           |
+| Property Price                    | A column under the ‘For rent” item displays the rental price, while another column under the ‘For sale” item shows the price of the property |
+| Location of Amenities             | The distances between the property and nearby schools/hospitals/supermarkets/MRT stations/bus stations                                       |
+| Amenities Catergories             | schools/hospitals/supermarkets/MRT stations/bus stations                                                                                     |
+| Floor size                        | A column that lists out all properties’ floor size                                                                                           |
+| Types of flat                     | A column that lists the types of flats, such as 2-room, 3-room, and 5-room, etc                                                              |
+| Furnishing conditions             | A column that lists out whether the property is fully furnished or partially furnished                                                       |
+| Types of tenure                   | A column that lists the types of property tenure, such as freehold, leasehold, and landed property, etc                                      |
+
 
 <!-- pagebreak -->
 
@@ -126,18 +138,18 @@ To be Added
 
 ### <u>Search Result</u>
 
-##### Result By Type/Area
+#### Result By Type/Area
 ![SearchTypeResult](/Workspace/Documentation/Lab1/mockups/ResultsByTypePage.png)
 
-##### Result By Price
+#### Result By Price
 ![SearchPriceResult](/Workspace/Documentation/Lab1/mockups/ResultsByPricePage.png)
 
 ### <u>Selection</u>
 
-##### Selection by Type/Area
+#### Selection by Type/Area
 ![SearchTypeOrAreaSelection](/Workspace/Documentation/Lab1/mockups/HouseDetailsByTypePage.png)
 
-##### Selection by Price
+#### Selection by Price
 ![SearchPriceSelection](/Workspace/Documentation/Lab1/mockups/HouseDetailsByPricePage.png)
 
 
