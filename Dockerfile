@@ -58,9 +58,21 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     ssh
 
 # SC2006 Development related (including extension)
-# RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
-#     --mount=target=/var/cache/apt,type=cache,id=apt \
-#     apt-get install -y --no-install-recommends 
+RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+    --mount=target=/var/cache/apt,type=cache,id=apt \
+    apt-get install -y --no-install-recommends \
+    default-jre \
+    default-jdk \
+    curl
+
+# Import Yarn GPG key
+RUN curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor -o /usr/share/keyrings/yarn.gpg
+
+# Configure Yarn repository
+RUN echo "deb [signed-by=/usr/share/keyrings/yarn.gpg] https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list
+
+# Update APT and install Yarn
+RUN apt-get update && apt-get install -y --no-install-recommends yarn
 
 # Set this for docker devcontainer mounting source code folder from host
 # otherwise there is warning dubious ownership
