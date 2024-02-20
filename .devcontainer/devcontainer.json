@@ -10,6 +10,7 @@
         "Atlassian.atlascode", // Project Management
         "bigmodelingtools.umldiagram", // UML
         "BIGModelingTools.erdiagram", // Entity Relation diagram
+        "donjayamanne.githistory", // git history
         "tomoki1207.pdf", //pdf reader
         "ms-python.python",
         "ms-python.flake8",
