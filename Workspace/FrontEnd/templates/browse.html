@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet">
+    <title>Group5</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js">
+    </script>
+
+    <style>
+        .range-cust::-webkit-slider-thumb {
+            background: #86654B;
+        }
+
+        .range-cust::-moz-range-thumb {
+            background: #86654B;
+        }
+
+        .range-cust::-ms-thumb {
+            background: #86654B;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+         $(document).ready(function () {
+            $("#calculate").on('click', function(){
+               $('#buttons').css('display', 'none');
+               $('#result').css('display', 'block');
+               $('#buttonTrack').css('display', 'block');
+             });
+
+             $("#track").on('click', function(){
+               $('#buttons').css('display', 'block');
+               $('#result').css('display', 'none');
+               $('#buttonTrack').css('display', 'none');
+             });
+         }); 
+    </script>
+
+    <nav class="navbar navbar-expand-sm border-bottom border-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="{{ url_for('static', filename='real-estate.png') }}" style="width: 10%;">
+            </a>
+            <ul class="navbar-nav">
+                <li class="nav-item active">
+                    <b> <a class="nav-link" href="{{ url_for('home_page') }}">HOME</a> </b>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('browse_page') }}" style="color:#86654B;">BROWSE</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div style="height: 200px; background: #e4d8ce;">
+
+        <div style="position: relative; left: 105px; top: 25px;">
+            <h1> HDB Value tool </h1>
+            <p> Get an instant and accurate estimate of your home's value or any other property you're looking to
+                purchase.
+            </p>
+        </div>
+    </div>
+
+    <div class="container shadow p-3 mb-5 bg-white rounded"
+        style="width: 55%; position: relative; bottom: 65px; right: 270px;">
+        <form>
+            <div class="mb-3 row w-75 p-3">
+                <label for="rangeSlider" class="col-sm-4 col-form-label w-40">Remaining Lease:</label>
+                <div class="col-sm-6">
+                    <input type="range" class="form-range range-cust" id="rangeSlider" value="1" min="1" max="99"
+                        oninput="this.nextElementSibling.value = this.value">
+                    <output>1</output>
+                </div>
+            </div>
+
+            <div class="mb-3 row w-75 p-3">
+                <label for="dropdown1" class="col-sm-4 col-form-label w-40">Location:</label>
+                <div class="col-sm-6">
+                    <select class="form-control" id="dropdown1">
+                        <option selected>Select an option</option>
+                        <option value="option1">ANG MO KIO</option>
+                        <option value="option2">BEDOK</option>
+                        <option value="option3">BUKIT BATOK</option>
+                        <option value="option3">BUKIT MERAH</option>
+                        <option value="option1">CENTRAL AREA</option>
+                        <option value="option2">CHOA CHU KANG</option>
+                        <option value="option1">CLEMENTI</option>
+                        <option value="option2">GEYLANG</option>
+                        <option value="option3">HOUGANG</option>
+                        <option value="option3">JURONG EAST</option>
+                        <option value="option1">JURONG WEST</option>
+                        <option value="option2">KALLANG/WHAMPOA</option>
+                        <option value="option1">MARINE PARADE</option>
+                        <option value="option2">QUEENSTOWN</option>
+                        <option value="option3">TAMPINES</option>
+                        <option value="option3">TOA PAYOH</option>
+                        <option value="option1">WOODLANDS</option>
+                        <option value="option2">YISHUN</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3 row w-75 p-3">
+                <label for="dropdown2" class="col-sm-4 col-form-label w-40">Type:</label>
+                <div class="col-sm-6">
+                    <select class="form-control" id="dropdown1">
+                        <option selected>Select an option</option>
+                        <option value="option1">1 Room</option>
+                        <option value="option2">2 Room</option>
+                        <option value="option3">3 Room</option>
+                        <option value="option2">4 Room</option>
+                        <option value="option3">Executive</option>
+
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3 row w-75 p-3" id="result" style="display: none;">
+                <h3>Estimated Sale Value is S$200,000</h3>
+            </div>
+
+            <div class="container" role="main" id="buttons" >
+                <div class="center-block text-center">
+                    <button class="btn btn-primary" type="reset">Reset</button>
+                    <button class="btn btn-primary" type="button" id="calculate">Calculate</button>
+                </div>
+            </div>
+
+            <div class="container" role="main" id="buttonTrack" style="display: none;">
+                <div class="center-block text-center">
+                    <button class="btn btn-primary" type="button" id="track">Track Another Property</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
