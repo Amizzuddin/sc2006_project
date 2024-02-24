@@ -19,7 +19,9 @@
         "pairprog.ui-sketcher", // UI mockup
         "shd101wyy.markdown-preview-enhanced", // Markdown Editor and PDF generator
         "TakumiI.markdowntable", // Markdown Table Formatter
-        "GrapeCity.gc-excelviewer" // Excel/CSVC viewer
+        "GrapeCity.gc-excelviewer", // Excel/CSVC viewer
+        "rioj7.command-variable", // Vscode *.json
+        "ms-python.black-formatter" // Python linting
       ]
     }
   }

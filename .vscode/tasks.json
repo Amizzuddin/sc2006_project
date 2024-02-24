@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Execute Service Type Test",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${input:selectApplicationType}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "selectApplicationType",
+            "type": "command",
+            "command": "extension.commandvariable.file.pickFile",
+            "args": {
+                "description": "Select Type of Application",
+                "fromFolder": {
+                    "fixed": "${workspaceFolder}/Workspace"
+                },
+                "addAsk": false,
+                "showDirs": false,
+                "exclude": "{**/Documentation/**,**/Dataset}",
+                "keyRemember": "selectedService"
+            }
+        },
+        // {
+        //     "id": "serviceScript",
+        //     "type": "command",
+        //     "command": "extension.commandvariable.remember",
+        //     "args": {
+        //         "transform": {
+        //             "text": "${remember:selectedService}",
+        //             "find": "([^\/]+$)"
+        //         }
+        //     }
+        // }
+    ]
+}

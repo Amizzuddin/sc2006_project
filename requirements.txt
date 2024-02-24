@@ -6,3 +6,4 @@ yamldataclassconfig
 black
 Flask
 pandas
+requests
