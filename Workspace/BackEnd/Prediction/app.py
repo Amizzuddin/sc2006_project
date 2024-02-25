@@ -29,9 +29,9 @@ HDBs = [
 
 
 # sanity check route
-@app.route('/ping', methods=['GET'])
-def ping_pong():
-    return jsonify('pong!')
+@app.route('/', methods=['GET'])
+def home():
+    return jsonify({'message': 'Welcome to the Apartment Pricing API!'})
 
 
 @app.route('/hdbs', methods=['GET', 'POST'])
