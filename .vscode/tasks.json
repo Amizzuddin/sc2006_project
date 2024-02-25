@@ -44,7 +44,8 @@
                 },
                 "addAsk": false,
                 "showDirs": false,
-                "exclude": "{**/Documentation/**,**/Dataset}",
+                // "include": "{**/*_service.py}",
+                "exclude": "{**/Documentation/**,**/Dataset,**/*.png,**/*.html,**/*.css,**/dummy.py,**/logger.py,**/__pycache__/**}",
                 "keyRemember": "selectedService"
             }
         },
