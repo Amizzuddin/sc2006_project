@@ -37,5 +37,13 @@ def load_data(filepath):
     dataframe = dataframe.drop('block', axis=1)
     dataframe = dataframe.drop('street_name', axis=1)
     dataframe = dataframe.drop('flat_model', axis=1)
+    dataframe = dataframe.drop('remaining_lease', axis=1)
 
     return dataframe
+
+
+file = "Dataset/2017onwards_HDB_resale.csv"
+
+dataframe = load_data(file)
+# print(dataframe.head())
+# print(dataframe.info())
