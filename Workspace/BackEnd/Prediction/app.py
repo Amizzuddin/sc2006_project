@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 # import random
-# from predict import predictPrice
+from predict import predictPrice
 from train import train
 import os
 
