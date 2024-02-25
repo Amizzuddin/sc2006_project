@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 # import random
 # from predict import predictPrice
-# from train import train
+from train import train
 import os
 
 # Configuration
@@ -45,7 +45,13 @@ def all_hdbs():
             'storey_range': post_data.get('storey_range'),
             'floor_area_sqm': post_data.get('floor_area_sqm'),
             'lease_commence_date': post_data.get('lease_commence_date'),
-            'resale_price': round(predictPrice(town=post_data.get('town'),flat_type=post_data.get('flat_type'),storey_range=post_data.get('storey_range'),floor_area_sqm=post_data.get('floor_area_sqm'),lease_commence_date=post_data.get('lease_commence_date'))*1.01), # To return from model
+            'resale_price': round(predictPrice(
+                town=post_data.get('town'),
+                flat_type=post_data.get('flat_type'),
+                storey_range=post_data.get('storey_range'),
+                floor_area_sqm=post_data.get('floor_area_sqm'),
+                lease_commence_date=post_data.get('lease_commence_date')
+                )*1.01),  # To return from model
         })
 
         response_object['message'] = 'Priced!'
