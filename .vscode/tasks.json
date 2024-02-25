@@ -40,12 +40,12 @@
             "args": {
                 "description": "Select Type of Application",
                 "fromFolder": {
-                    "fixed": "${workspaceFolder}/Workspace"
+                    "fixed": "${workspaceFolder}"
                 },
                 "addAsk": false,
                 "showDirs": false,
-                // "include": "{**/*_service.py}",
-                "exclude": "{**/Documentation/**,**/Dataset,**/*.png,**/*.html,**/*.css,**/dummy.py,**/logger.py,**/__pycache__/**}",
+                "include": "{**/*.py}",
+                "exclude": "{**/dummy.py,**/logger.py}",
                 "keyRemember": "selectedService"
             }
         },
