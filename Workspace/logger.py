@@ -13,7 +13,7 @@ handler = logging.StreamHandler(sys.stdout)
 handler.setLevel(logging.DEBUG)
 
 
-class LoggingColor(Enum):
+class LoggerColor(Enum):
     RED = "\x1b[31;20m"
     GREEN = "\x1b[32;20m"
     YELLOW = "\x1b[33;20m"
@@ -25,10 +25,10 @@ class ElapsedFormatter(logging.Formatter):
     # https://stackoverflow.com/questions/25194864/python-logging-time-since-start-of-program
 
     COLORS = {
-        "DEBUG": LoggingColor.BLUE.value,
-        "WARNING": LoggingColor.YELLOW.value,
-        "ERROR": LoggingColor.RED.value,
-        "CRITICAL": LoggingColor.RED.value,
+        "DEBUG": LoggerColor.BLUE.value,
+        "WARNING": LoggerColor.YELLOW.value,
+        "ERROR": LoggerColor.RED.value,
+        "CRITICAL": LoggerColor.RED.value,
     }
 
     def __init__(self, format: str) -> None:
@@ -37,7 +37,7 @@ class ElapsedFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         if record.levelname in self.COLORS:
-            levelname_color = self.COLORS[record.levelname] + record.levelname + LoggingColor.RESET.value
+            levelname_color = self.COLORS[record.levelname] + record.levelname + LoggerColor.RESET.value
             record.levelname = levelname_color
 
         elapsed_seconds = record.created - self.start_time
