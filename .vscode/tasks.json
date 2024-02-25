@@ -2,6 +2,17 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Restore Repository to local user (For Non-Devcontainer development)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                ".devcontainer/restore_local_git_dir.sh"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
             "label": "Execute Service Type Test",
             "type": "shell",
             "command": "python3",
