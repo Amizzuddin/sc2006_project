@@ -8,3 +8,4 @@ pandas
 requests
 Flask-Bootstrap
 flask
+trio
