@@ -4,7 +4,7 @@ typing
 pyyaml
 yamldataclassconfig
 black
-Flask
 pandas
 requests
 Flask-Bootstrap
+flask
