@@ -95,7 +95,7 @@ The target users include:
 • User will be taken here which displays notes and purpose of the webpage
 
 ### 2. Search Page
-• User can search properties based on "Price", "Area" and "Type"
+• User can search properties based on "Type", "Area" and "Remaining year of lease"
 
 ### 3. Result Page
 • User shall be able to view all houses for sale that meet his/her requirements.
@@ -124,18 +124,13 @@ System should run on web based to be able to run on any device
 |                                   |                                                                                                                                              |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Created by                        | Teng Fanru                                                                                                                                   |
-| Date Created                      | 6th February 2024                                                                                                                            |
-| User Account                      | Users can access their accounts by inputting their password                                                                                  |
-| Database                          | A spreadsheet that includes users’ account information, such as usernames, registered email addresses, passwords and wishlist items          |
-| Wishlist                          | A list where users can add properties to save them for future reference                                                                      |
-| Application Programming Interface | An API acts as a bridge between the frontend and backend, enabling communication and data exchange                                           |
-| Property Price                    | A column under the ‘For rent” item displays the rental price, while another column under the ‘For sale” item shows the price of the property |
-| Location of Amenities             | The distances between the property and nearby schools/hospitals/supermarkets/MRT stations/bus stations                                       |
-| Amenities Catergories             | schools/hospitals/supermarkets/MRT stations/bus stations                                                                                     |
-| Floor size                        | A column that lists out all properties’ floor size                                                                                           |
-| Types of flat                     | A column that lists the types of flats, such as 2-room, 3-room, and 5-room, etc                                                              |
-| Furnishing conditions             | A column that lists out whether the property is fully furnished or partially furnished                                                       |
-| Types of tenure                   | A column that lists the types of property tenure, such as freehold, leasehold, and landed property, etc                                      |
+| Date Created                      | 26th February 2024                                                                                                                            |
+| Database                          | A spreadsheet that includes the predicted price of the property       |
+| Real-time Application Programming Interface | It is an interface that allows applications or systems to exchange data with each other in real-time.                                           |
+| Property Price                    | A column that lists the predicted price of the property. |
+| Location of property             | A column that lists the location of the property, such as AngMoKio, Bishan, Bedok, etc.                                       |
+| Type of property                     | A column that lists the types of property, such as 2-room, 3-room, and 5-room, etc                                                              |
+| Year of lease                     | A column that lists the remaining year of the lease.                                                          |
 
 
 <!-- pagebreak -->
@@ -157,13 +152,13 @@ System should run on web based to be able to run on any device
 
 |                       |                                                                                                                                          |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor:                | Home buyers, Housing agent and Other inidiviual or enterprise wishes to purchase property                                                |
+| Actor:                | Home buyers, Housing agent and Other indivisual or enterprise wishes to purchase property                                                |
 | Description:          | Finds out if property appreciation value in 5 years and probably comparing with similar type of property of other areas                  |
 | Precondition:         | access to webpage                                                                                                                        |
 | Postconditions:       |                                                                                                                                          |
 | Priority:             | High                                                                                                                                     |
 | Frequency of Use:     | Depends on user                                                                                                                          |
-| Flow Of Events:       | 1. Search the property (By area,price or type)<br/> 2. Select the listed properties <br/>3. Display estimate property appreciation value |
+| Flow Of Events:       | 1. Search the property (By area,type or remaining year of lease)<br/> 2. Select the listed properties <br/>3. Display estimate property appreciation value |
 | Alternative Flows:    | None                                                                                                                                     |
 | Exceptions:           | Application will display "Unable to make prediction based on selection due to some reason"                                               |
 | Includes:             | Every request, application will retrieve data from database                                                                              |
