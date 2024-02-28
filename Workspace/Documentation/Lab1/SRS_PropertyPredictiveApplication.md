@@ -1,12 +1,12 @@
----
+<!-- ---
 presentation:
   theme: white.css
   slideNumber: false # Display the page number of the current slide
 puppeteer:
   displayHeaderFooter: true
-  path: ""
-  # headerTemplate: "<span STYLE='font-size:100'>This is header</span>"
-  # footerTemplate: "<span>This is footer</span>"
+  path: "" -->
+  <!-- # headerTemplate: "<span STYLE='font-size:100'>This is header</span>"
+  # footerTemplate: "<span>This is footer</span>" -->
 ---
 # <div style="text-align: right">Software Requirements Specification <br/> for <br/> Property Predictive Application</div> {ignore=true}
 <br/>
@@ -56,23 +56,35 @@ puppeteer:
   - [2.2 Product Functions](#22-product-functions)
   - [2.3 User Classes and Characteristics](#23-user-classes-and-characteristics)
   - [2.4 Operating Environment](#24-operating-environment)
+    - [2.4.1 Production](#241-production)
+    - [2.4.2 Development](#242-development)
   - [2.5 Design and Implementation Constraints](#25-design-and-implementation-constraints)
   - [2.6 User Documentation](#26-user-documentation)
   - [2.7 Assumptions and Dependencies](#27-assumptions-and-dependencies)
-    - [2.1 Home page](#21-home-page)
-    - [2. Enquire Page](#2-enquire-page)
-    - [3. Result Page](#3-result-page)
-  - [Non-functional Requirements](#non-functional-requirements)
-    - [Usability](#usability)
-    - [Reliability](#reliability)
-    - [Performance](#performance)
-    - [Supportability](#supportability)
-  - [Use Case Model](#use-case-model)
-  - [Use Case Description](#use-case-description)
-  - [UI Mockups](#ui-mockups)
-    - [Homepage](#uhomepageu)
-    - [Enquire Page](#uenquire-pageu)
+- [3. External Interface Requirements](#3-external-interface-requirements)
+  - [3.1 User Interfaces](#31-user-interfaces)
+    - [3.1.1-Home Page](#u311-home-pageu)
+    - [3.1.2-Enquire Page](#u312-enquire-pageu)
+  - [3.2 Hardware Interfaces](#32-hardware-interfaces)
+  - [3.3 Software Interfaces](#33-software-interfaces)
+  - [3.4 Communication Interfaces](#34-communication-interfaces)
+- [4. System Features](#4-system-features)
+  - [4.1 Home](#41-home)
+    - [4.1.1 Description](#411-description)
+    - [4.1.2 Use Case](#412-use-case)
+    - [4.1.3 Functional Requirements](#413-functional-requirements)
+  - [4.2 Enquire](#42-enquire)
+    - [4.2.1 Description](#421-description)
+    - [4.2.2 Use Case](#422-use-case)
+    - [4.2.3 Functional Requirements](#423-functional-requirements)
+- [5. Non-functional Requirements](#5-non-functional-requirements)
+  - [5.1 Usability](#51-usability)
+  - [5.2 Reliability](#52-reliability)
+  - [5.3 Performance](#53-performance)
+  - [5.4 Supportability](#54-supportability)
+  - [5.5 Security](#55-security)
 - [Appendix A: Data Dictionary](#appendix-a-data-dictionary)
+- [Appendix B: Analysis Models](#appendix-b-analysis-models)
 
 <!-- /code_chunk_output -->
 
@@ -112,13 +124,25 @@ The application will be web based application which include a UI interface that 
 # 2. Overall Description
 
 ## 2.1 Product Perspective
-
+PropertyPredictiveApplication is a must one-stop application for any one who have interest in the property market. It is simple to use and more importantly fuss-free. User who are new to the property market can use this application as a steping stone to learn the market. At the same time, keeping in mind for potential new house owners, the application provides map location to encourage potential buyer to pay a visit to the selected location to experience the surrounding. In addition, in order to avoid user from getting into bad weather which can ruin the experience. The application provides realtime weather forecast. 
 
 ## 2.2 Product Functions
+PropertyPredictiveApplication has only one functions:
+- Estimates HDB reslae price based on User inputs
+- Displays the location map and weather forecast
 
 ## 2.3 User Classes and Characteristics
 
+
 ## 2.4 Operating Environment
+Section lists the operating environment for both production and developments of PropertyPredictiveApplication
+
+### 2.4.1 Production
+Application is containerized (docker) and deployed in any cloud services. 
+
+### 2.4.2 Development
+The back bone development environment is done 
+| Development
 
 ## 2.5 Design and Implementation Constraints
 
@@ -127,89 +151,184 @@ The application will be web based application which include a UI interface that 
 ## 2.7 Assumptions and Dependencies
 
 
-### 2.1 Home page
-User will be view displays notes and purpose of the webpage
+<!-- pagebreak -->
 
-### 2. Enquire Page
-User can select properties based on "Type", "Location" and "Remaining year of lease"
+# 3. External Interface Requirements
 
-### 3. Result Page
-User shall be able to view:
-  - The selected his/her requirements
-  - Predicted resale house value based on the requirements
-  - Map of the selected "Location"
-  - The current Singapore weather condition assuming user decide to view the environment of location and property
+## 3.1 User Interfaces
 
-## Non-functional Requirements
+The user interface of PredictivePropertyApplication is simple and user-friendly. At the same time, the layouts of the web UI is kept simple to allow future extensions
 
-### Usability
-- The system downtime should not exceed 5 hours annually
-- System should be user friendly
-- The system should present prices in Singapore Dollars (SGD) with precision up to 2 decimal places
-- The syst
-### Reliability
-System should not stop working despite invalid input from use
-### Performance
-The system is required to display the desired search results in 15-20 seconds
-### Supportability
-System should run on web based to be able to run on any device
+### <u>3.1.1-Home Page</u>
+![HomePage](/Workspace/Documentation/Lab1/mockups/HomePage.png)
 
 <!-- pagebreak -->
 
-## Use Case Model
-
-![UseCaseModel](/Workspace/Documentation/Lab1/UseCaseDiagram.png)
+### <u>3.1.2-Enquire Page</u>
+![SearchPage](/Workspace/Documentation/Lab1/mockups/EnquirePage.png)
 
 <!-- pagebreak -->
 
-## Use Case Description
+## 3.2 Hardware Interfaces
 
+The PredictivePropertyApplicatrion supports all devices that: 
+- supports web browser
+- Must have internet connectivity capability to connect to server web UI
+
+## 3.3 Software Interfaces
+
+PropertyPredictiveApplication supports any devices as long the device support web browser.
+
+The application architecture is based on Python modules as follows:
+- Front-end
+  - Flask: Web application framework
+  - Bootstrap: CSS Framework
+- Back-end
+  - Requests: HTTP based requests
+  - Pandas: Data analysis and manipulation module
+  - sklearn: Machine learning models and statistical modelling
+  - trio: Writing asynchoronous application
+
+## 3.4 Communication Interfaces
+
+The communication between front-end and back-end is done via function calls. This is possible due to the design of the application which is based on asynchoronous implementation.
+
+<!-- pagebreak -->
+
+# 4. System Features
+
+## 4.1 Home
+
+### 4.1.1 Description
+First time user can read about the services provided by PropertyPredictiveApplication. 
+
+### 4.1.2 Use Case
 |                |              |                    |              |
 | -------------- | ------------ | ------------------ | ------------ |
-| Use Case ID:   | 0.0          |                    |              |
-| Use Case Name: |              |                    |              |
+| Use Case ID:   | H1           |                    |              |
+| Use Case Name: | Home Page    |                    |              |
 | Created By:    | Amizzuddin   | Last Updated By:   | Amizzuddin   |
 | Date Created:  | 8th Feb 2024 | Date Last Updated: | 8th Feb 2024 |
 
-|                       |                                                                                                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor:                | Home buyers, Housing agent and Other indivisual or enterprise wishes to purchase property                                                                  |
-| Description:          | Finds out if property appreciation value in 5 years and probably comparing with similar type of property of other areas                                    |
-| Precondition:         | access to webpage                                                                                                                                          |
-| Postconditions:       |                                                                                                                                                            |
-| Priority:             | High                                                                                                                                                       |
-| Frequency of Use:     | Depends on user                                                                                                                                            |
-| Flow Of Events:       | 1. Search the property (By area,type or remaining year of lease)<br/> 2. Select the listed properties <br/>3. Display estimate property appreciation value |
-| Alternative Flows:    | None                                                                                                                                                       |
-| Exceptions:           | Application will display "Unable to make prediction based on selection due to some reason"                                                                 |
-| Includes:             | Every request, application will retrieve data from database                                                                                                |
-| Special Requirements: | Unit test and Application integration test                                                                                                                 |
-| Assumptions:          | User only interest in how much profit they can estimate to make if they wish to sell property at certain time                                              |
-| Notes and Issues:     | To be Determine                                                                                                                                            |
+|                       |                                                      |
+| --------------------- | ---------------------------------------------------- |
+| Actor:                | All Users                                            |
+| Description:          | Users can read about PredictivePredictiveApplication |
+| Precondition:         | Nil                                                  |
+| Postconditions:       | Nil                                                  |
+| Priority:             | High                                                 |
+| Frequency of Use:     | Medium                                               |
+| Flow Of Events:       | Nil                                                  |
+| Alternative Flows:    | Nil                                                  |
+| Exceptions:           | Nil                                                  |
+| Includes:             | Nil                                                  |
+| Special Requirements: | Nil                                                  |
+| Assumptions:          | User is connected to the internet                    |
+| Notes and Issues:     | Nil                                                  |
 
+### 4.1.3 Functional Requirements
+
+Nil
 
 <!-- pagebreak -->
 
-## UI Mockups
+## 4.2 Enquire
 
-### <u>Homepage</u>
-![HomePage](/Workspace/Documentation/Lab1/mockups/HomePage.png)
+### 4.2.1 Description
+User must select the parameters in order to make HDB resale price prediction along with location map as well as the weather forecast.
 
-### <u>Enquire Page</u>
-![SearchPage](/Workspace/Documentation/Lab1/mockups/EnquirePage.png)
+### 4.2.2 Use Case
 
+|                |              |                    |               |
+| -------------- | ------------ | ------------------ | ------------- |
+| Use Case ID:   | E2           |                    |               |
+| Use Case Name: | Enquire Page |                    |               |
+| Created By:    | Amizzuddin   | Last Updated By:   | Amizzuddin    |
+| Date Created:  | 8th Feb 2024 | Date Last Updated: | 29th Feb 2024 |
+
+|                       |                                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Actor:                | Users                                                                                                     |
+| Description:          | Make HDB resale price prediction                                                                          |
+| Precondition:         | User fulfill 5 inputs parameters                                                                          |
+| Postconditions:       | System displays the predicted HDB resale flat, map of selected location and weather forecast              |
+| Priority:             | High                                                                                                      |
+| Frequency of Use:     | High                                                                                                      |
+| Flow Of Events:       | 1. User selects 5 inputs `location`, `type`, `floor area`, `remaining lease` and `year lease commence` |
+|                       | 2. System execute prediction process based on latest model (dataset retrieval is done periodically)       |
+|                       | 3. System retrieve from API for location area boundary and weather forecast                               |
+|                       | 4. System displays the price prediction, location map and weather forecast                                |
+| Alternative Flows:    | E2-AF-S2 If incomplete input                                                                              |
+|                       | 1. System Display "Incomplete input"                                                                      |
+|                       | 2. System returns to Step 1                                                                               |
+| Exceptions:           | Nil                                                                                                       |
+| Includes:             | Nil                                                                                                       |
+| Special Requirements: | Nil                                                                                                       |
+| Assumptions:          | User is connected to internet                                                                             |
+| Notes and Issues:     | Nil                                                                                                       |
+
+### 4.2.3 Functional Requirements
+
+1. User be able to select the inputs parameters:
+  1.1. System must display inputs the following:
+    1.1.1. Droplist selection for `Location`, `Type` and `Fllor Area`
+    1.1.2. Slider election for `Remaining lease years` and `Year lease commence`
+  1.2 System must display `Enquire` button  for user to confirm their inputs
+    1.2.1. `Enquire` button should "unlock" when all 5 inputs fulfilled else disable
+  1.3 After `Enquire` button is pressed, System must display the following:
+    1.3.1 Selection 5 inputs by user  
+    1.3.2 Predicted Price along with weather forecast on the bottom of the web UI
+    1.3.3 Map of the selected `location`
+  1.4 After displaying result, User should be able to make the next enquery.
+    1.4.1 System should lock all inputs until result is displayed
+
+<!-- pagebreak -->
+
+# 5. Non-functional Requirements
+
+## 5.1 Usability
+
+- The system downtime should not exceed 5 hours annually
+- System should be user friendly such that no manual is required to navigate the web UI
+- Estimated prices shown in Singapore Dollars (SGD) with precision up to 2 decimal places
+
+## 5.2 Reliability
+
+System should be able to :
+- Reboot automatically in the event server rebooted
+- Not crash despite invalid input from user
+
+## 5.3 Performance
+
+The system should make resale price prediction in 15-20 seconds
+
+## 5.4 Supportability
+
+System should run on web based to be able to run on any device
+
+## 5.5 Security
+To prevent any security breach, application is containerised
+
+<!-- pagebreak -->
 
 # Appendix A: Data Dictionary
-| Term                 | Description                                                                                                       |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Frontend             | Refers to interface layer between user and our software application                                               |
-| Backend              | Application services which does not interact with user but responsible data manipulation                          |
-| Services             | Parts of backend that perform particular task (example: model training, retrieve data from external source, etc.) |
-| API                  | Serve as intermediary between Backend and external data source (such as www.data.gov.sg)                          |
-| Real-time API        | Real-time exchange data between backend and external source                                                       |
-| User                 | Refers to anyone that uses application                                                                            |
-| Database             | A spreadsheet that includes the predicted price of the property                                                   |
-| Property Price       | Predicted price of the property based on requirement ("Location", "Price" and "Year of Lease")                    |
-| Location of property | Location of the property (example: AngMoKio, Bishan, Bedok, etc.)                                                 |
-| Type of property     | HDB Types (example: 2-room, 3-room, and 5-room, etc)                                                              |
-| Year of lease        | Remaining year of the lease.                                                                                     |
+
+| Term                 | Description                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Frontend             | Refers to interface layer between user and our software application                                                 |
+| Backend              | Application services which does not interact with user but responsible data manipulation                            |
+| Services             | Backend components that perform particular task (example: model training, retrieve data from external source, etc.) |
+| API                  | Serve as intermediary between Backend and external data source (such as www.data.gov.sg)                            |
+| Real-time API        | Real-time exchange data between backend and external source                                                         |
+| User                 | Refers to anyone that uses application                                                                              |
+| Database             | A spreadsheet that includes the predicted price of the property                                                     |
+| Property Price       | Predicted price of the property based on requirement ("Location", "Price" and "Year of Lease")                      |
+| Location of property | Location of the property (example: AngMoKio, Bishan, Bedok, etc.)                                                   |
+| Type of property     | HDB Types (example: 2-room, 3-room, and 5-room, etc)                                                                |
+| Year of lease        | Remaining year of the lease.                                                                                        |
+
+
+# Appendix B: Analysis Models
+
+Use Case diagram
+![UseCaseModel](/Workspace/Documentation/Lab1/UseCaseDiagram.png)
