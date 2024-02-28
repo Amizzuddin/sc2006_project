@@ -21,4 +21,31 @@
   h3{
     font-size: 20px;
   }
+
+  @page{
+    @bottom-left {
+      content: counter(page) ' of ' counter(pages);
+    }
+  }
+
+  // #pageFooter {
+  //   display: table-footer-group;
+  // }
+  &.puppeteer {
+    display: table-header-group;
+    @page{
+      @bottom-left {
+        content: counter(page) ' of ' counter(pages);
+      }
+    }
+  }
+
+  // .slides > section:nth-child(1) {
+  //   // this will modify `the first slide`
+  //   h
+  // }
+
+  // @media print {
+  //   page: ;
+  // }
 }
