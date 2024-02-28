@@ -3,8 +3,11 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> ed16013 (SWENG-12 Update key boundary classes and control classes)
+=======
+>>>>>>> acc84ab (SWENG-12 Upload templates and add symbolic links)
         <mxGraphModel dx="927" dy="507" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
@@ -47,6 +50,7 @@
                     </mxGeometry>
 =======
         <mxGraphModel dx="1116" dy="872" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#FFFFFF" math="0" shadow="0">
+<<<<<<< HEAD
 =======
         <mxGraphModel dx="942" dy="507" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#FFFFFF" math="0" shadow="0">
 >>>>>>> f8cf1c7 (SWENG-12 Update key boundary and control classes)
@@ -96,6 +100,17 @@
                         <mxPoint x="430" y="430" as="targetPoint"/>
                     </mxGeometry>
 >>>>>>> f8cf1c7 (SWENG-12 Update key boundary and control classes)
+=======
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="2" value="UserInterface" style="shape=umlBoundary;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="300" y="360" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="analyticsService" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="590" y="346" width="90" height="94" as="geometry"/>
+>>>>>>> 47b70b3 (SWENG-12 Upload templates and add symbolic links)
+>>>>>>> acc84ab (SWENG-12 Upload templates and add symbolic links)
                 </mxCell>
             </root>
         </mxGraphModel>
