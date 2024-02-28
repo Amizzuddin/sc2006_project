@@ -47,12 +47,20 @@ puppeteer:
 
 - [Table Of Contents](#table-of-contents)
 - [1. Introduction](#1-introduction)
-  - [1.1 Document Conventions](#11-document-conventions)
-  - [1.2 Target User Of Application](#12-target-user-of-application)
-  - [1.3](#13)
-  - [Functional Requirements](#functional-requirements)
-    - [1. Home page](#1-home-page)
-    - [2. Search Page](#2-search-page)
+  - [1.1 Purpose](#11-purpose)
+  - [1.2 Document Conventions](#12-document-conventions)
+  - [1.3 Intended Audience and Reading Suggestions](#13-intended-audience-and-reading-suggestions)
+  - [1.4 Product Scope](#14-product-scope)
+- [2. Overall Description](#2-overall-description)
+  - [2.1 Product Perspective](#21-product-perspective)
+  - [2.2 Product Functions](#22-product-functions)
+  - [2.3 User Classes and Characteristics](#23-user-classes-and-characteristics)
+  - [2.4 Operating Environment](#24-operating-environment)
+  - [2.5 Design and Implementation Constraints](#25-design-and-implementation-constraints)
+  - [2.6 User Documentation](#26-user-documentation)
+  - [2.7 Assumptions and Dependencies](#27-assumptions-and-dependencies)
+    - [2.1 Home page](#21-home-page)
+    - [2. Enquire Page](#2-enquire-page)
     - [3. Result Page](#3-result-page)
   - [Non-functional Requirements](#non-functional-requirements)
     - [Usability](#usability)
@@ -63,16 +71,7 @@ puppeteer:
   - [Use Case Description](#use-case-description)
   - [UI Mockups](#ui-mockups)
     - [Homepage](#uhomepageu)
-    - [Browse Page](#ubrowse-pageu)
-      - [Filter by Type](#filter-by-type)
-      - [Filter by Price](#filter-by-price)
-      - [Filter by Area](#filter-by-area)
-    - [Search Result](#usearch-resultu)
-      - [Result By Type/Area](#result-by-typearea)
-      - [Result By Price](#result-by-price)
-    - [Selection](#uselectionu)
-      - [Selection by Type/Area](#selection-by-typearea)
-      - [Selection by Price](#selection-by-price)
+    - [Enquire Page](#uenquire-pageu)
 - [Appendix A: Data Dictionary](#appendix-a-data-dictionary)
 
 <!-- /code_chunk_output -->
@@ -84,11 +83,15 @@ puppeteer:
 <!-- pagebreak -->
 
 # 1. Introduction
-Housing is essential for everyone, especially in Singapore, a popular destination for foreigners working require accommodation, while workers may choose to purchase a resale house if their families relocate with them. Additionally, locals, including young couples not eligible for buying BTO houses, also seek resale options.
-Our team is in the process of developing a platform to help home buyers plan their finance on purchasing resale flat. The platform will not only provide options based on town, property type and location, but will also offer information on the estimate appreciation property value if they decide to use property as investment.
-<br/>
 
-## 1.1 Document Conventions
+## 1.1 Purpose
+Housing is essential for everyone, especially in Singapore, a popular destination for foreigners working require accommodation, while workers may choose to purchase a HDB resale house if their families relocate with them. Additionally, locals including young couples that are either not eligible to purchase BTO flat or unwilling for the long wait time for BTO flats to be built, may seek for HDB resale options.
+
+Our team is in the process of developing a platform to assist home buyers to plan their finance on purchasing HDB resale flat. The platform will not only provide estimated HDB resale value based on location, HDB type, remaining lease years and lease commence year; but will also offer information such as location map as well as the weather forecast assuming potential buyer wish to experience the ambience and the neighbour vibes in the selected area.
+
+At the same time, our team feels that this product should be open to public and fuss-free. In other words, there is no need for any login required. Thus, user's personal information is not vulnerable to data breach since there is no user's data stored.
+
+## 1.2 Document Conventions
 **Software Requirements Specification Format**: This document follows IEEE standard. Priorities of higher level requirements are inherited by detailed level requirements
 **Font**: Arial
 **Main Header**: Size 40, Bold 
@@ -96,23 +99,38 @@ Our team is in the process of developing a platform to help home buyers plan the
 **Content**: Size 15
 Further conventions on the terms used could be found at [Appendix A – Data Dictionary Section](#appendix-a-data-dictionary)
 
-## 1.2 Target User Of Application
-The application is designed for residents in Singapore. The target users include:
-- Potential buyers
-- Housing Agent
-- Potential investor
+## 1.3 Intended Audience and Reading Suggestions
+This document is intended for users (potential home buyers), product software developers, testers and possibily potential business partners (such as real estate agents and home investors)
 
-## 1.3 
-<br/>
+This documents provide a detail information of the different components of the application, its intended use and justification for such feature exists.
+
+## 1.4 Product Scope
+The application will be web based application which include a UI interface that easy to navigate. The application backend will be responsible to fetch the latest information periodically to ensure the "close to perfect" estimation of HDB resale flat price.
 
 <!-- pagebreak -->
 
-## Functional Requirements
+# 2. Overall Description
 
-### 1. Home page
+## 2.1 Product Perspective
+
+
+## 2.2 Product Functions
+
+## 2.3 User Classes and Characteristics
+
+## 2.4 Operating Environment
+
+## 2.5 Design and Implementation Constraints
+
+## 2.6 User Documentation
+
+## 2.7 Assumptions and Dependencies
+
+
+### 2.1 Home page
 User will be view displays notes and purpose of the webpage
 
-### 2. Search Page
+### 2. Enquire Page
 User can select properties based on "Type", "Location" and "Remaining year of lease"
 
 ### 3. Result Page
@@ -177,33 +195,8 @@ System should run on web based to be able to run on any device
 ### <u>Homepage</u>
 ![HomePage](/Workspace/Documentation/Lab1/mockups/HomePage.png)
 
-### <u>Browse Page</u>
-![SearchPage](/Workspace/Documentation/Lab1/mockups/SearchPage.png)
-
-#### Filter by Type
-![SearchByType](/Workspace/Documentation/Lab1/mockups/FilterByType.png)
-
-#### Filter by Price
-![SearchByPrice](/Workspace/Documentation/Lab1/mockups/PricePage.png)
-
-#### Filter by Area
-![SearchByArea](/Workspace/Documentation/Lab1/mockups/FilterByArea.png)
-
-### <u>Search Result</u>
-
-#### Result By Type/Area
-![SearchTypeResult](/Workspace/Documentation/Lab1/mockups/ResultsByTypePage.png)
-
-#### Result By Price
-![SearchPriceResult](/Workspace/Documentation/Lab1/mockups/ResultsByPricePage.png)
-
-### <u>Selection</u>
-
-#### Selection by Type/Area
-![SearchTypeOrAreaSelection](/Workspace/Documentation/Lab1/mockups/HouseDetailsByTypePage.png)
-
-#### Selection by Price
-![SearchPriceSelection](/Workspace/Documentation/Lab1/mockups/HouseDetailsByPricePage.png)
+### <u>Enquire Page</u>
+![SearchPage](/Workspace/Documentation/Lab1/mockups/EnquirePage.png)
 
 
 # Appendix A: Data Dictionary
