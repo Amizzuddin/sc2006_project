@@ -132,7 +132,9 @@ PropertyPredictiveApplication has only one functions:
 - Displays the location map and weather forecast
 
 ## 2.3 User Classes and Characteristics
+Nil
 
+<!-- pagebreak -->
 
 ## 2.4 Operating Environment
 Section lists the operating environment for both production and developments of PropertyPredictiveApplication
@@ -141,15 +143,30 @@ Section lists the operating environment for both production and developments of 
 Application is containerized (docker) and deployed in any cloud services. 
 
 ### 2.4.2 Development
-The back bone development environment is done 
-| Development
+The base development environment is based on devcontainer. This is to ensure all developers are having the same environment and tools. 
+| Development                                  | Description                                                           |
+| -------------------------------------------- | --------------------------------------------------------------------- |
+| Front-end: Bootstrap and Flask               | python modules that supports CSS framework                            |
+| Back-end: Trio, Requests, SKLearn and Pandas | 1. Dataframe is handled by Pandas                                     |
+|                                              | 2. HTTP request handles by Requests                                   |
+|                                              | 3. Machine learning models and statistical analysis handle by SKlearn |
+|                                              | 4. Overall application process is handled by Trio |
 
 ## 2.5 Design and Implementation Constraints
+1. This application requires cloud like service to work for web hosting.
+2. for ease of integration and development, application is containerized 
 
 ## 2.6 User Documentation
+No documentation required due to simplistic web UI.
 
 ## 2.7 Assumptions and Dependencies
-
+1. Application depends on external APIS to obtain informations:
+  a. [HDB Resale dataset (2015-2016)](https://beta.data.gov.sg/datasets/d_ea9ed51da2787afaf8e51f827c304208/view)
+  b. [HDB Resale dataset (2017-onwards)](https://beta.data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view)
+  c. [Town location (Master Plan 2019)](https://beta.data.gov.sg/datasets/d_6c6d7361dd826d97b91bac914ca6b2ac/view)
+  d. [Weather Forecast](https://beta.data.gov.sg/datasets/d_50d2bbe678607d78d74a0fe6e8b5b6dd/view)
+2. It is assumed all datas obtained are update to date and accurate
+3. Application assumes user have internet connection
 
 <!-- pagebreak -->
 
@@ -246,26 +263,26 @@ User must select the parameters in order to make HDB resale price prediction alo
 | Created By:    | Amizzuddin   | Last Updated By:   | Amizzuddin    |
 | Date Created:  | 8th Feb 2024 | Date Last Updated: | 29th Feb 2024 |
 
-|                       |                                                                                                           |
-| --------------------- | --------------------------------------------------------------------------------------------------------- |
-| Actor:                | Users                                                                                                     |
-| Description:          | Make HDB resale price prediction                                                                          |
-| Precondition:         | User fulfill 5 inputs parameters                                                                          |
-| Postconditions:       | System displays the predicted HDB resale flat, map of selected location and weather forecast              |
-| Priority:             | High                                                                                                      |
-| Frequency of Use:     | High                                                                                                      |
+|                       |                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Actor:                | Users                                                                                                  |
+| Description:          | Make HDB resale price prediction                                                                       |
+| Precondition:         | User fulfill 5 inputs parameters                                                                       |
+| Postconditions:       | System displays the predicted HDB resale flat, map of selected location and weather forecast           |
+| Priority:             | High                                                                                                   |
+| Frequency of Use:     | High                                                                                                   |
 | Flow Of Events:       | 1. User selects 5 inputs `location`, `type`, `floor area`, `remaining lease` and `year lease commence` |
-|                       | 2. System execute prediction process based on latest model (dataset retrieval is done periodically)       |
-|                       | 3. System retrieve from API for location area boundary and weather forecast                               |
-|                       | 4. System displays the price prediction, location map and weather forecast                                |
-| Alternative Flows:    | E2-AF-S2 If incomplete input                                                                              |
-|                       | 1. System Display "Incomplete input"                                                                      |
-|                       | 2. System returns to Step 1                                                                               |
-| Exceptions:           | Nil                                                                                                       |
-| Includes:             | Nil                                                                                                       |
-| Special Requirements: | Nil                                                                                                       |
-| Assumptions:          | User is connected to internet                                                                             |
-| Notes and Issues:     | Nil                                                                                                       |
+|                       | 2. System execute prediction process based on latest model (dataset retrieval is done periodically)    |
+|                       | 3. System retrieve from API for location area boundary and weather forecast                            |
+|                       | 4. System displays the price prediction, location map and weather forecast                             |
+| Alternative Flows:    | E2-AF-S2 If incomplete input                                                                           |
+|                       | 1. System Display "Incomplete input"                                                                   |
+|                       | 2. System returns to Step 1                                                                            |
+| Exceptions:           | Nil                                                                                                    |
+| Includes:             | Nil                                                                                                    |
+| Special Requirements: | Nil                                                                                                    |
+| Assumptions:          | User is connected to internet                                                                          |
+| Notes and Issues:     | Nil                                                                                                    |
 
 ### 4.2.3 Functional Requirements
 
@@ -327,6 +344,7 @@ To prevent any security breach, application is containerised
 | Type of property     | HDB Types (example: 2-room, 3-room, and 5-room, etc)                                                                |
 | Year of lease        | Remaining year of the lease.                                                                                        |
 
+<!-- pagebreak -->
 
 # Appendix B: Analysis Models
 
