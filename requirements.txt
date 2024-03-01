@@ -9,3 +9,4 @@ requests
 Flask-Bootstrap
 flask
 trio
+dict-to-dataclass
