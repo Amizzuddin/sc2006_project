@@ -4,19 +4,6 @@ from typing import Optional
 from datetime import date
 
 
-class datasetFeatures(Enum):
-    MONTH: str = "month"
-    TOWN: str = "town"
-    FLAT_TYPE: str = "flat_type"
-    BLOCK: str = "block"
-    STREET_NAME: str = "street_name"
-    FLOOR_AREA_SQM: str = "floor_area_sqm"
-    FLAT_MODEL: str = "flat_model"
-    LEASE_COMMENCE_DATE: str = "lease_commence_date"
-    REMAINING_LEASE: str = "remaining_lease"
-    RESALE_PRICE: str = "resale_price"
-
-
 class locationType(Enum):
     ANG_MO_KIO: str = "ANG MO KIO"
     BEDOK: str = "BEDOK"
