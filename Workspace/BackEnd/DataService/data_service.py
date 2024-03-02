@@ -3,7 +3,9 @@ import requests
 from requests.exceptions import RequestException, HTTPError, Timeout
 import json
 from dataclasses import dataclass, make_dataclass, fields
+from dacite import from_dict, Config
 from enum import Enum
+from dict_to_dataclass import field_from_dict, DataclassFromDict
 
 if __name__ == "__main__":
     import sys
@@ -16,46 +18,7 @@ if __name__ == "__main__":
 
 from Workspace.logger import logger
 from Workspace.data_type import datasetType
-
-
-class resalePriceFeatures(Enum):
-    MONTH: str = "month"
-    TOWN: str = "town"
-    FLAT_TYPE: str = "flat_type"
-    BLOCK: str = "block"
-    STREET_NAME: str = "street_name"
-    FLOOR_AREA_SQM: str = "floor_area_sqm"
-    FLAT_MODEL: str = "flat_model"
-    LEASE_COMMENCE_DATE: str = "lease_commence_date"
-    REMAINING_LEASE: str = "remaining_lease"
-    RESALE_PRICE: str = "resale_price"
-
-
-@dataclass
-class fieldsType:
-    type: str
-    id: str  # resalePriceFeatures
-
-
-@dataclass
-class recordsType(datasetType):
-    _id: str
-
-
-@dataclass
-class resultType:
-    resource_id: str
-    fields: list[fieldsType]
-    records: list[recordsType]
-    _links: dict[str, str]
-    total: int
-
-
-@dataclass
-class resalePriceResponse:
-    help: str
-    success: bool
-    result: resultType
+from Workspace.BackEnd.DataService.response_type import resalePriceResponse
 
 
 # class InterfaceService:
@@ -86,13 +49,16 @@ if __name__ == "__main__":
         # logger.debug(type(data["result"]["records"]))
         # logger.debug(type(data["result"]["_links"]))
 
-        data_new = resalePriceResponse(**data)
+        # data_new = resalePriceResponse(**data)
+        data_new = from_dict(data_class=resalePriceResponse, data=data, config=Config(cast=[Enum, int]))
         logger.debug(type(data_new))
         # logger.debug(data_new)
 
         logger.debug(type(data_new.result))
-        data_new.result = resultType(**data_new.result)
-        logger.debug(type(data_new.result))
+        logger.debug(type(data_new.result.fields[0]))
+        logger.debug(type(data_new.result.records[0]))
+        # data_new.result = resultType(**data_new.result)
+        # logger.debug(type(data_new.result))
         logger.debug(data_new)
 
     except Exception as ex:
