@@ -54,16 +54,16 @@ class predictPriceParameters:  # UML states as inputParameters
 
 @dataclass
 class datasetType:  # requires to map this to Enum datasetFeatures (may not be required)
-    month: date
+    month: str  # date
     town: locationType
     flat_type: flatType
-    block: int
+    block: str  # can be either numeric or alphanumberic
     street_name: str
     storey_range: str
     floor_area_sqm: int
-    flat_mode: str
+    flat_model: str
     lease_commence_date: int
-    remaining_lease: int
+    remaining_lease: str  # int
     resale_price: int
 
 
