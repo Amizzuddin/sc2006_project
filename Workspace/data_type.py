@@ -21,8 +21,8 @@ class locationType(Enum):
     BUKIT_MERAH: str = "BUKIT MERAH"
     BUKIT_PANJANG: str = "BUKIT PANJANG"
     BUKIT_TIMAH: str = "BUKIT TIMAH"
-    CENTRAL_AREA: str = "CENTRAL_AREA"
-    CHOA_CHU_KANG: str = "CHOA_CHU_KANG"
+    CENTRAL_AREA: str = "CENTRAL AREA"
+    CHOA_CHU_KANG: str = "CHOA CHU KANG"
     CLEMENTI: str = "CLEMENTI"
     GEYLANG: str = "GEYLANG"
     HOUGANG: str = "HOUGANG"
@@ -49,7 +49,7 @@ class flatType(Enum):
     FOUR_ROOM: str = "4 ROOM"
     FIVE_ROOM: str = "5 ROOM"
     EXECUTIVE: str = "EXECUTIVE"
-    MULTI_GENERATION: str = "MULTI_GENERATION"
+    MULTI_GENERATION: str = "MULTI-GENERATION"
 
 
 @dataclass
@@ -94,13 +94,13 @@ class remainingLease:
 
     def __init__(self, remaining_lease: str) -> None:
         years_months_int = get_int_from_str(remaining_lease)
-        logger.debug(years_months_int)
+        # logger.debug(years_months_int)
 
-        if len(years_months_int) != 2:
+        if len(years_months_int) < 1 or len(years_months_int) > 2:
             logger.error(f"Invalid remaining_lease: {years_months_int}")
             self.months = 0
             return
-        self.months = years_months_int[0] * 12 + years_months_int[1]
+        self.months = years_months_int[0] * 12 + (0 if len(years_months_int) == 1 else years_months_int[1])
 
     def get_years(self) -> int:
         return int(self.months / 12)
@@ -114,15 +114,11 @@ class datasetType:
     block: str  # can be either numeric or alphanumberic
     street_name: str
     storey_range: storeyRange
-    floor_area_sqm: int
+    floor_area_sqm: float  # int # there seems to have 60.3
     flat_model: str
     lease_commence_date: int
     remaining_lease: remainingLease
-    resale_price: int
-
-    @classmethod
-    def month_conversion(cls, month: str) -> datetime:
-        return datetime.strptime(month, "%Y-%m")
+    resale_price: float  # found one with float type
 
 
 @dataclass
