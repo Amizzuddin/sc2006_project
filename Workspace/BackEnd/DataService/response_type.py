@@ -28,25 +28,25 @@ class resalePriceFeatures(Enum):
 @dataclass
 class fieldsType:
     type: str
-    id: str  # resalePriceFeatures
+    id: str
 
 
 @dataclass
 class recordsType(datasetType):
-    _id: int  # = field_from_dict()
+    _id: int
 
 
 @dataclass
 class resultType:
     resource_id: str
-    total: int
     fields: list[fieldsType]
     records: list[recordsType]
     _links: dict[str, str]
+    total: int
 
 
 @dataclass
 class resalePriceResponse:
     help: str
     success: bool
-    result: resultType  # = field_from_dict()
+    result: resultType
