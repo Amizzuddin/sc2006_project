@@ -3,7 +3,7 @@ from datetime import datetime
 from dacite import from_dict, Config
 from enum import Enum
 from dataclasses import dataclass, make_dataclass, fields
-from pandas import DataFrame
+from pandas import DataFrame, read_csv
 from typing import Any, Optional
 from pathlib import Path
 
@@ -35,17 +35,20 @@ class DatasetHandler:
         ]
         logger.debug(self.dataset_urls)
 
-        self.storage_folder = Path(f"{current_file_dir}/storage")
-        logger.debug(self.storage_folder)
-        self.storage_folder.mkdir(parents=True, exist_ok=True)
+        storage_folder = Path(f"{current_file_dir}/storage")
+        logger.debug(storage_folder)
+        storage_folder.mkdir(parents=True, exist_ok=True)
 
-        self.storage_file_name: str = "dataset.csv"
-        storage_file_directory = join(self.storage_folder, self.storage_file_name)
-        if not isfile(storage_file_directory):
-            logger.debug(f"No storage file found in {storage_file_directory}")
+        storage_file_name: str = "dataset.csv"
+        self.storage_file_directory = join(storage_folder, storage_file_name)
+        if not isfile(self.storage_file_directory):
+            logger.debug(f"No storage file found in {self.storage_file_directory}")
             dataset = self.__get_all_datasets()
-            dataframe = self.__dataframe_conversion(dataset=dataset)
-            dataframe.to_csv(storage_file_directory, index=False)
+            dataframe = self.__dataset_conversion(dataset=dataset)
+            dataframe.to_csv(self.storage_file_directory, index=False)
+
+        if self.is_dataset_updated():
+            self.__update_storage_dataframe()
 
     def __get_all_datasets(self) -> list[datasetType]:
         dataset: list[datasetType] = list()
@@ -59,21 +62,37 @@ class DatasetHandler:
         logger.debug(len(dataset))
         return dataset
 
-    def __dataframe_conversion(self, dataset: list[datasetType]) -> DataFrame:
+    def __dataset_conversion(self, dataset: list[datasetType]) -> DataFrame:
         dataframe = DataFrame(dataset)
         logger.debug(f"\n{dataframe}")
         dataframe.drop("_id", axis="columns", inplace=True)  # NOTE: cannot access via object attributes
         logger.debug(f"\n{dataframe}")
         return dataframe
 
-    def __is_new_dataset_available(self) -> bool:
-        pass
+    def is_dataset_updated(self) -> bool:
+        current_dataset_size = len(read_csv(self.storage_file_directory))
+        logger.debug(current_dataset_size)
 
-    def is_new_dataframe(self) -> bool:
-        pass
+        api_dataset_size: int = 0
+        for dataset_url in self.dataset_urls:
+            response_data = get_api_data(dataset_url)
+
+            if response_data is None:  # Consider raise error?
+                continue
+
+            translated_response_date = self.__translate_response_data(response_data=response_data)
+            api_dataset_size += translated_response_date.result.total
+
+        if api_dataset_size == current_dataset_size:
+            return False
+
+        return True
 
     def get_dataframe(self) -> DataFrame:
-        pass
+        return read_csv(self.storage_file_directory)
+
+    def __update_storage_dataframe(self) -> bool:
+        logger.debug("update storage dataset")
 
     # REMARKS: This method gets all the dataset based on the given API (if start is provided all data received)
     def __get_dataset(self, api_url: str) -> list[datasetType]:
@@ -88,22 +107,7 @@ class DatasetHandler:
             if response_data is None:
                 return temp_dataset
 
-            translated_response_data = from_dict(
-                data_class=resalePriceResponse,
-                data=response_data,
-                config=Config(
-                    cast=[Enum, int],
-                    type_hooks={
-                        datetime: lambda month_str: datetime.strptime(month_str, "%Y-%m"),
-                        float: lambda str_input: float(str_input),
-                        datasetApiLinks: lambda _links_dict: datasetApiLinks(**_links_dict),
-                        storeyRange: storey_range_conversion,
-                        remainingLease: remaining_lease_conversion,
-                        locationTypeCode: town_conversion,
-                        flatTypeCode: flat_type_conversion,
-                    },
-                ),
-            )
+            translated_response_data = self.__translate_response_data(response_data=response_data)
 
             if total_dataset is None:
                 total_dataset = translated_response_data.result.total
@@ -129,7 +133,23 @@ class DatasetHandler:
         logger.debug(len(temp_dataset))
         return temp_dataset
 
-    # def __
+    def __translate_response_data(self, response_data: dict[str, Any]) -> resalePriceResponse:
+        return from_dict(
+            data_class=resalePriceResponse,
+            data=response_data,
+            config=Config(
+                cast=[Enum, int],
+                type_hooks={
+                    datetime: lambda month_str: datetime.strptime(month_str, "%Y-%m"),
+                    float: lambda str_input: float(str_input),
+                    datasetApiLinks: lambda _links_dict: datasetApiLinks(**_links_dict),
+                    storeyRange: storey_range_conversion,
+                    remainingLease: remaining_lease_conversion,
+                    locationTypeCode: town_conversion,
+                    flatTypeCode: flat_type_conversion,
+                },
+            ),
+        )
 
 
 if __name__ == "__main__":
@@ -137,4 +157,4 @@ if __name__ == "__main__":
     logger.info("Starting Dataset Handler Unit Test")
 
     datasetHandler = DatasetHandler()
-    # datasetHandler.get_dataset()
+    # datasetHandler.get_dataframe()
