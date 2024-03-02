@@ -1,0 +1,140 @@
+import traceback
+from datetime import datetime
+from dacite import from_dict, Config
+from enum import Enum
+from dataclasses import dataclass, make_dataclass, fields
+from pandas import DataFrame
+from typing import Any, Optional
+from pathlib import Path
+
+# adding lines 5 to 9 so that able to import files from parent folder
+import sys
+from os.path import dirname, realpath, join, isfile
+
+current_file_dir = dirname(realpath(__file__))
+file_dir = join(current_file_dir, "../../..")
+sys.path.insert(0, file_dir)
+
+from Workspace.logger import logger
+from Workspace.data_type import datasetType, storeyRange, remainingLease, locationTypeCode, flatTypeCode
+from Workspace.common import storey_range_conversion, remaining_lease_conversion, town_conversion, flat_type_conversion
+from Workspace.BackEnd.DataService.response_type import resalePriceResponse, datasetApiLinks, recordsType
+from Workspace.BackEnd.DataService.common import get_api_data
+
+if __name__ == "__main__":
+    import logging
+
+
+class DatasetHandler:
+
+    def __init__(self) -> None:
+        self.dataset_search_url: str = "https://data.gov.sg/api/action/datastore_search?resource_id="
+        self.dataset_urls: list[str] = [
+            "d_ea9ed51da2787afaf8e51f827c304208",  # Jan,2015 to Dec,2016 last_link: &offset=37100
+            "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",  # Jan,2017 onwards
+        ]
+        logger.debug(self.dataset_urls)
+
+        self.storage_folder = Path(f"{current_file_dir}/storage")
+        logger.debug(self.storage_folder)
+        self.storage_folder.mkdir(parents=True, exist_ok=True)
+
+        self.storage_file_name: str = "dataset.csv"
+        storage_file_directory = join(self.storage_folder, self.storage_file_name)
+        if not isfile(storage_file_directory):
+            logger.debug(f"No storage file found in {storage_file_directory}")
+            dataset = self.__get_all_datasets()
+            dataframe = self.__dataframe_conversion(dataset=dataset)
+            dataframe.to_csv(storage_file_directory, index=False)
+
+    def __get_all_datasets(self) -> list[datasetType]:
+        dataset: list[datasetType] = list()
+
+        for dataset_url in self.dataset_urls:
+            temp_dataset = self.__get_dataset(self.dataset_search_url + dataset_url)
+            if not temp_dataset:  # empty dataset
+                continue
+            dataset.extend(temp_dataset)
+
+        logger.debug(len(dataset))
+        return dataset
+
+    def __dataframe_conversion(self, dataset: list[datasetType]) -> DataFrame:
+        dataframe = DataFrame(dataset)
+        logger.debug(f"\n{dataframe}")
+        dataframe.drop("_id", axis="columns", inplace=True)  # NOTE: cannot access via object attributes
+        logger.debug(f"\n{dataframe}")
+        return dataframe
+
+    def __is_new_dataset_available(self) -> bool:
+        pass
+
+    def is_new_dataframe(self) -> bool:
+        pass
+
+    def get_dataframe(self) -> DataFrame:
+        pass
+
+    # REMARKS: This method gets all the dataset based on the given API (if start is provided all data received)
+    def __get_dataset(self, api_url: str) -> list[datasetType]:
+
+        temp_dataset: list[datasetType] = list()
+        total_dataset: Optional[int] = None
+
+        while True:
+            logger.debug(api_url)
+            response_data = get_api_data(api_url)
+
+            if response_data is None:
+                return temp_dataset
+
+            translated_response_data = from_dict(
+                data_class=resalePriceResponse,
+                data=response_data,
+                config=Config(
+                    cast=[Enum, int],
+                    type_hooks={
+                        datetime: lambda month_str: datetime.strptime(month_str, "%Y-%m"),
+                        float: lambda str_input: float(str_input),
+                        datasetApiLinks: lambda _links_dict: datasetApiLinks(**_links_dict),
+                        storeyRange: storey_range_conversion,
+                        remainingLease: remaining_lease_conversion,
+                        locationTypeCode: town_conversion,
+                        flatTypeCode: flat_type_conversion,
+                    },
+                ),
+            )
+
+            if total_dataset is None:
+                total_dataset = translated_response_data.result.total
+                logger.debug(total_dataset)
+
+            total_dataset
+            logger.debug(len(translated_response_data.result.records))
+
+            if not translated_response_data.result.records:  # no records
+                break
+
+            temp_dataset.extend(translated_response_data.result.records)
+
+            logger.debug(api_url)
+            if translated_response_data.result._links.prev is not None:
+                logger.debug(translated_response_data.result._links.prev)
+            logger.debug(translated_response_data.result._links.start)
+            logger.debug(translated_response_data.result._links.next)
+
+            split_api_url = api_url.split(translated_response_data.result._links.start)
+            api_url = split_api_url[0] + translated_response_data.result._links.next
+
+        logger.debug(len(temp_dataset))
+        return temp_dataset
+
+    # def __
+
+
+if __name__ == "__main__":
+    logger.setLevel(logging.DEBUG)
+    logger.info("Starting Dataset Handler Unit Test")
+
+    datasetHandler = DatasetHandler()
+    # datasetHandler.get_dataset()

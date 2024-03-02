@@ -45,28 +45,29 @@ def remaining_lease_conversion(remaining_lease: str) -> remainingLease:
 
 
 def town_conversion(town: Union[locationType, str]) -> locationTypeCode:
-    logger.debug(f"{town}: {type(town)}")
+    # logger.debug(f"{town}: {type(town)}")
 
     if isinstance(town, str):
         town = locationType(town)
 
-    logger.debug(f"{town}: {type(town)}")
+    # logger.debug(f"{town}: {type(town)}")
     enum_list = list(locationType)
-    logger.debug(enum_list)
-    logger.debug(len(enum_list))
-    logger.debug(enum_list.index(town) + 1)
+    # logger.debug(enum_list)
+    # logger.debug(len(enum_list))
+    # logger.debug(enum_list.index(town) + 1)
     return enum_list.index(town) + 1
 
 
 def flat_type_conversion(flat_type: Union[flatType, str]) -> flatTypeCode:
+    # logger.debug(f"{flat_type}: {type(flat_type)}")
 
     if isinstance(flat_type, str):
         flat_type = flatType(flat_type)
 
-    logger.debug(f"{flat_type}: {type(flat_type)}")
+    # logger.debug(f"{flat_type}: {type(flat_type)}")
     enum_list = list(flatType)
-    logger.debug(enum_list)
-    logger.debug(len(enum_list))
-    logger.debug(enum_list.index(flat_type) + 1)
+    # logger.debug(enum_list)
+    # logger.debug(len(enum_list))
+    # logger.debug(enum_list.index(flat_type) + 1)
 
     return enum_list.index(flat_type) + 1
