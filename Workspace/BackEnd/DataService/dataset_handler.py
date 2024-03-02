@@ -1,8 +1,9 @@
 import traceback
+import yaml
 from datetime import datetime
 from dacite import from_dict, Config
 from enum import Enum
-from dataclasses import dataclass, make_dataclass, fields
+from dataclasses import dataclass, make_dataclass, fields, asdict
 from pandas import DataFrame, read_csv
 from typing import Any, Optional
 from pathlib import Path
@@ -16,9 +17,10 @@ file_dir = join(current_file_dir, "../../..")
 sys.path.insert(0, file_dir)
 
 from Workspace.logger import logger
+from Workspace.BackEnd.DataService.config import manifestConfig
 from Workspace.data_type import datasetType, storeyRange, remainingLease, locationTypeCode, flatTypeCode
 from Workspace.common import storey_range_conversion, remaining_lease_conversion, town_conversion, flat_type_conversion
-from Workspace.BackEnd.DataService.response_type import resalePriceResponse, datasetApiLinks, recordsType
+from Workspace.BackEnd.DataService.data_type import resalePriceResponse, datasetApiLinks, recordsType
 from Workspace.BackEnd.DataService.common import get_api_data
 
 if __name__ == "__main__":
@@ -39,16 +41,41 @@ class DatasetHandler:
         logger.debug(storage_folder)
         storage_folder.mkdir(parents=True, exist_ok=True)
 
-        storage_file_name: str = "dataset.csv"
-        self.storage_file_directory = join(storage_folder, storage_file_name)
-        if not isfile(self.storage_file_directory):
-            logger.debug(f"No storage file found in {self.storage_file_directory}")
-            dataset = self.__get_all_datasets()
-            dataframe = self.__dataset_conversion(dataset=dataset)
-            dataframe.to_csv(self.storage_file_directory, index=False)
+        manifest_file_name: str = "manifest.yml"
+        self.manifest_filepath = Path(join(storage_folder, manifest_file_name))
+        if not isfile(self.manifest_filepath):
+            logger.warning(f"No manifest file found in '{self.manifest_filepath}' will generate one")
+            self.__create_manifest()
+        self.manifest_config = self.__load_manifest()
 
-        if self.is_dataset_updated():
-            self.__update_storage_dataframe()
+        # storage_file_name: str = "dataset.csv"
+        # self.storage_file_directory = Path(join(storage_folder, storage_file_name))
+        # if not isfile(self.storage_file_directory):
+        #     logger.debug(f"No storage file found in {self.storage_file_directory}")
+        #     dataset = self.__get_all_datasets()
+        #     dataframe = self.__dataset_conversion(dataset=dataset)
+        #     dataframe.to_csv(self.storage_file_directory, index=False)
+
+        # self.update_dataset()
+
+    def __create_manifest(self) -> None:
+        try:
+            with open(self.manifest_filepath, "w+") as file:
+                temp = manifestConfig()
+                temp = asdict(temp)
+                logger.debug(temp)
+                temp.pop("FILE_PATH")
+                logger.debug(temp)
+                yaml_output = yaml.dump(temp, default_flow_style=False)
+                file.write(yaml_output)
+        except Exception as ex:
+            logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
+
+    def __load_manifest(self) -> manifestConfig:
+        temp = manifestConfig(self.manifest_filepath)
+        temp.load(self.manifest_filepath)
+        logger.debug(temp)
+        return temp
 
     def __get_all_datasets(self) -> list[datasetType]:
         dataset: list[datasetType] = list()
@@ -69,13 +96,19 @@ class DatasetHandler:
         logger.debug(f"\n{dataframe}")
         return dataframe
 
-    def is_dataset_updated(self) -> bool:
+    def update_dataset(self) -> None:
+        new_dataset_size = self.__get_api_dataset_size()
+        if new_dataset_size == 0:
+            return
+        self.__update_storage_dataframe(new_dataset_size)
+
+    def __get_api_dataset_size(self) -> int:
         current_dataset_size = len(read_csv(self.storage_file_directory))
         logger.debug(current_dataset_size)
 
         api_dataset_size: int = 0
         for dataset_url in self.dataset_urls:
-            response_data = get_api_data(dataset_url)
+            response_data = get_api_data(self.dataset_search_url + dataset_url)
 
             if response_data is None:  # Consider raise error?
                 continue
@@ -83,16 +116,13 @@ class DatasetHandler:
             translated_response_date = self.__translate_response_data(response_data=response_data)
             api_dataset_size += translated_response_date.result.total
 
-        if api_dataset_size == current_dataset_size:
-            return False
+        return api_dataset_size
 
-        return True
+    def __update_storage_dataframe(self, new_dataset_size: int) -> bool:
+        logger.debug(new_dataset_size)
 
     def get_dataframe(self) -> DataFrame:
         return read_csv(self.storage_file_directory)
-
-    def __update_storage_dataframe(self) -> bool:
-        logger.debug("update storage dataset")
 
     # REMARKS: This method gets all the dataset based on the given API (if start is provided all data received)
     def __get_dataset(self, api_url: str) -> list[datasetType]:
