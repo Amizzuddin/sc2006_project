@@ -67,6 +67,51 @@ class predictPriceParameters:  # UML states as inputParameters
     lease_commence_date: int
 
 
+def get_int_from_str(data: str) -> list[int]:
+
+    return_list: list[int] = list()
+
+    if not isinstance(data, str):
+        logger.error(f"Invalid type: {type(data)}")
+        return return_list
+
+    return [int(number_string) for number_string in findall(r"\b\d+\b", data)]
+
+
+@dataclass
+class storeyRange:
+    description: str
+    category: int  # when category == 0  it is undefined
+
+    def __init__(self, storey_range: str) -> None:
+        self.description = storey_range
+
+        storey_range_int = get_int_from_str(storey_range)
+        if len(storey_range_int) != 2:
+            logger.error(f"Invalid storey_range: {storey_range_int}")
+            self.category = 0
+            return
+        self.category = int(sum(storey_range_int) / 6) + 1
+
+
+@dataclass
+class remainingLease:
+    months: int  # when months == 0  it is undefined
+
+    def __init__(self, remaining_lease: str) -> None:
+        years_months_int = get_int_from_str(remaining_lease)
+        logger.debug(years_months_int)
+
+        if len(years_months_int) != 2:
+            logger.error(f"Invalid remaining_lease: {years_months_int}")
+            self.months = 0
+            return
+        self.months = years_months_int[0] * 12 + years_months_int[1]
+
+    def get_years(self) -> int:
+        return int(self.months / 12)
+
+
 @dataclass
 class datasetType:
     month: datetime
@@ -80,6 +125,10 @@ class datasetType:
     lease_commence_date: int
     remaining_lease: remainingLease
     resale_price: float  # found one with float type
+
+    @classmethod
+    def month_conversion(cls, month: str) -> datetime:
+        return datetime.strptime(month, "%Y-%m")
 
 
 @dataclass
