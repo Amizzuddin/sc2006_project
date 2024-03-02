@@ -1,7 +1,16 @@
 from dataclasses import dataclass
 from enum import Enum
+from datetime import date, datetime
 from typing import Optional
-from datetime import date
+from re import findall
+
+import sys
+from os.path import dirname, realpath, join
+
+file_dir = dirname(realpath(__file__))
+file_dir = join(file_dir, "../../..")
+sys.path.insert(0, file_dir)
+from Workspace.logger import logger
 
 
 class locationType(Enum):
@@ -45,26 +54,75 @@ class flatType(Enum):
 
 @dataclass
 class predictPriceParameters:  # UML states as inputParameters
-    town: locationType  # UML states as location_type
+    location_type: locationType
     flat_type: flatType
     storey_range: str
     floor_area_sqm: int
     lease_commence_date: int
 
 
+def get_int_from_str(data: str) -> list[int]:
+
+    return_list: list[int] = list()
+
+    if not isinstance(data, str):
+        logger.error(f"Invalid type: {type(data)}")
+        return return_list
+
+    return [int(number_string) for number_string in findall(r"\b\d+\b", data)]
+
+
 @dataclass
-class datasetType:  # requires to map this to Enum datasetFeatures (may not be required)
-    month: str  # date
+class storeyRange:
+    description: str
+    category: int  # when category == 0  it is undefined
+
+    def __init__(self, storey_range: str) -> None:
+        self.description = storey_range
+
+        storey_range_int = get_int_from_str(storey_range)
+        if len(storey_range_int) != 2:
+            logger.error(f"Invalid storey_range: {storey_range_int}")
+            self.category = 0
+            return
+        self.category = int(sum(storey_range_int) / 6) + 1
+
+
+@dataclass
+class remainingLease:
+    months: int  # when months == 0  it is undefined
+
+    def __init__(self, remaining_lease: str) -> None:
+        years_months_int = get_int_from_str(remaining_lease)
+        logger.debug(years_months_int)
+
+        if len(years_months_int) != 2:
+            logger.error(f"Invalid remaining_lease: {years_months_int}")
+            self.months = 0
+            return
+        self.months = years_months_int[0] * 12 + years_months_int[1]
+
+    def get_years(self) -> int:
+        return int(self.months / 12)
+
+
+@dataclass
+class datasetType:
+    month: datetime
     town: locationType
     flat_type: flatType
     block: str  # can be either numeric or alphanumberic
     street_name: str
-    storey_range: str
+    storey_range: storeyRange
     floor_area_sqm: int
     flat_model: str
     lease_commence_date: int
-    remaining_lease: str  # int
+    remaining_lease: remainingLease
     resale_price: int
+
+    @classmethod
+    def month_conversion(cls, month: str) -> datetime:
+        return datetime.strptime(month, "%Y-%m")
 
 
 @dataclass
