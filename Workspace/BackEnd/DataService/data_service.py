@@ -16,7 +16,11 @@ from Workspace.logger import logger
 # NOTE: functions of class has to be async
 class DataService:
     def __init__(self) -> None:
-        pass
+        self.dataset_urls: list[str] = [
+            "d_ea9ed51da2787afaf8e51f827c304208",  # Jan,2015 to Dec,2016 last_link: &offset=37100
+            # "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",  # Jan,2017 onwards
+        ]
+        logger.debug(self.dataset_urls)
 
     def execute(self) -> None:
         pass

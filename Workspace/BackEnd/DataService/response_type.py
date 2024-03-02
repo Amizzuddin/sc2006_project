@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from typing import Optional
 
 # adding lines 5 to 9 so that able to import files from parent folder
 import sys
@@ -27,7 +28,7 @@ class resalePriceFeatures(Enum):
 
 @dataclass
 class fieldsType:
-    type: str
+    type: str  # determines the data type of the dataset column/label
     id: str
 
 
@@ -37,11 +38,18 @@ class recordsType(datasetType):
 
 
 @dataclass
+class datasetApiLinks:
+    start: str
+    next: str
+    prev: Optional[str] = None
+
+
+@dataclass
 class resultType:
     resource_id: str
     fields: list[fieldsType]
     records: list[recordsType]
-    _links: dict[str, str]
+    _links: datasetApiLinks
     total: int
 
 
