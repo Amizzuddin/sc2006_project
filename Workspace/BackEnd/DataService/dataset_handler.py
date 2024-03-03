@@ -1,6 +1,7 @@
 import traceback
 import yaml
-from datetime import datetime
+from datetime import datetime, date
+from dateutil.relativedelta import relativedelta
 from dacite import from_dict, Config
 from enum import Enum
 from dataclasses import dataclass, make_dataclass, fields, asdict
@@ -10,6 +11,7 @@ from pathlib import Path
 
 # adding lines 5 to 9 so that able to import files from parent folder
 import sys
+from os import listdir
 from os.path import dirname, realpath, join, isfile
 
 current_file_dir = dirname(realpath(__file__))
@@ -20,7 +22,13 @@ from Workspace.logger import logger
 from Workspace.BackEnd.DataService.config import manifestConfig
 from Workspace.data_type import datasetType, storeyRange, remainingLease, locationTypeCode, flatTypeCode
 from Workspace.common import storey_range_conversion, remaining_lease_conversion, town_conversion, flat_type_conversion
-from Workspace.BackEnd.DataService.data_type import resalePriceResponse, datasetApiLinks, recordsType
+from Workspace.BackEnd.DataService.data_type import (
+    resalePriceResponse,
+    datasetApiLinks,
+    recordsType,
+    datasetManifest,
+    manifestRangeType,
+)
 from Workspace.BackEnd.DataService.common import get_api_data
 
 if __name__ == "__main__":
@@ -37,31 +45,41 @@ class DatasetHandler:
         ]
         logger.debug(self.dataset_urls)
 
-        storage_folder = Path(f"{current_file_dir}/storage")
-        logger.debug(storage_folder)
-        storage_folder.mkdir(parents=True, exist_ok=True)
+        self.storage_folder = Path(f"{current_file_dir}/storage")
+        logger.debug(self.storage_folder)
+        self.storage_folder.mkdir(parents=True, exist_ok=True)
 
         manifest_file_name: str = "manifest.yml"
-        self.manifest_filepath = Path(join(storage_folder, manifest_file_name))
+        self.manifest_filepath = Path(join(self.storage_folder, manifest_file_name))
         if not isfile(self.manifest_filepath):
             logger.warning(f"No manifest file found in '{self.manifest_filepath}' will generate one")
-            self.__create_manifest()
-        self.manifest_config = self.__load_manifest()
+            self.__write_manifest()
+        self.manifest_config = manifestConfig(self.manifest_filepath)
+        self.manifest_config.load(self.manifest_filepath)
+        logger.debug(self.manifest_config)
+        self.__load_manifest()
 
         # storage_file_name: str = "dataset.csv"
-        # self.storage_file_directory = Path(join(storage_folder, storage_file_name))
+        # self.storage_file_directory = Path(join(self.storage_folder, storage_file_name))
         # if not isfile(self.storage_file_directory):
-        #     logger.debug(f"No storage file found in {self.storage_file_directory}")
+        #     logger.warning(f"No storage file found in '{self.storage_file_directory}'")
         #     dataset = self.__get_all_datasets()
         #     dataframe = self.__dataset_conversion(dataset=dataset)
         #     dataframe.to_csv(self.storage_file_directory, index=False)
 
         # self.update_dataset()
 
-    def __create_manifest(self) -> None:
+    def __create_year_range(self) -> None:
+        pass
+
+    def __write_manifest(self, manifest: Optional[manifestConfig] = None) -> None:
+
+        temp = manifestConfig()
+        if manifest is not None:
+            temp = manifest
+
         try:
             with open(self.manifest_filepath, "w+") as file:
-                temp = manifestConfig()
                 temp = asdict(temp)
                 logger.debug(temp)
                 temp.pop("FILE_PATH")
@@ -72,10 +90,52 @@ class DatasetHandler:
             logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
 
     def __load_manifest(self) -> manifestConfig:
-        temp = manifestConfig(self.manifest_filepath)
-        temp.load(self.manifest_filepath)
-        logger.debug(temp)
-        return temp
+        # logger.debug(temp)
+        # return temp
+        if not self.manifest_config.manifest:  # no config found
+
+            self.__update_manifest()
+            # if not self.__is_dataset_in_storage():
+            #     pass
+            # self.__get_all_datasets()
+            # if listdir(self)
+
+    def __update_manifest(self) -> None:
+        start_date = date(2015, 1, 1)
+        today = datetime.now()
+        end_date = date(today.year, today.month, 1)
+        logger.debug(f"{start_date} to {end_date}")
+
+        dataset_record_years: list[datasetManifest] = list()
+        while start_date <= end_date:
+            temp_manifest = datasetManifest(start_date)
+            logger.debug(temp_manifest)
+            start_date += relativedelta(years=1)
+
+            if not self.manifest_config.manifest:
+                self.manifest_config.manifest.append(temp_manifest)
+                continue
+
+            # logger.debug(any(temp_manifest is manifest.start for manifest in self.manifest_config.manifest))
+            if not any(temp_manifest is manifest.start for manifest in self.manifest_config.manifest):
+                self.manifest_config.manifest.append(temp_manifest)
+                continue
+
+        logger.debug(self.manifest_config)
+        self.__write_manifest(self.manifest_config)
+
+    def __is_dataset_in_storage(self) -> bool:
+        logger.debug(listdir(self.storage_folder))
+        for file in listdir(self.storage_folder):
+            logger.debug(file)
+            temp = file.split(sep=".")
+            file_name = temp[0]
+            file_extension = temp[-1]
+            logger.debug(f"{file_name}.{file_extension}")
+            if file_extension == "csv":
+                return True
+
+        return False
 
     def __get_all_datasets(self) -> list[datasetType]:
         dataset: list[datasetType] = list()
@@ -126,12 +186,11 @@ class DatasetHandler:
 
     # REMARKS: This method gets all the dataset based on the given API (if start is provided all data received)
     def __get_dataset(self, api_url: str) -> list[datasetType]:
-
+        logger.debug(api_url)
         temp_dataset: list[datasetType] = list()
         total_dataset: Optional[int] = None
 
         while True:
-            logger.debug(api_url)
             response_data = get_api_data(api_url)
 
             if response_data is None:
@@ -157,8 +216,8 @@ class DatasetHandler:
             logger.debug(translated_response_data.result._links.start)
             logger.debug(translated_response_data.result._links.next)
 
-            split_api_url = api_url.split(translated_response_data.result._links.start)
-            api_url = split_api_url[0] + translated_response_data.result._links.next
+            # split_api_url = api_url.split(translated_response_data.result._links.start)
+            # api_url = split_api_url[0] + translated_response_data.result._links.next
 
         logger.debug(len(temp_dataset))
         return temp_dataset
