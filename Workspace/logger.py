@@ -5,7 +5,7 @@ from datetime import timedelta
 from enum import Enum
 
 logger = logging.getLogger("sc2006_project")
-# logger.setLevel(logging.DEBUG)
+logger.setLevel(logging.DEBUG)
 logger.propagate = True  # This is needed for pytest caplog fixture (log output assertion)
 # this will autoflush every command
 
