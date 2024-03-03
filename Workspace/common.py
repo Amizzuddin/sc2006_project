@@ -21,6 +21,7 @@ def get_int_from_str(data: str) -> list[int]:
     return [int(number_string) for number_string in findall(r"\b\d+\b", data)]
 
 
+# not required
 def storey_range_conversion(storey_range: Union[str, int]) -> storeyRange:
 
     if isinstance(storey_range, str):
@@ -35,6 +36,7 @@ def storey_range_conversion(storey_range: Union[str, int]) -> storeyRange:
         return f"{temp-2} TO {temp}"
 
 
+# keep it as years instead
 def remaining_lease_conversion(remaining_lease: str) -> remainingLease:
     years_months_int = get_int_from_str(remaining_lease)
 
