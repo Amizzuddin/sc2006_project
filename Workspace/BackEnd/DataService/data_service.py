@@ -1,5 +1,5 @@
 import traceback
-
+from dataclasses import asdict
 
 if __name__ == "__main__":
     import sys
@@ -19,6 +19,10 @@ class DataService:
         pass
 
     def execute(self) -> None:
+        pass
+
+    def get_weather_forecast() -> weatherInfo:
+        asdict()
         pass
 
 

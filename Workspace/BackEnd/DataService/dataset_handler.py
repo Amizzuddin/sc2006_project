@@ -59,6 +59,8 @@ class DatasetHandler:
         logger.debug(self.manifest_config)
         self.__load_manifest()
 
+        self.__get_all_datasets()
+
         # storage_file_name: str = "dataset.csv"
         # self.storage_file_directory = Path(join(self.storage_folder, storage_file_name))
         # if not isfile(self.storage_file_directory):
@@ -95,8 +97,8 @@ class DatasetHandler:
         if not self.manifest_config.manifest:  # no config found
 
             self.__update_manifest()
-            # if not self.__is_dataset_in_storage():
-            #     self.__get_all_datasets()
+            if not self.__is_dataset_in_storage():
+                self.__get_all_datasets()
             # if listdir(self)
 
     def __update_manifest(self, data: Optional[datasetManifest] = None) -> None:
@@ -203,10 +205,10 @@ class DatasetHandler:
 
         retrieved_manifest: Optional[datasetManifest]
         for manifest in self.manifest_config.manifest:
-            if manifest.start != dataset_start:
-                continue
-            retrieved_manifest = manifest
-            break
+            logger.debug(manifest)
+            if (dataset_start >= manifest.start.date) and (dataset_start <= manifest.end.date):
+                retrieved_manifest = manifest
+                break
 
         if retrieved_manifest is None:
             # self.__update_manifest()
@@ -214,6 +216,7 @@ class DatasetHandler:
             logger.warning(f"Unable to retrieve manifest for the given start dataset {dataset}")
             # this should not return false instead need to check with manifest first and do a check for second time
 
+        logger.debug("Continue further checks")
         # if retrieved_manifest.
 
     def __update_storage_dataset(self) -> None:

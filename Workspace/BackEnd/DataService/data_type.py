@@ -1,4 +1,6 @@
 from dataclasses import dataclass, field
+from dataclasses_json import dataclass_json
+from dateutil.relativedelta import relativedelta
 from enum import Enum
 from typing import Optional
 from datetime import datetime
@@ -11,6 +13,7 @@ file_dir = dirname(realpath(__file__))
 file_dir = join(file_dir, "../../..")
 sys.path.insert(0, file_dir)
 
+from Workspace.logger import logger
 from Workspace.data_type import datasetType
 
 
@@ -63,18 +66,27 @@ class resalePriceResponse:
     result: resultType
 
 
+@dataclass_json
 @dataclass
 class manifestRangeType:
     date: datetime
-    link: str
+    link: str = ""
 
 
+@dataclass_json
 @dataclass
 class datasetManifest:
     # start: datetime
     # end: datetime
     # links: list[str] = field(default_factory= lambda: list)
 
-    file: str
     start: manifestRangeType
     end: manifestRangeType
+    file: str
+    total: int = 0  # indicates total dataset in the file
+
+    def __init__(self, start: datetime):
+        logger.debug(start)
+        self.start = manifestRangeType(date=start)
+        self.end = manifestRangeType(date=start + relativedelta(months=11))
+        self.file = f"{self.start.date.year}_dataset.csv"
