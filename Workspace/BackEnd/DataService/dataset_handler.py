@@ -6,7 +6,7 @@ from dacite import from_dict, Config
 from enum import Enum
 from dataclasses import dataclass, make_dataclass, fields, asdict
 from pandas import DataFrame, read_csv
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from pathlib import Path
 
 # adding lines 5 to 9 so that able to import files from parent folder
@@ -96,17 +96,25 @@ class DatasetHandler:
 
             self.__update_manifest()
             # if not self.__is_dataset_in_storage():
-            #     pass
-            # self.__get_all_datasets()
+            #     self.__get_all_datasets()
             # if listdir(self)
 
-    def __update_manifest(self) -> None:
+    def __update_manifest(self, data: Optional[datasetManifest] = None) -> None:
+
+        if data is None:
+            self.__generate_template_manifest()
+
+        # elif isinstance(data)
+
+        logger.debug(self.manifest_config)
+        self.__write_manifest(self.manifest_config)
+
+    def __generate_template_manifest(self) -> None:
         start_date = date(2015, 1, 1)
         today = datetime.now()
         end_date = date(today.year, today.month, 1)
-        logger.debug(f"{start_date} to {end_date}")
 
-        dataset_record_years: list[datasetManifest] = list()
+        logger.debug(f"Generate template manifest from {start_date} to {end_date}")
         while start_date <= end_date:
             temp_manifest = datasetManifest(start_date)
             logger.debug(temp_manifest)
@@ -116,13 +124,12 @@ class DatasetHandler:
                 self.manifest_config.manifest.append(temp_manifest)
                 continue
 
-            # logger.debug(any(temp_manifest is manifest.start for manifest in self.manifest_config.manifest))
             if not any(temp_manifest is manifest.start for manifest in self.manifest_config.manifest):
                 self.manifest_config.manifest.append(temp_manifest)
                 continue
 
-        logger.debug(self.manifest_config)
-        self.__write_manifest(self.manifest_config)
+        # logger.debug(self.manifest_config)
+        # self.__write_manifest(self.manifest_config)
 
     def __is_dataset_in_storage(self) -> bool:
         logger.debug(listdir(self.storage_folder))
@@ -148,6 +155,69 @@ class DatasetHandler:
 
         logger.debug(len(dataset))
         return dataset
+
+    def __get_dataset(self, api_url: str) -> list[datasetType]:
+        logger.debug(api_url)
+        temp_dataset: list[datasetType] = list()
+        total_dataset: Optional[int] = None
+
+        while True:
+            response_data = get_api_data(api_url)
+
+            if response_data is None:
+                return temp_dataset
+
+            translated_response_data = self.__translate_response_data(response_data=response_data)
+
+            if total_dataset is None:  # purpose to check if api_dataset["total"] == monitored "total_dataset"
+                total_dataset = translated_response_data.result.total
+                logger.debug(total_dataset)
+
+            if not self.__response_data_validation(translated_response_data):
+                break
+
+            # temp_dataset.extend(translated_response_data.result.records)
+
+            # logger.debug(api_url)
+            # if translated_response_data.result._links.prev is not None:
+            #     logger.debug(translated_response_data.result._links.prev)
+            # logger.debug(translated_response_data.result._links.start)
+            # logger.debug(translated_response_data.result._links.next)
+
+            # split_api_url = api_url.split(translated_response_data.result._links.start)
+            # api_url = split_api_url[0] + translated_response_data.result._links.next
+
+        logger.debug(len(temp_dataset))
+        return temp_dataset
+
+    def __response_data_validation(self, data: resalePriceResponse) -> None:
+
+        logger.debug(len(data.result.records))
+
+        if not data.result.records:  # no records
+            return False
+
+        dataset = data.result.records[0]
+        dataset_start = dataset.month
+        logger(dataset_start)
+
+        retrieved_manifest: Optional[datasetManifest]
+        for manifest in self.manifest_config.manifest:
+            if manifest.start != dataset_start:
+                continue
+            retrieved_manifest = manifest
+            break
+
+        if retrieved_manifest is None:
+            # self.__update_manifest()
+            # self.__dataset_checks(dataset)
+            logger.warning(f"Unable to retrieve manifest for the given start dataset {dataset}")
+            # this should not return false instead need to check with manifest first and do a check for second time
+
+        # if retrieved_manifest.
+
+    def __update_storage_dataset(self) -> None:
+        pass
 
     def __dataset_conversion(self, dataset: list[datasetType]) -> DataFrame:
         dataframe = DataFrame(dataset)
@@ -185,42 +255,6 @@ class DatasetHandler:
         return read_csv(self.storage_file_directory)
 
     # REMARKS: This method gets all the dataset based on the given API (if start is provided all data received)
-    def __get_dataset(self, api_url: str) -> list[datasetType]:
-        logger.debug(api_url)
-        temp_dataset: list[datasetType] = list()
-        total_dataset: Optional[int] = None
-
-        while True:
-            response_data = get_api_data(api_url)
-
-            if response_data is None:
-                return temp_dataset
-
-            translated_response_data = self.__translate_response_data(response_data=response_data)
-
-            if total_dataset is None:
-                total_dataset = translated_response_data.result.total
-                logger.debug(total_dataset)
-
-            total_dataset
-            logger.debug(len(translated_response_data.result.records))
-
-            if not translated_response_data.result.records:  # no records
-                break
-
-            temp_dataset.extend(translated_response_data.result.records)
-
-            logger.debug(api_url)
-            if translated_response_data.result._links.prev is not None:
-                logger.debug(translated_response_data.result._links.prev)
-            logger.debug(translated_response_data.result._links.start)
-            logger.debug(translated_response_data.result._links.next)
-
-            # split_api_url = api_url.split(translated_response_data.result._links.start)
-            # api_url = split_api_url[0] + translated_response_data.result._links.next
-
-        logger.debug(len(temp_dataset))
-        return temp_dataset
 
     def __translate_response_data(self, response_data: dict[str, Any]) -> resalePriceResponse:
         return from_dict(
