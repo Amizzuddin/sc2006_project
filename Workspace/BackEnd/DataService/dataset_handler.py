@@ -45,9 +45,9 @@ class DatasetHandler:
         ]
         logger.debug(self.dataset_urls)
 
-        storage_folder = Path(f"{current_file_dir}/storage")
-        logger.debug(storage_folder)
-        storage_folder.mkdir(parents=True, exist_ok=True)
+        self.storage_folder = Path(f"{current_file_dir}/storage")
+        logger.debug(self.storage_folder)
+        self.storage_folder.mkdir(parents=True, exist_ok=True)
 
         manifest_file_name: str = "manifest.yml"
         self.manifest_filepath = Path(join(self.storage_folder, manifest_file_name))
