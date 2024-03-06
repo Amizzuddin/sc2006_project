@@ -9,3 +9,4 @@ requests
 Flask-Bootstrap
 flask
 trio
+dacite

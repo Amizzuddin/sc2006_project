@@ -1,0 +1,81 @@
+manifest:
+- end:
+    date: 2015-12-01
+    link: ''
+  file: 2015_dataset.csv
+  start:
+    date: 2015-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2016-12-01
+    link: ''
+  file: 2016_dataset.csv
+  start:
+    date: 2016-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2017-12-01
+    link: ''
+  file: 2017_dataset.csv
+  start:
+    date: 2017-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2018-12-01
+    link: ''
+  file: 2018_dataset.csv
+  start:
+    date: 2018-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2019-12-01
+    link: ''
+  file: 2019_dataset.csv
+  start:
+    date: 2019-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2020-12-01
+    link: ''
+  file: 2020_dataset.csv
+  start:
+    date: 2020-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2021-12-01
+    link: ''
+  file: 2021_dataset.csv
+  start:
+    date: 2021-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2022-12-01
+    link: ''
+  file: 2022_dataset.csv
+  start:
+    date: 2022-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2023-12-01
+    link: ''
+  file: 2023_dataset.csv
+  start:
+    date: 2023-01-01
+    link: ''
+  total: 0
+- end:
+    date: 2024-12-01
+    link: ''
+  file: 2024_dataset.csv
+  start:
+    date: 2024-01-01
+    link: ''
+  total: 0
