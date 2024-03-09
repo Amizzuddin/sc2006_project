@@ -17,7 +17,7 @@ def load_data(filepath):
     dataframe['storey_range'] = dataframe['storey_range'].apply(
         lambda storey_range: storey_range[:2])
     dataframe['storey_range'] = le.fit_transform(
-        dataframe['storey_range'].astype(str))
+        dataframe['storey_range'].astype(int))
 
     towns = [x for x in dataframe['town'].unique().tolist()]
     town_dict = {town: i+1 for i, town in enumerate(towns)}
