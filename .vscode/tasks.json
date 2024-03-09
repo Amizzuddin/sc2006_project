@@ -13,30 +13,11 @@
             }
         },
         {
-            "label": "Execute Service Type Unit Test",
+            "label": "Execute Service Type Test",
             "type": "shell",
             "command": "python3",
             "args": [
-                "${input:selectServiceType}"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "presentation": {
-                "echo": true,
-                "reveal": "always",
-                "focus": false,
-                "panel": "shared",
-                "showReuseMessage": true,
-                "clear": true
-            }
-        },
-        {
-            "label": "Execute Handler Type Unit Test",
-            "type": "shell",
-            "command": "python3",
-            "args": [
-                "${input:selectHandlerType}"
+                "${input:selectApplicationType}"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -53,7 +34,7 @@
     ],
     "inputs": [
         {
-            "id": "selectServiceType",
+            "id": "selectApplicationType",
             "type": "command",
             "command": "extension.commandvariable.file.pickFile",
             "args": {
@@ -64,23 +45,7 @@
                 "addAsk": false,
                 "showDirs": false,
                 "include": "{**/*.py}",
-                "exclude": "{**/dummy.py,**/logger.py,**/*_handler.py,**/common.py,**/*_type.py}",
-                "keyRemember": "selectedService"
-            }
-        },
-        {
-            "id": "selectHandlerType",
-            "type": "command",
-            "command": "extension.commandvariable.file.pickFile",
-            "args": {
-                "description": "Select Type of Application",
-                "fromFolder": {
-                    "fixed": "${workspaceFolder}"
-                },
-                "addAsk": false,
-                "showDirs": false,
-                "include": "{**/*_handler.py}",
-                "exclude": "{**/dummy.py,**/logger.py,**/common.py,**/*_type.py}",
+                "exclude": "{**/dummy.py,**/logger.py}",
                 "keyRemember": "selectedService"
             }
         },

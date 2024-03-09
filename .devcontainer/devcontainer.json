@@ -5,9 +5,6 @@
   "workspaceFolder": "/root/sc2006_project",
   "customizations": {
     "vscode": {
-      "settings": {
-        "workbench.colorTheme": "Default Dark+"
-      },
       "extensions": [
         "visualstudioexptteam.vscodeintellicode",
         "Atlassian.atlascode", // Project Management
