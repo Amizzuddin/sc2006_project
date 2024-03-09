@@ -5,7 +5,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.model_selection import train_test_split
 import pickle
-# from loadData import load_data
+from Archive.loadData import load_data
 
 
 def train(dataframe):
@@ -42,3 +42,9 @@ def train(dataframe):
     print(result)
 
     return result
+
+
+
+if __name__ == "__main__":
+    dataframe = load_data("Workspace/BackEnd/Prediction/Archive/2017onwards_HDB_resale.csv")
+    train(dataframe)

@@ -9,14 +9,14 @@ import pickle
 # from loadData import load_data
 
 
-def predictPrice(town, flat_type, storey_range, floor_area_sqm,
-                 lease_commence_date):
+def predictPrice(town: str, flat_type: str, storey_range: int, floor_area_sqm: float,
+                 remaining_lease: int):
     input_data = {
         'town': town,
         'flat_type': flat_type,
         'storey_range': storey_range,
         'floor_area_sqm': floor_area_sqm,
-        'lease_commense_date': lease_commence_date,
+        'remaining_lease': remaining_lease,
     }
 
     townDict = {'ANG MO KIO': 1, 'BEDOK': 2, 'BISHAN': 3, 'BUKIT BATOK': 4,
@@ -41,13 +41,19 @@ def predictPrice(town, flat_type, storey_range, floor_area_sqm,
     s_scaler = pickle.load(open(scalername, 'rb'))
     data = s_scaler.transform(data.astype(np.float64))
 
-    print(data)
+    # print(data)
 
     filename = 'hdbknn.sav'
     loaded_model = pickle.load(open(filename, 'rb'))
 
     result = loaded_model.predict(data)
 
-    print(result)
+    # print(result)
 
     return result[0]
+
+
+if __name__ == '__main__':
+    town, flat_type, storey_range, floor_area, remaining_years = 'CLEMENTI', '3 ROOM', 8, 54, 70
+    result = predictPrice(town, flat_type, storey_range, floor_area, remaining_years)
+    print("Predicted Price: ", result)
