@@ -29,6 +29,8 @@ class locationType(Enum):
     BUKIT_TIMAH: str = "BUKIT TIMAH"
     CENTRAL_AREA: str = "CENTRAL AREA"
     CHOA_CHU_KANG: str = "CHOA CHU KANG"
+    CENTRAL_AREA: str = "CENTRAL AREA"
+    CHOA_CHU_KANG: str = "CHOA CHU KANG"
     CLEMENTI: str = "CLEMENTI"
     GEYLANG: str = "GEYLANG"
     HOUGANG: str = "HOUGANG"
@@ -56,6 +58,7 @@ class flatType(Enum):
     FIVE_ROOM: str = "5 ROOM"
     EXECUTIVE: str = "EXECUTIVE"
     MULTI_GENERATION: str = "MULTI-GENERATION"
+    MULTI_GENERATION: str = "MULTI-GENERATION"
 
 
 @dataclass
@@ -75,6 +78,7 @@ class datasetType:
     block: str  # can be either numeric or alphanumberic
     street_name: str
     storey_range: storeyRange
+    floor_area_sqm: float  # int # there seems to have 60.3
     floor_area_sqm: float  # int # there seems to have 60.3
     flat_model: str
     lease_commence_date: int
