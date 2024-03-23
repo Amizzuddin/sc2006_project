@@ -1,9 +1,9 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 from dataclasses_json import dataclass_json
 from marshmallow import fields
 from dateutil.relativedelta import relativedelta
 from enum import Enum
-from typing import Optional
+from typing import Optional, Union, NewType
 import datetime
 
 # adding lines 5 to 9 so that able to import files from parent folder
@@ -16,6 +16,15 @@ sys.path.insert(0, file_dir)
 
 from Workspace.logger import logger
 from Workspace.data_type import datasetType
+
+Filename = NewType("Filename", str)
+
+
+class ResponseDataValidationResult(Enum):
+    STOP = 0
+    CONTINUE = 1
+    PROCESS_START = 2
+    PROCESS_END = 3
 
 
 class recordsTypeLabels(Enum):
@@ -58,6 +67,7 @@ class resultType:
     records: list[recordsType]
     _links: datasetApiLinks
     total: int
+    offset: Optional[int] = None
 
 
 @dataclass
@@ -73,11 +83,28 @@ class manifestRangeType:
     date: datetime.date = field(
         metadata={
             "dataclasses_json": {
+                # "encoder": datetime.datetime.isoformat,
+                # "decoder": datetime.datetime.fromisoformat,
                 "mm_field": datetime.date,
             }
         }
     )
     link: str = ""
+
+    # def __init__(self, date: datetime.date, link: Optional[str] = None):
+    #     self.date = date
+    #     self.link = link if link is not None else ""
+
+    def __eq__(self, comparand: "manifestRangeType") -> bool:
+        comparor_dict = asdict(self)
+        comparand_dict = asdict(comparand)
+        for field in comparor_dict.keys():
+            # logger.debug(f"{field} [{type(comparor_dict[field])}] = {isinstance(comparor_dict[field], datetime.date)}")
+
+            if comparor_dict[field] != comparand_dict[field]:
+                return False
+
+        return True
 
 
 @dataclass_json
@@ -85,18 +112,32 @@ class manifestRangeType:
 class datasetManifest:
     start: manifestRangeType
     end: manifestRangeType
-    file: str
+    file: Filename
     total: int  # indicates total dataset in the file
 
     def __init__(
         self,
-        start: datetime.date,
+        start: Union[datetime.date, manifestRangeType],
         end: Optional[datetime.date] = None,
         file: Optional[str] = None,
         total: Optional[int] = None,
     ):
-        logger.debug(start)
-        self.start = manifestRangeType(date=start)
-        self.end = file if end is not None else manifestRangeType(date=start + relativedelta(months=11))
-        self.file = file if file is not None else f"{self.start.date.year}_dataset.csv"
+        # logger.debug(type(start))
+        self.start = manifestRangeType(date=start) if isinstance(start, datetime.date) else start
+        self.end = end if end is not None else manifestRangeType(date=start + relativedelta(months=11))
+        self.file = Filename(file if file is not None else f"{self.start.date.year}_dataset.csv")
         self.total = total if total is not None else 0
+
+    def __eq__(self, comparand: "datasetManifest") -> bool:
+        # logger.debug(f"{self} VS {comparand}")
+
+        comparor_dict = asdict(self)
+        comparand_dict = asdict(comparand)
+        for field in comparor_dict.keys():
+            # logger.debug(f"{field} [{type(comparor_dict[field])}] = {isinstance(comparor_dict[field], datetime.date)}")
+            # if isinstance(comparor_dict[field], datetime.date):
+            #     if
+            if comparor_dict[field] != comparand_dict[field]:
+                return False
+
+        return True

@@ -69,7 +69,7 @@ class predictPriceParameters:  # UML states as inputParameters
 
 @dataclass
 class datasetType:
-    month: datetime
+    month: date
     town: locationTypeCode  # locationType
     flat_type: flatTypeCode  # flatType
     block: str  # can be either numeric or alphanumberic
