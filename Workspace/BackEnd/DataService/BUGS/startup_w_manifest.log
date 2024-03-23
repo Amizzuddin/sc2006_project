@@ -1,0 +1,66 @@
+0:00:00.062037 INFO [dataset_handler.py:283] Starting Dataset Handler Unit Test
+0:00:00.062124 DEBUG [dataset_handler.py:46] ['d_ea9ed51da2787afaf8e51f827c304208', 'd_8b84c4ee58e3cfc0ece0d773c8ca6abc']
+0:00:00.062166 DEBUG [dataset_handler.py:49] /root/sc2006_project/Workspace/BackEnd/DataService/storage
+Traceback (most recent call last):
+  File "/root/sc2006_project/Workspace/BackEnd/DataService/dataset_handler.py", line 285, in <module>
+    datasetHandler = DatasetHandler()
+  File "/root/sc2006_project/Workspace/BackEnd/DataService/dataset_handler.py", line 58, in __init__
+    self.manifest_config.load(self.manifest_filepath)
+  File "/usr/local/lib/python3.10/dist-packages/yamldataclassconfig/config.py", line 35, in load
+    self.__dict__.update(self.__class__.schema().load(dictionary_config).__dict__)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 722, in load
+    return self._do_load(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 861, in _do_load
+    result = self._deserialize(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 664, in _deserialize
+    value = self._call_and_store(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 492, in _call_and_store
+    value = getter_func(data)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 657, in getter
+    return field_obj.deserialize(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 366, in deserialize
+    output = self._deserialize(value, attr, data, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 784, in _deserialize
+    result.append(self.inner.deserialize(each, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 366, in deserialize
+    output = self._deserialize(value, attr, data, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 669, in _deserialize
+    return self._load(value, data, partial=partial)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 652, in _load
+    valid_data = self.schema.load(value, unknown=self.unknown, partial=partial)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 722, in load
+    return self._do_load(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 861, in _do_load
+    result = self._deserialize(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 664, in _deserialize
+    value = self._call_and_store(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 492, in _call_and_store
+    value = getter_func(data)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 657, in getter
+    return field_obj.deserialize(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 366, in deserialize
+    output = self._deserialize(value, attr, data, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 669, in _deserialize
+    return self._load(value, data, partial=partial)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 652, in _load
+    valid_data = self.schema.load(value, unknown=self.unknown, partial=partial)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 722, in load
+    return self._do_load(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 861, in _do_load
+    result = self._deserialize(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 664, in _deserialize
+    value = self._call_and_store(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 492, in _call_and_store
+    value = getter_func(data)
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/schema.py", line 657, in getter
+    return field_obj.deserialize(
+  File "/usr/local/lib/python3.10/dist-packages/marshmallow/fields.py", line 366, in deserialize
+    output = self._deserialize(value, attr, data, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/dataclasses_json/mm.py", line 40, in _deserialize
+    return _timestamp_to_dt_aware(value)
+  File "/usr/local/lib/python3.10/dist-packages/dataclasses_json/utils.py", line 169, in _timestamp_to_dt_aware
+    dt = datetime.fromtimestamp(timestamp, tz=tz)
+TypeError: 'datetime.date' object cannot be interpreted as an integer
+
+ *  The terminal process "/bin/bash '-c', 'python3 /root/sc2006_project/Workspace/BackEnd/DataService/dataset_handler.py'" terminated with exit code: 1. 
+ *  Terminal will be reused by tasks, press any key to close it. 
