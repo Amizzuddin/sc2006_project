@@ -1,9 +1,10 @@
 from dataclasses import dataclass, field
 from dataclasses_json import dataclass_json
+from marshmallow import fields
 from dateutil.relativedelta import relativedelta
 from enum import Enum
 from typing import Optional
-from datetime import datetime
+import datetime
 
 # adding lines 5 to 9 so that able to import files from parent folder
 import sys
@@ -69,24 +70,33 @@ class resalePriceResponse:
 @dataclass_json
 @dataclass
 class manifestRangeType:
-    date: datetime
+    date: datetime.date = field(
+        metadata={
+            "dataclasses_json": {
+                "mm_field": datetime.date,
+            }
+        }
+    )
     link: str = ""
 
 
 @dataclass_json
 @dataclass
 class datasetManifest:
-    # start: datetime
-    # end: datetime
-    # links: list[str] = field(default_factory= lambda: list)
-
     start: manifestRangeType
     end: manifestRangeType
     file: str
-    total: int = 0  # indicates total dataset in the file
+    total: int  # indicates total dataset in the file
 
-    def __init__(self, start: datetime):
+    def __init__(
+        self,
+        start: datetime.date,
+        end: Optional[datetime.date] = None,
+        file: Optional[str] = None,
+        total: Optional[int] = None,
+    ):
         logger.debug(start)
         self.start = manifestRangeType(date=start)
-        self.end = manifestRangeType(date=start + relativedelta(months=11))
-        self.file = f"{self.start.date.year}_dataset.csv"
+        self.end = file if end is not None else manifestRangeType(date=start + relativedelta(months=11))
+        self.file = file if file is not None else f"{self.start.date.year}_dataset.csv"
+        self.total = total if total is not None else 0
