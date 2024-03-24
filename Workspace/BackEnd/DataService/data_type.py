@@ -15,7 +15,7 @@ file_dir = join(file_dir, "../../..")
 sys.path.insert(0, file_dir)
 
 from Workspace.logger import logger
-from Workspace.data_type import datasetType
+from Workspace.data_type import datasetType, weatherInfo, locationName
 
 Filename = NewType("Filename", str)
 
@@ -156,3 +156,22 @@ class datasetManifest:
                 return False
 
         return True
+
+
+@dataclass
+class locationCoordinates:
+    longitude: float
+    latitude: float
+
+
+@dataclass
+class areaMetadata:
+    name: locationName
+    label_location: locationCoordinates
+
+
+@dataclass
+class weatherInfoResponse:
+    items: list[weatherInfo]
+    api_info: dict[str, str]
+    area_metadata: list[areaMetadata]

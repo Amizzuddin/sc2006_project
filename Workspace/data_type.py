@@ -17,6 +17,7 @@ storeyRange = NewType("storeyRange", int)
 remainingLease = NewType("remainingLease", int)
 locationTypeCode = NewType("locationTypeCode", int)
 flatTypeCode = NewType("flatTypeCode", int)
+locationName = NewType("locationName", str)
 
 
 class locationType(Enum):
@@ -83,34 +84,20 @@ class datasetType:
 
 
 @dataclass
-class measureType:
-    high: float
-    low: float
-
-
-@dataclass
-class windInfo:
-    speed: measureType
-    direction: str
-
-
-@dataclass
-class segmentWeatherInfo:  # UML states as weatherType
+class locationWeatherInfo:
+    area: locationType
     forecast: str
-    relative_humidity: measureType
-    temperature: measureType
-    wind: windInfo
 
 
 @dataclass
 class validType:
-    start: date
-    end: date
+    start: datetime
+    end: datetime
 
 
 @dataclass
 class weatherInfo:
-    update_timestamp: date
-    timestamp: date
+    update_timestamp: datetime
+    timestamp: datetime
     valid_period: validType
-    general: list[segmentWeatherInfo]
+    forecasts: list[locationWeatherInfo]
