@@ -22,9 +22,10 @@ Filename = NewType("Filename", str)
 
 class ResponseDataValidationResult(Enum):
     STOP = 0
-    CONTINUE = 1
-    PROCESS_START = 2
-    PROCESS_END = 3
+    SKIP = 1
+    START = 2
+    CONTINUE = 3
+    END = 4
 
 
 class recordsTypeLabels(Enum):

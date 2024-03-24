@@ -9,9 +9,9 @@ manifest:
   total: 17780
 - end:
     date: 2016-12-01
-    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_ea9ed51da2787afaf8e51f827c304208
+    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_ea9ed51da2787afaf8e51f827c304208&offset=37100
   file: 2016_dataset.csv
   start:
     date: 2016-01-01
-    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_ea9ed51da2787afaf8e51f827c304208
-  total: 50
+    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_ea9ed51da2787afaf8e51f827c304208&offset=17700
+  total: 19373

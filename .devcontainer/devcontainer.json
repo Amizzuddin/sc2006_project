@@ -6,7 +6,8 @@
   "customizations": {
     "vscode": {
       "settings": {
-        "workbench.colorTheme": "Default Dark+"
+        "workbench.colorTheme": "Default Dark+",
+        "terminal.integrated.scrollback": 2000
       },
       "extensions": [
         "visualstudioexptteam.vscodeintellicode",

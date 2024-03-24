@@ -106,11 +106,10 @@ class DatasetHandler:
         # if there is missing dataset files
         missing_dataset_files = self.__get_missing_manifest_dataset_files()
         if missing_dataset_files:
-            self.__get_manifests_dataset(missing_manifest_datasets=missing_dataset_files)
+            self.__get_missing_manifests_dataset_from_source(missing_manifest_datasets=missing_dataset_files)
 
-        # if listdir(self)
-
-        # TODO: Add
+        else:
+            logger.debug("Verify dataset files versus manifest")
 
     def __update_manifest_file(self, data: Optional[datasetManifest] = None) -> None:
 
@@ -157,54 +156,29 @@ class DatasetHandler:
         return missing_dataset_files
 
     # This will attempt to get all the dataset in the self.dataset_urls
-    def __get_manifests_dataset(self, missing_manifest_datasets: list[datasetManifest]) -> list[datasetType]:
+    def __get_missing_manifests_dataset_from_source(self, missing_manifest_datasets: list[datasetManifest]) -> None:
 
         for dataset_url in self.dataset_urls:
 
-            # missing_manifest_dataset.total = 100
-            # logger.debug(f"[{type(missing_manifest_dataset)}]{missing_manifest_dataset}")
-            # stored_manifest_info = self.manifest_config.manifest[
-            #     self.manifest_config.manifest.index(missing_manifest_dataset)
-            # ]
-            # logger.debug(f"[{type(stored_manifest_info)}]{stored_manifest_info}")
-            # exit()
-
-            # retrieved_dataset: list[datasetType] = list()
-
-            # if manifes
             download_api_url = self.dataset_search_url + dataset_url
 
             for missing_manifest_dataset in missing_manifest_datasets.copy():
                 logger.debug(f"Retrieving {missing_manifest_dataset} dataset By API")
-
-                retrieved_dataset, temp_url = self.__get_dataset_by_manifest(
+                logger.debug(download_api_url)
+                _retrieved_dataset, download_api_url = self.__get_dataset_by_manifest(
                     api_url=download_api_url, manifest=missing_manifest_dataset
                 )
-
-                missing_manifest_datasets.pop()
-                logger.debug(temp_url)
-                download_api_url = temp_url
                 logger.debug(download_api_url)
-                # continue
+                missing_manifest_datasets.pop()
 
-                # break  # empty dataset
-
-            # logger.debug(len(retrieved_dataset))
-            # will need to write on as csv
-            # exit
         # return dataset
 
     # This retrieve dataset from source
     def __get_dataset_by_manifest(self, api_url: str, manifest: datasetManifest) -> tuple[list[datasetType], str]:
-        logger.debug(api_url)
-        temp_dataset: list[datasetType] = list()
-        # total_dataset: Optional[int] = None
-
-        if not manifest.start.link:
-            manifest.start.link = api_url
-            # logger.debug(self.manifest_config.manifest)
+        temp_dataset: list[recordsType] = list()
 
         while True:
+            logger.debug(api_url)
             response_data = get_api_data(api_url)
             # logger.debug(response_data)
 
@@ -214,41 +188,50 @@ class DatasetHandler:
             translated_response_data = self.__translate_response_data(response_data=response_data)
             # logger.debug(translated_response_data)
 
-            # if total_dataset is None:  # purpose to check if api_dataset["total"] == monitored "total_dataset"
-            #     total_dataset = translated_response_data.result.total
-            #     logger.debug(total_dataset)
-
-            validation_result = self.__validate_response_data(data=translated_response_data, manifest=manifest)
+            validation_result = self.__validate_response_data(
+                data=translated_response_data, manifest=manifest, api_url=api_url
+            )
             logger.debug(validation_result)
-
-            # need to somehow update the `start.link` and `end.link` of the manifest
 
             if validation_result is ResponseDataValidationResult.STOP:
                 return temp_dataset, api_url
 
-            temp_dataset.extend(translated_response_data.result.records)
+            elif validation_result is ResponseDataValidationResult.SKIP:
+                # Instead of scanning the data, try to search the previous year manifest and retrieve the url
+                current_manifest_config_index = self.manifest_config.manifest.index(manifest)
+                logger.debug(current_manifest_config_index)
+                previous_manifest = self.manifest_config.manifest[current_manifest_config_index - 1]
+                logger.debug(previous_manifest)
 
-            if validation_result is ResponseDataValidationResult.CONTINUE:
-                logger.debug(translated_response_data.result._links.start)
-                logger.debug(translated_response_data.result._links.next)
-                if translated_response_data.result._links.prev is not None:
-                    logger.debug(translated_response_data.result._links.prev)
-
-                split_api_url = api_url.split(translated_response_data.result._links.start)
-                api_url = split_api_url[0] + translated_response_data.result._links.next
-                logger.debug(api_url)
+                api_url = previous_manifest.end.link
+                if not api_url:  # meaning manifest is template version but it should not happen
+                    api_url = self.__get_next_api_url(api_url=api_url, response_data=translated_response_data)
                 continue
 
-            manifest.end.link = api_url
-            temp_dataset = self.__filter_response_date_based_on_manifest_date_range(
-                manifest=manifest, datasets=temp_dataset, process_type=validation_result
-            )
-            manifest.total = len(temp_dataset)
-            self.__update_manifest_file(manifest)
-            self.__write_dateset_file(manifest=manifest, dataset=temp_dataset)
+            if validation_result is ResponseDataValidationResult.START:
+                temp_dataset = self.__filter_response_date_based_on_manifest_date_range(
+                    manifest=manifest, datasets=translated_response_data.result.records, process_type=validation_result
+                )
+                manifest.start.link = api_url
+                manifest.total = len(temp_dataset)
+                self.__update_manifest_file(manifest)
+                api_url = self.__get_next_api_url(api_url=api_url, response_data=translated_response_data)
 
-            # actually this should continue the url download
-            return temp_dataset, api_url
+            elif validation_result is ResponseDataValidationResult.CONTINUE:
+                temp_dataset.extend(translated_response_data.result.records)
+                api_url = self.__get_next_api_url(api_url=api_url, response_data=translated_response_data)
+                continue
+
+            elif validation_result is ResponseDataValidationResult.END:
+                temp_dataset.extend(translated_response_data.result.records)
+                temp_dataset = self.__filter_response_date_based_on_manifest_date_range(
+                    manifest=manifest, datasets=temp_dataset, process_type=validation_result
+                )
+                manifest.end.link = api_url
+                manifest.total = len(temp_dataset)
+                self.__update_manifest_file(manifest)
+                self.__write_dateset_file(manifest=manifest, dataset=temp_dataset)
+                return temp_dataset, api_url
 
     def __translate_response_data(self, response_data: dict[str, Any]) -> resalePriceResponse:
         return from_dict(
@@ -269,30 +252,71 @@ class DatasetHandler:
         )
 
     def __validate_response_data(
-        self, data: resalePriceResponse, manifest: datasetManifest
+        self, data: resalePriceResponse, manifest: datasetManifest, api_url: str
     ) -> ResponseDataValidationResult:
 
         logger.debug(len(data.result.records))
 
-        if not data.result.records:  # no records
-            return ResponseDataValidationResult.STOP
+        # if not data.result.records:  # no records
+        #     return ResponseDataValidationResult.STOP
 
         first_data_records = data.result.records[0]
-        # manifest_start_date
-        logger.debug(f"{first_data_records.month} VS {manifest.start.date}")
-        if first_data_records.month < manifest.start.date:
-            least_start_date = manifest.start.date - relativedelta(days=1)
-            if (not manifest.end.link) and (first_data_records.month < least_start_date):
-                return ResponseDataValidationResult.PROCESS_START
-            return ResponseDataValidationResult.STOP
-
         last_data_records = data.result.records[-1]
-        end_date = manifest.end.date + relativedelta(days=1)
-        logger.debug(f"{last_data_records.month} VS {end_date}")
-        if last_data_records.month > end_date:
-            return ResponseDataValidationResult.PROCESS_END
 
-        return ResponseDataValidationResult.CONTINUE
+        stop_condition = not data.result.records  # no records
+
+        end_condition = (last_data_records.month > (manifest.end.date + relativedelta(days=1))) or (
+            len(data.result.records) < 100
+        )
+
+        continue_condition = (
+            (first_data_records.month >= manifest.start.date)
+            and (last_data_records.month <= manifest.end.date)
+            and (not end_condition)
+        )
+
+        start_condition = (
+            (last_data_records.month >= manifest.start.date)
+            and (last_data_records.month <= manifest.end.date)
+            and (not end_condition)
+            and (not continue_condition)
+        )
+
+        skip_condition = (
+            (first_data_records.month < manifest.start.date)
+            and (last_data_records.month < manifest.end.date)
+            and (not stop_condition)
+            and (not start_condition)
+        )
+
+        logger.debug(
+            f"{first_data_records.month} VS {manifest.start.date}, {last_data_records.month} VS {manifest.end.date} [{stop_condition}, {skip_condition}, {start_condition}, {continue_condition}, {end_condition}]"
+        )
+        if skip_condition:
+            return ResponseDataValidationResult.SKIP
+
+        if start_condition:
+            return ResponseDataValidationResult.START
+
+        if continue_condition:
+            return ResponseDataValidationResult.CONTINUE
+
+        if end_condition:
+            return ResponseDataValidationResult.END
+
+        return ResponseDataValidationResult.STOP
+
+    def __get_next_api_url(self, api_url: str, response_data: resalePriceResponse) -> str:
+        # logger.debug(response_data.result._links.start)
+        logger.debug(api_url)
+        logger.debug(response_data.result._links.next)
+        if response_data.result._links.prev is not None:
+            logger.debug(response_data.result._links.prev)
+
+        split_api_url = api_url.split(response_data.result._links.start)
+        new_api_url = split_api_url[0] + response_data.result._links.next
+        logger.debug(new_api_url)
+        return new_api_url
 
     def __filter_response_date_based_on_manifest_date_range(
         self, manifest: datasetManifest, datasets: list[recordsType], process_type: ResponseDataValidationResult
@@ -300,22 +324,23 @@ class DatasetHandler:
 
         logger.debug(len(datasets))
 
-        if process_type is ResponseDataValidationResult.PROCESS_START:
-            for dataset in datasets:
-                logger.debug(f"{dataset.month} VS {manifest.start.date} [{dataset.month >= manifest.start.date}]")
+        if process_type is ResponseDataValidationResult.START:
+            dataset_copy = datasets.copy()
+            for dataset in dataset_copy:
+                # logger.debug(f"{dataset.month} VS {manifest.start.date} [{dataset.month >= manifest.start.date}]")
                 if dataset.month >= manifest.start.date:
                     break
-                datasets.pop()
+                datasets.pop(0)
 
-        elif process_type is ResponseDataValidationResult.PROCESS_END:
+        elif process_type is ResponseDataValidationResult.END:
             for dataset in reversed(datasets):
                 # logger.debug(f"{dataset.month} VS {manifest.end.date} [{dataset.month <= manifest.end.date}]")
-
                 if dataset.month <= manifest.end.date:
                     break
-                datasets.pop()
+                datasets.pop(-1)
         else:
             raise NotImplementedError()
+
         logger.debug(len(datasets))
         return datasets
 
