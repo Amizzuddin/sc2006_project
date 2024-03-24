@@ -1,9 +1,10 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 from dataclasses_json import dataclass_json
+from marshmallow import fields
 from dateutil.relativedelta import relativedelta
 from enum import Enum
-from typing import Optional
-from datetime import datetime
+from typing import Optional, Union, NewType
+import datetime
 
 # adding lines 5 to 9 so that able to import files from parent folder
 import sys
@@ -15,6 +16,16 @@ sys.path.insert(0, file_dir)
 
 from Workspace.logger import logger
 from Workspace.data_type import datasetType
+
+Filename = NewType("Filename", str)
+
+
+class ResponseDataValidationResult(Enum):
+    STOP = 0
+    SKIP = 1
+    START = 2
+    CONTINUE = 3
+    END = 4
 
 
 class recordsTypeLabels(Enum):
@@ -57,6 +68,7 @@ class resultType:
     records: list[recordsType]
     _links: datasetApiLinks
     total: int
+    offset: Optional[int] = None
 
 
 @dataclass
@@ -69,24 +81,78 @@ class resalePriceResponse:
 @dataclass_json
 @dataclass
 class manifestRangeType:
-    date: datetime
+    date: datetime.date = field(
+        metadata={
+            "dataclasses_json": {
+                # "encoder": datetime.datetime.isoformat,
+                # "decoder": datetime.datetime.fromisoformat,
+                "mm_field": datetime.date,
+            }
+        }
+    )
     link: str = ""
+
+    # def __init__(self, date: datetime.date, link: Optional[str] = None):
+    #     self.date = date
+    #     self.link = link if link is not None else ""
+
+    def __eq__(self, comparand: "manifestRangeType") -> bool:
+        comparor_dict = asdict(self)
+        comparand_dict = asdict(comparand)
+        for field in comparor_dict.keys():
+            # logger.debug(f"{field} [{type(comparor_dict[field])}] = {isinstance(comparor_dict[field], datetime.date)}")
+
+            if comparor_dict[field] != comparand_dict[field]:
+                return False
+
+        return True
 
 
 @dataclass_json
 @dataclass
 class datasetManifest:
-    # start: datetime
-    # end: datetime
-    # links: list[str] = field(default_factory= lambda: list)
-
     start: manifestRangeType
     end: manifestRangeType
-    file: str
-    total: int = 0  # indicates total dataset in the file
+    file: Filename
+    total: int  # indicates total dataset in the file
 
-    def __init__(self, start: datetime):
-        logger.debug(start)
-        self.start = manifestRangeType(date=start)
-        self.end = manifestRangeType(date=start + relativedelta(months=11))
-        self.file = f"{self.start.date.year}_dataset.csv"
+    def __init__(
+        self,
+        start: Union[datetime.date, manifestRangeType],
+        end: Optional[datetime.date] = None,
+        file: Optional[str] = None,
+        total: Optional[int] = None,
+    ):
+        # logger.debug(type(start))
+        self.start = manifestRangeType(date=start) if isinstance(start, datetime.date) else start
+        self.end = end if end is not None else manifestRangeType(date=start + relativedelta(months=11))
+        self.file = Filename(file if file is not None else f"{self.start.date.year}_dataset.csv")
+        self.total = total if total is not None else 0
+
+    def __eq__(self, comparand: "datasetManifest") -> bool:
+        # logger.debug(f"{self} VS {comparand}")
+
+        comparor_dict = asdict(self)
+        comparand_dict = asdict(comparand)
+        for field in comparor_dict.keys():
+            if comparor_dict[field] != comparand_dict[field]:
+                return False
+
+        return True
+
+    def is_valid_dataset(self) -> bool:
+
+        fields_and_values = asdict(self)
+        for field in fields_and_values.keys():
+            attribute_value = getattr(self, field)
+            # logger.debug(f"{field}: {attribute_value}")
+            if attribute_value is None:
+                return False
+
+            elif isinstance(attribute_value, manifestRangeType) and (not attribute_value.link):
+                return False
+
+            elif isinstance(attribute_value, int) and (attribute_value == 0):
+                return False
+
+        return True

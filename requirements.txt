@@ -10,3 +10,4 @@ Flask-Bootstrap
 flask
 trio
 dacite
+dataclass-csv
