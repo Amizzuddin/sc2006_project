@@ -77,9 +77,6 @@ class DatasetHandler:
 
         self.__validate_manifest()
 
-    def __create_year_range(self) -> None:
-        pass
-
     def __write_manifest_file(self, manifest: Optional[manifestConfig] = None) -> None:
 
         temp = manifestConfig()
