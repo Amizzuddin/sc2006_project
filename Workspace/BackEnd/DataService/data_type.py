@@ -135,10 +135,24 @@ class datasetManifest:
         comparor_dict = asdict(self)
         comparand_dict = asdict(comparand)
         for field in comparor_dict.keys():
-            # logger.debug(f"{field} [{type(comparor_dict[field])}] = {isinstance(comparor_dict[field], datetime.date)}")
-            # if isinstance(comparor_dict[field], datetime.date):
-            #     if
             if comparor_dict[field] != comparand_dict[field]:
+                return False
+
+        return True
+
+    def is_valid_dataset(self) -> bool:
+
+        fields_and_values = asdict(self)
+        for field in fields_and_values.keys():
+            attribute_value = getattr(self, field)
+            # logger.debug(f"{field}: {attribute_value}")
+            if attribute_value is None:
+                return False
+
+            elif isinstance(attribute_value, manifestRangeType) and (not attribute_value.link):
+                return False
+
+            elif isinstance(attribute_value, int) and (attribute_value == 0):
                 return False
 
         return True
