@@ -19,7 +19,8 @@
                 "--no-reload"
             ],
             "jinja": true,
-            "cwd": "${workspaceFolder}"
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Display User Interface"
         }
     ]
 }
