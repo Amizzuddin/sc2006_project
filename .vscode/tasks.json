@@ -49,6 +49,11 @@
                 "showReuseMessage": true,
                 "clear": true
             }
+        },
+        {
+            "label": "Display User Interface",
+            "command": "${input:openSimpleBrowser}",
+            "problemMatcher": []
         }
     ],
     "inputs": [
@@ -84,6 +89,14 @@
                 "keyRemember": "selectedService"
             }
         },
+        {
+            "id": "openSimpleBrowser",
+            "type": "command",
+            "command": "simpleBrowser.show",
+            "args": [
+                "http://127.0.0.1:5000"
+            ]
+        }
         // {
         //     "id": "serviceScript",
         //     "type": "command",
