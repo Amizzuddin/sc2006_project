@@ -23,5 +23,11 @@
   "flake8.args": [
     "--line-length", "120"
   ],
+  "[html]": {
+    "editor.detectIndentation": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": true
+  },
   "markdown-preview-enhanced.configPath": "${workspaceFolder}",
 }

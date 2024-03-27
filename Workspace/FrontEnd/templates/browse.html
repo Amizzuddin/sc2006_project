@@ -26,23 +26,25 @@
         }
     </style>
 </head>
+
 <body>
 
     <script>
-         $(document).ready(function () {
-            $("#calculate").on('click', function(){
-               $('#buttons').css('display', 'none');
-               $('#result').css('display', 'block');
-               $('#buttonTrack').css('display', 'block');
-             });
+        $(document).ready(function () {
+            $("#calculate").on('click', function () {
+                $('#buttons').css('display', 'none');
+                $('#result').css('display', 'block');
+                $('#buttonTrack').css('display', 'block');
+            });
 
-             $("#track").on('click', function(){
-               $('#buttons').css('display', 'block');
-               $('#result').css('display', 'none');
-               $('#buttonTrack').css('display', 'none');
-             });
-         }); 
+            $("#track").on('click', function () {
+                $('#buttons').css('display', 'block');
+                $('#result').css('display', 'none');
+                $('#buttonTrack').css('display', 'none');
+            });
+        }); 
     </script>
+    <p1> Welcome {{ name }} !!!</p1><br>
 
     <nav class="navbar navbar-expand-sm border-bottom border-dark">
         <div class="container-fluid">
@@ -81,60 +83,54 @@
                     <output>1</output>
                 </div>
             </div>
+        </form>
 
+        <form name="location_type_request" method="POST" actions="/browse">
             <div class="mb-3 row w-75 p-3">
-                <label for="dropdown1" class="col-sm-4 col-form-label w-40">Location:</label>
+                <label for="location_types_str" class="col-sm-4 col-form-label w-40">Location:</label>
                 <div class="col-sm-6">
-                    <select class="form-control" id="dropdown1">
-                        <option selected>Select an option</option>
-                        <option value="option1">ANG MO KIO</option>
-                        <option value="option2">BEDOK</option>
-                        <option value="option3">BUKIT BATOK</option>
-                        <option value="option3">BUKIT MERAH</option>
-                        <option value="option1">CENTRAL AREA</option>
-                        <option value="option2">CHOA CHU KANG</option>
-                        <option value="option1">CLEMENTI</option>
-                        <option value="option2">GEYLANG</option>
-                        <option value="option3">HOUGANG</option>
-                        <option value="option3">JURONG EAST</option>
-                        <option value="option1">JURONG WEST</option>
-                        <option value="option2">KALLANG/WHAMPOA</option>
-                        <option value="option1">MARINE PARADE</option>
-                        <option value="option2">QUEENSTOWN</option>
-                        <option value="option3">TAMPINES</option>
-                        <option value="option3">TOA PAYOH</option>
-                        <option value="option1">WOODLANDS</option>
-                        <option value="option2">YISHUN</option>
+                    <select id="location_types_str" name="location_types_str">
+                        <!-- <option selected>Select an option</option> -->
+                        {% for location in locations %}
+                        <option value="{{ location }}">{{ location }}</option>
+                        {% endfor %}
                     </select>
                 </div>
             </div>
 
+            <!-- <form> -->
             <div class="mb-3 row w-75 p-3">
-                <label for="dropdown2" class="col-sm-4 col-form-label w-40">Type:</label>
+                <label for="flat_types_str" class="col-sm-4 col-form-label w-40">Type:</label>
                 <div class="col-sm-6">
-                    <select class="form-control" id="dropdown1">
-                        <option selected>Select an option</option>
-                        <option value="option1">1 Room</option>
-                        <option value="option2">2 Room</option>
-                        <option value="option3">3 Room</option>
-                        <option value="option2">4 Room</option>
-                        <option value="option3">Executive</option>
-
+                    <select id="flat_types_str" name="flat_types_str">
+                        {% for flat_type in flat_types %}
+                        <option value="{{ flat_type }}">{{ flat_type }}</option>
+                        {% endfor %}
                     </select>
                 </div>
             </div>
+            <!-- </form> -->
 
-            <div class="mb-3 row w-75 p-3" id="result" style="display: none;">
-                <h3>Estimated Sale Value is S$200,000</h3>
-            </div>
+            <!-- <input type="submit" name="calculate" value="make request" /> -->
+            <button class="button is-block is-info is-large is-fullwidth" type="submit">Calculate</button>
 
-            <div class="container" role="main" id="buttons" >
+            <!-- <div class="container" role="main" id="buttons">
                 <div class="center-block text-center">
                     <button class="btn btn-primary" type="reset">Reset</button>
                     <button class="btn btn-primary" type="button" id="calculate">Calculate</button>
                 </div>
-            </div>
+            </div> -->
+        </form>
 
+
+
+        <form>
+            <div class="mb-3 row w-75 p-3" id="result" style="display: none;">
+                <h3>Estimated Sale Value is S$200,000</h3>
+            </div>
+        </form>
+
+        <form>
             <div class="container" role="main" id="buttonTrack" style="display: none;">
                 <div class="center-block text-center">
                     <button class="btn btn-primary" type="button" id="track">Track Another Property</a>
@@ -143,4 +139,5 @@
         </form>
     </div>
 </body>
+
 </html>
