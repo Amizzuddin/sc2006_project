@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e" scale="1" border="10">
     <diagram id="X32ybF82Jiwq0e-dGaWd" name="Page-1">
-        <mxGraphModel dx="1105" dy="507" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="462" dy="507" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -149,27 +149,27 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="60" value="&lt;blockquote style=&quot;margin: 0 0 0 40px; border: none; padding: 0px;&quot;&gt;Make prediction&lt;/blockquote&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;" edge="1" parent="1">
+                <mxCell id="60" value="&lt;blockquote style=&quot;margin: 0 0 0 40px; border: none; padding: 0px;&quot;&gt;Make prediction&lt;/blockquote&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;" parent="1" edge="1">
                     <mxGeometry x="0.12" relative="1" as="geometry">
                         <mxPoint x="690" y="1030" as="sourcePoint"/>
                         <mxPoint x="440" y="1030" as="targetPoint"/>
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="61" value="User select and input all information" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;" edge="1" parent="1">
+                <mxCell id="61" value="User select and input all information" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;" parent="1" edge="1">
                     <mxGeometry width="80" relative="1" as="geometry">
                         <mxPoint x="190" y="1100" as="sourcePoint"/>
                         <mxPoint x="430" y="1100" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="64" value="Obtain the latest data" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;" edge="1" parent="1">
+                <mxCell id="64" value="Obtain the latest data" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;" parent="1" edge="1">
                     <mxGeometry width="80" relative="1" as="geometry">
                         <mxPoint x="700" y="827" as="sourcePoint"/>
                         <mxPoint x="940" y="827" as="targetPoint"/>
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="65" value="&lt;blockquote style=&quot;margin: 0 0 0 40px; border: none; padding: 0px;&quot;&gt;No data is found&lt;/blockquote&gt;&lt;blockquote style=&quot;margin: 0 0 0 40px; border: none; padding: 0px;&quot;&gt;due to incomplete information&lt;/blockquote&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;" edge="1" parent="1">
+                <mxCell id="65" value="&lt;blockquote style=&quot;margin: 0 0 0 40px; border: none; padding: 0px;&quot;&gt;No data is found&lt;/blockquote&gt;&lt;blockquote style=&quot;margin: 0 0 0 40px; border: none; padding: 0px;&quot;&gt;due to incomplete information&lt;/blockquote&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;" parent="1" edge="1">
                     <mxGeometry x="0.12" relative="1" as="geometry">
                         <mxPoint x="940" y="760" as="sourcePoint"/>
                         <mxPoint x="700" y="760" as="targetPoint"/>
