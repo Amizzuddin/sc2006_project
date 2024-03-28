@@ -30,8 +30,6 @@ class locationType(Enum):
     BUKIT_TIMAH: str = "BUKIT TIMAH"
     CENTRAL_AREA: str = "CENTRAL AREA"
     CHOA_CHU_KANG: str = "CHOA CHU KANG"
-    CENTRAL_AREA: str = "CENTRAL AREA"
-    CHOA_CHU_KANG: str = "CHOA CHU KANG"
     CLEMENTI: str = "CLEMENTI"
     GEYLANG: str = "GEYLANG"
     HOUGANG: str = "HOUGANG"
@@ -58,7 +56,6 @@ class flatType(Enum):
     FOUR_ROOM: str = "4 ROOM"
     FIVE_ROOM: str = "5 ROOM"
     EXECUTIVE: str = "EXECUTIVE"
-    MULTI_GENERATION: str = "MULTI-GENERATION"
     MULTI_GENERATION: str = "MULTI-GENERATION"
 
 
