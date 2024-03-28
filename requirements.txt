@@ -11,3 +11,5 @@ flask
 trio
 dacite
 dataclass-csv
+coverage
+pytest
