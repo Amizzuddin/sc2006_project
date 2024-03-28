@@ -26,7 +26,8 @@
         "GrapeCity.gc-excelviewer", // Excel/CSVC viewer
         "rioj7.command-variable", // Vscode *.json
         "ms-python.black-formatter", // Python linting
-        "postman.postman-for-vscode" // POSTMAN
+        "postman.postman-for-vscode", // POSTMAN
+        "github.vscode-github-actions" // Github Actions
       ]
     }
   }

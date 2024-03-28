@@ -1,0 +1,21 @@
+name: Continuos Integration
+on:
+
+  push:
+    branches:
+      - Amiz
+  # pull_request:
+  #   branches:
+  #     - main
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Run echo command
+        run: echo Hello, World!
+
