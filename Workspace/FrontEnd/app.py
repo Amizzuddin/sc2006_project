@@ -7,11 +7,13 @@ from os import listdir
 from os.path import dirname, realpath, join, isfile
 
 current_file_dir = dirname(realpath(__file__))
-file_dir = join(current_file_dir, "../../..")
+file_dir = join(current_file_dir, "../")
 sys.path.insert(0, file_dir)
 
 from Workspace.common import logger
 from Workspace.data_type import locationType, flatType
+from Workspace.BackEnd.Prediction.predict import predictPrice
+
 
 app = Flask(__name__)
 Bootstrap(app)
@@ -26,9 +28,20 @@ def home_page():
 @app.route("/browse", methods=["POST", "GET"])
 def browse_page() -> Response:
     logger.debug("browse_page")
-    selection = dict(**request.form)
-    logger.debug(selection)
-    # selection1 = request.form.get("location_types_str")
+    # selection = dict(**request.form)
+    
+    # logger.debug(selection)
+    # logger.debug(result)
+    # logger.debug(type(selection['location_types_str']))
+    
+    selection1 = request.form.get("location_types_str")
+    selection2 = request.form.get("flat_types_str")
+    if selection1 is not None and selection2 is not None:
+
+        logger.debug(f"{selection1}, {selection2}")
+
+        result = predictPrice(selection1, selection2, 5, 45, 65)
+        logger.debug(result)
     # logger.debug(selection1)
     return render_template(
         "browse.html",
