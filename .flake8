@@ -1,0 +1,9 @@
+[flake8]
+min_python_version = 3.6.2
+max-line-length = 120
+exclude =
+    external/*
+ignore = E266, E203, W503, SIM118, SIM106
+# E266: too many leading '#' for block comment
+# E203: whitespace before ':' (conflict with black autoformatter)
+# W503: Line break occurred before a binary operator

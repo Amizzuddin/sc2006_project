@@ -3,6 +3,7 @@
   "service": "development",
   "remoteUser": "root",
   "workspaceFolder": "/root/sc2006_project",
+  "postStartCommand": ".devcontainer/post_start.sh",
   "customizations": {
     "vscode": {
       "settings": {
