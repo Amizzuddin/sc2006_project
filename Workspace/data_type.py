@@ -1,17 +1,7 @@
 from dataclasses import dataclass
-from enum import Enum
 from datetime import date, datetime
+from enum import Enum
 from typing import NewType
-from re import findall
-
-import sys
-from os.path import dirname, realpath, join
-
-file_dir = dirname(realpath(__file__))
-file_dir = join(file_dir, "../../..")
-sys.path.insert(0, file_dir)
-# from Workspace.common import get_int_from_str
-# from Workspace.logger import logger
 
 storeyRange = NewType("storeyRange", int)
 remainingLease = NewType("remainingLease", int)
@@ -76,7 +66,6 @@ class datasetType:
     block: str  # can be either numeric or alphanumberic
     street_name: str
     storey_range: storeyRange
-    floor_area_sqm: float  # int # there seems to have 60.3
     floor_area_sqm: float  # int # there seems to have 60.3
     flat_model: str
     lease_commence_date: int
