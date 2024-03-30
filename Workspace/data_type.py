@@ -9,8 +9,37 @@ locationTypeCode = NewType("locationTypeCode", int)
 flatTypeCode = NewType("flatTypeCode", int)
 locationName = NewType("locationName", str)
 
+EnumMemberCode = NewType("EnumMemberCode", int)
 
-class locationType(Enum):
+
+class GenericEnumBase(Enum):
+
+    @classmethod
+    def from_enum_code(cls, enum_member_index: int) -> "GenericEnumBase":
+        from Workspace.common import logger
+
+        logger.debug(f"{enum_member_index}, {type(enum_member_index)}")
+
+        if (enum_member_index <= 0) or (enum_member_index > len(cls)):
+            raise RuntimeError(
+                f"[OUT-OF-RANGE] Invalid enum index: {enum_member_index}."
+            )
+
+        index_enum_members = list(cls)
+        return index_enum_members[enum_member_index - 1]
+
+    def to_enum_code(self) -> EnumMemberCode:
+        from Workspace.common import logger
+
+        for index, enum_member in enumerate(type(self), start=1):
+            logger.debug(f"[{self}] {index}: {enum_member}")
+            if self is enum_member:
+                return EnumMemberCode(index)
+
+        raise RuntimeError(f"Unable to retrieve code for {self}")
+
+
+class locationType(GenericEnumBase):
     ANG_MO_KIO: str = "ANG MO KIO"
     BEDOK: str = "BEDOK"
     BISHAN: str = "BISHAN"
@@ -39,7 +68,7 @@ class locationType(Enum):
     YISHUN: str = "YISHUN"
 
 
-class flatType(Enum):
+class flatType(GenericEnumBase):
     ONE_ROOM: str = "1 ROOM"
     TWO_ROOM: str = "2 ROOM"
     THREE_ROOM: str = "3 ROOM"
@@ -51,11 +80,11 @@ class flatType(Enum):
 
 @dataclass
 class predictPriceParameters:  # UML states as inputParameters
-    location_type: locationType
-    flat_type: flatType
-    storey_range: str
+    location_type_code: EnumMemberCode
+    flat_type_code: EnumMemberCode
+    storey_range: int
     floor_area_sqm: int
-    lease_commence_date: int
+    remaining_lease: int
 
 
 @dataclass
