@@ -13,11 +13,12 @@
             }
         },
         {
-            "label": "Execute Service Type Unit Test",
+            "label": "Execute Unit Test",
             "type": "shell",
-            "command": "python3",
+            "command": "pytest",
             "args": [
-                "${input:selectServiceType}"
+                "-vs",
+                "${input:selectUnitTestType}"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -58,18 +59,17 @@
     ],
     "inputs": [
         {
-            "id": "selectServiceType",
+            "id": "selectUnitTestType",
             "type": "command",
             "command": "extension.commandvariable.file.pickFile",
             "args": {
                 "description": "Select Type of Application",
                 "fromFolder": {
-                    "fixed": "${workspaceFolder}"
+                    "fixed": "${workspaceFolder}/Workspace/Tests"
                 },
                 "addAsk": false,
                 "showDirs": false,
-                "include": "{**/*.py}",
-                "exclude": "{**/dummy.py,**/logger.py,**/*_handler.py,**/common.py,**/*_type.py}",
+                "exclude": "{__init__.py,__pycache__}",
                 "keyRemember": "selectedService"
             }
         },
@@ -97,16 +97,5 @@
                 "http://127.0.0.1:5000"
             ]
         }
-        // {
-        //     "id": "serviceScript",
-        //     "type": "command",
-        //     "command": "extension.commandvariable.remember",
-        //     "args": {
-        //         "transform": {
-        //             "text": "${remember:selectedService}",
-        //             "find": "([^\/]+$)"
-        //         }
-        //     }
-        // }
     ]
 }
