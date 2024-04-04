@@ -72,7 +72,7 @@
             <div class="card-body">
                 <h5 class="card-title">HDB Type</h5>
                 <div class="col-sm-6">
-                    <select id="flat_types_str" name="flat_types_str">
+                    <select class="form-select" id="flat_types_str" name="flat_types_str" style="width: 200%;">
                         {% for flat_type in flat_types %}
                         <option value="{{ flat_type }}">{{ flat_type }}</option>
                         {% endfor %}
@@ -86,7 +86,7 @@
             <div class="card-body">
                 <h5 class="card-title">Location</h5>
                 <div class="col-sm-6">
-                    <select id="location_types_str" name="location_types_str">
+                    <select class="form-select" id="location_types_str" name="location_types_str" style="width: 200%;">
                         {% for location in locations %}
                         <option value="{{ location }}">{{ location }}</option>
                         {% endfor %}
@@ -101,7 +101,7 @@
                 <h5 class="card-title">Story Range</h5>
                 <div class="col-sm-6">
                     <input type="range" class="form-range range-cust" id="rangeSlider" value="1" min="1" max="25"
-                        oninput="this.nextElementSibling.value = this.value">
+                        oninput="this.nextElementSibling.value = this.value" style="width: 200%;">
                     <output>1</output>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                 <h5 class="card-title">Remaining Lease</h5>
                 <div class="col-sm-6">
                     <input type="range" class="form-range range-cust" id="rangeSlider" value="1" min="1" max="99"
-                        oninput="this.nextElementSibling.value = this.value">
+                        oninput="this.nextElementSibling.value = this.value" style="width: 200%;">
                     <output>1</output>
                 </div>
             </div>
@@ -125,7 +125,7 @@
                 <h5 class="card-title">Floor Area</h5>
                 <div class="col-sm-6">
                     <input type="range" class="form-range range-cust" id="rangeSlider" value="31" min="31" max="280"
-                        oninput="this.nextElementSibling.value = this.value">
+                        oninput="this.nextElementSibling.value = this.value" style="width: 200%;">
                     <output>31</output>
                 </div>
             </div>
@@ -141,15 +141,15 @@
         style="color: #f6f4f3; position: relative; top: 20px;">
         <h3>Estimated Sale Value is S$200,000</h3>
     </div>
-    <div class="container" style="position:relative; top: 20px;">
-        <div class="row">
-            <div class="col">
-            </div>
-            <div class="col">
-                <h5> TODAY'S WEATHER FORECAST: </h5>
-            </div>
+    <div style="height: 120px; background: #e4d8ce;">
+        <div style="position: relative; left: 105px; top: 25px;">
+            <h6> TODAY'S WEATHER FORECAST</h6>
+            <h5 style="position: relative; top: 20px;"> Cloudy</h5>
         </div>
     </div>
+
+    <hr style="height:2px;">
+
 </body>
 
 </html>
