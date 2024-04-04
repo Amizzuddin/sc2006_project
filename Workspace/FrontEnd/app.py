@@ -37,12 +37,5 @@ def browse_page() -> Response:
     )
 
 
-@app.route("/result")
-def result_page() -> Response:
-    # train()
-    logger.debug("result_page")
-    return render_template("result.html")  # Search by location, type, remaining lease
-
-
 if __name__ == "__main__":
     app.run(debug=True)

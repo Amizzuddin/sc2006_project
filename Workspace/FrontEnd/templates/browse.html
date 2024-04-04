@@ -11,7 +11,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js">
     </script>
-
     <style>
         .range-cust::-webkit-slider-thumb {
             background: #86654B;
@@ -25,15 +24,9 @@
             background: #86654B;
         }
     </style>
-
-
-
-
 </head>
 
-
 <body>
-
     <script>
         $(document).ready(function () {
             $("#calculate").on('click', function () {
@@ -45,22 +38,18 @@
             });
         }); 
     </script>
-    <p1> Welcome {{ name }} !!!</p1><br>
 
     <nav class="navbar navbar-expand-sm border-bottom border-dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
                 <img src="{{ url_for('static', filename='real-estate.png') }}" style="width: 10%;">
                 TEAM 5
-                TEAM 5
             </a>
             <ul class="navbar-nav">
                 <li class="nav-item active">
                     <a class="nav-link" href="{{ url_for('home_page') }}">HOME</a>
-                    <a class="nav-link" href="{{ url_for('home_page') }}">HOME</a>
                 </li>
                 <li class="nav-item">
-                    <b> <a class="nav-link" href="{{ url_for('browse_page') }}" style="color:#86654B;">BROWSE</a> </b>
                     <b> <a class="nav-link" href="{{ url_for('browse_page') }}" style="color:#86654B;">BROWSE</a> </b>
                 </li>
             </ul>
@@ -68,154 +57,99 @@
     </nav>
 
     <div style="height: 150px; background: #e4d8ce;">
-        <div style="height: 150px; background: #e4d8ce;">
+        <div style="position: relative; left: 105px; top: 25px;">
+            <h1> HDB Value tool </h1>
+            <p> Get an instant and accurate estimate of your home's value or any other property you're looking to
+                purchase.
+            </p>
+        </div>
+    </div>
 
-            <div style="position: relative; left: 105px; top: 25px;">
-                <h1> HDB Value tool </h1>
-                <p> Get an instant and accurate estimate of your home's value or any other property you're looking to
-                    purchase.
-                </p>
+    <div class="card-group">
+        <div class="card">
+            <img src="{{ url_for('static', filename='HDBType.jpeg') }}" class="card-img-top" alt="..."
+                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
+            <div class="card-body">
+                <h5 class="card-title">HDB Type</h5>
+                <div class="col-sm-6">
+                    <select id="flat_types_str" name="flat_types_str">
+                        {% for flat_type in flat_types %}
+                        <option value="{{ flat_type }}">{{ flat_type }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
             </div>
         </div>
-
-        <div class="card-group">
-            <div class="card">
-                <img src="{{ url_for('static', filename='HDBType.jpeg') }}" class="card-img-top" alt="..."
-                    style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
-                <div class="card-body">
-                    <h5 class="card-title">HDB Type</h5>
-                    <div class="card-group">
-                        <div class="card">
-                            <img src="{{ url_for('static', filename='HDBType.jpeg') }}" class="card-img-top" alt="..."
-                                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
-                            <div class="card-body">
-                                <h5 class="card-title">HDB Type</h5>
-                                <div class="col-sm-6">
-                                    <select class="form-select" id="dropdown1">
-                                        <option selected>Select an option</option>
-                                        <option value="option1">1 Room</option>
-                                        <option value="option2">2 Room</option>
-                                        <option value="option3">3 Room</option>
-                                        <option value="option2">4 Room</option>
-                                        <option value="option3">Executive</option>
-
-                                    </select>
-                                    <select class="form-select" id="dropdown1">
-                                        <option selected>Select an option</option>
-                                        <option value="option1">1 Room</option>
-                                        <option value="option2">2 Room</option>
-                                        <option value="option3">3 Room</option>
-                                        <option value="option2">4 Room</option>
-                                        <option value="option3">Executive</option>
-
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <img src="{{ url_for('static', filename='location.png') }}" class="card-img-top" alt="..."
-                                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
-                            <div class="card-body">
-                                <h5 class="card-title">Location</h5>
-                                <div class="col-sm-6">
-                                    <select class="form-select" id="dropdown1">
-                                        <option selected>Select an option</option>
-                                        <option value="option1">ANG MO KIO</option>
-                                        <option value="option2">BEDOK</option>
-                                        <option value="option3">BUKIT BATOK</option>
-                                        <option value="option3">BUKIT MERAH</option>
-                                        <option value="option1">CENTRAL AREA</option>
-                                        <option value="option2">CHOA CHU KANG</option>
-                                        <option value="option1">CLEMENTI</option>
-                                        <option value="option2">GEYLANG</option>
-                                        <option value="option3">HOUGANG</option>
-                                        <option value="option3">JURONG EAST</option>
-                                        <option value="option1">JURONG WEST</option>
-                                        <option value="option2">KALLANG/WHAMPOA</option>
-                                        <option value="option1">MARINE PARADE</option>
-                                        <option value="option2">QUEENSTOWN</option>
-                                        <option value="option3">TAMPINES</option>
-                                        <option value="option3">TOA PAYOH</option>
-                                        <option value="option1">WOODLANDS</option>
-                                        <option value="option2">YISHUN</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <img src="{{ url_for('static', filename='storeyRange.jpg') }}" class="card-img-top"
-                                alt="..." style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
-                            <div class="card-body">
-                                <h5 class="card-title">Story Range</h5>
-                                <div class="col-sm-6">
-                                    <input type="range" class="form-range range-cust" id="rangeSlider" value="1" min="1"
-                                        max="25" oninput="this.nextElementSibling.value = this.value">
-                                    <output>1</output>
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="card">
-                            <img src="{{ url_for('static', filename='remainingLease.jpeg') }}" class="card-img-top"
-                                alt="..." style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
-                            <div class="card-body">
-                                <h5 class="card-title">Remaining Lease</h5>
-                                <div class="col-sm-6">
-                                    <input type="range" class="form-range range-cust" id="rangeSlider" value="1" min="1"
-                                        max="99" oninput="this.nextElementSibling.value = this.value">
-                                    <output>1</output>
-                                </div>
-                            </div> -->
-                            </form>
-
-
-
-                            <form>
-                                <div class="mb-3 row w-75 p-3" id="result" style="display: none;">
-                                    <h3>Estimated Sale Value is S$200,000</h3>
-                                </div>
-                        </div>
-                        <div class="card">
-                            <img src="{{ url_for('static', filename='floorPlan.jpg') }}" class="card-img-top" alt="..."
-                                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
-                            <div class="card-body">
-                                <h5 class="card-title">Floor Area</h5>
-                                <div class="col-sm-6">
-                                    <input type="range" class="form-range range-cust" id="rangeSlider" value="31"
-                                        min="31" max="280" oninput="this.nextElementSibling.value = this.value">
-                                    <output>31</output>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="container" role="main" id="buttons" style="position: relative; top: 20px;">
-                        <div class="center-block text-center">
-                            <button class="btn btn-primary" type="reset" id="resetPrediction">Reset</button>
-                            <button class="btn btn-primary" type="button" id="calculate">Get Quotation</button>
-                        </div>
-                    </div>
-
-                    <div class="mb-3 row w-100 p-3 center-block text-center" id="result"
-                        style="color: #f6f4f3; position: relative; top: 20px;">
-                        <h3>Estimated Sale Value is S$200,000</h3>
-                    </div>
-
-                    <div class="container" style="position:relative; top: 20px;">
-                        <div class="row">
-                            <div class="col">
-
-                            </div>
-                            <div class="col">
-                                <h5> TODAY'S WEATHER FORECAST</h5>
-                                <P>HUMIDITY: </P>
-                                <P>TEMPERATURE: </P>
-                                <P>WINDSPEED: </P>
-                            </div>
-                        </div>
-                    </div>
-
+        <div class="card">
+            <img src="{{ url_for('static', filename='location.png') }}" class="card-img-top" alt="..."
+                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
+            <div class="card-body">
+                <h5 class="card-title">Location</h5>
+                <div class="col-sm-6">
+                    <select id="location_types_str" name="location_types_str">
+                        {% for location in locations %}
+                        <option value="{{ location }}">{{ location }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="{{ url_for('static', filename='storeyRange.jpg') }}" class="card-img-top" alt="..."
+                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
+            <div class="card-body">
+                <h5 class="card-title">Story Range</h5>
+                <div class="col-sm-6">
+                    <input type="range" class="form-range range-cust" id="rangeSlider" value="1" min="1" max="25"
+                        oninput="this.nextElementSibling.value = this.value">
+                    <output>1</output>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="{{ url_for('static', filename='remainingLease.jpeg') }}" class="card-img-top" alt="..."
+                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
+            <div class="card-body">
+                <h5 class="card-title">Remaining Lease</h5>
+                <div class="col-sm-6">
+                    <input type="range" class="form-range range-cust" id="rangeSlider" value="1" min="1" max="99"
+                        oninput="this.nextElementSibling.value = this.value">
+                    <output>1</output>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="{{ url_for('static', filename='floorPlan.jpg') }}" class="card-img-top" alt="..."
+                style="height: 400px; width: 400px; padding-left: 20px; padding-top: 20px;">
+            <div class="card-body">
+                <h5 class="card-title">Floor Area</h5>
+                <div class="col-sm-6">
+                    <input type="range" class="form-range range-cust" id="rangeSlider" value="31" min="31" max="280"
+                        oninput="this.nextElementSibling.value = this.value">
+                    <output>31</output>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container" role="main" id="buttons" style="position: relative; top: 20px;">
+        <div class="center-block text-center">
+            <button class="btn btn-primary" type="reset" id="resetPrediction">Reset</button>
+            <button class="btn btn-primary" type="submit" id="calculate">Get Quotation</button>
+        </div>
+    </div>
+    <div class="mb-3 row w-100 p-3 center-block text-center" id="result"
+        style="color: #f6f4f3; position: relative; top: 20px;">
+        <h3>Estimated Sale Value is S$200,000</h3>
+    </div>
+    <div class="container" style="position:relative; top: 20px;">
+        <div class="row">
+            <div class="col">
+            </div>
+            <div class="col">
+                <h5> TODAY'S WEATHER FORECAST: </h5>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
