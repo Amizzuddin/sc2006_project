@@ -44,4 +44,18 @@ build_image(){
     fi
 }
 
+print_help() {
+    echo -e "\nUsage:"
+    echo -e "  $1 [command] [target]\n"
+    echo "Available commands:"
+    echo -e "  build    Build container image"
+    echo -e "  pull     Pull from registry ($REGISTRY)"
+    echo -e "  push     Push to registry ($REGISTRY)"
+    echo -e "  test     Test container image"
+    echo -e "  tag      Return image tag"
+    echo "Available targets:"
+    echo -e "  dev   Devcontainer image (${PROD_IMG})"
+    exit
+}
+
 build_image
