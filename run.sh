@@ -38,7 +38,7 @@ test_command(){
     if [[ "$TARGET" == "DEV" ]];
     then
         docker run --rm --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest \
-            /bin/bash -c "coverage run -m pytest -vs && coverage report --show-missing ---format=markdown > coverage.md"\
+            /bin/bash -c "coverage run -m pytest -vs && coverage report --show-missing --format=markdown > coverage.md"\
             # /bin/bash -c "coverage run -m pytest -vs && coverage html"
     else
         echo "TEST $TARGET Image"
