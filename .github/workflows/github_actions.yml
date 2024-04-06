@@ -10,7 +10,7 @@ jobs:
 
     steps:
       - name: Checkout current branch repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: BUILD DEVELOPMENT Image
         run: bash run.sh build dev
@@ -18,11 +18,6 @@ jobs:
       - name: TEST DEVELOPMENT Image (WHITELIST TEST)
         run: bash run.sh test dev
 
-      # - name: Display Coverage Report
-      #   uses: actions/upload-artifact@v4
-      #   with:
-      #     name: code-coverage-report
-      #     path: htmlcov/index.html
       - name: Display Coverage Report
         run: cat coverage.md >> $GITHUB_STEP_SUMMARY
 
