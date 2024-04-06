@@ -1,0 +1,106 @@
+#!/bin/bash
+
+SCRIPT_NAME=$0
+COMMAND_TYPE=$1
+COMMAND=${COMMAND_TYPE^^} # Convert to uppercase
+IMAGE_TYPE=${2:-"dev"}
+TARGET=${IMAGE_TYPE^^} # Convert to uppercase
+REGISTRY="docker.io/amizzuddin/"
+
+# Color code for echo text display
+ORANGE='\033[38;5;214m'
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+NO_COLOR='\033[0m'
+
+get_repository_name(){
+    REPOSITORY_NAME=$(basename -s .git `git config --get remote.origin.url`)
+    echo $REPOSITORY_NAME # Print the 'return value' to stdout
+}
+
+REPO_NAME=$(get_repository_name)
+DEVELOPER_IMAGE_NAME="${REPO_NAME}_dev"
+PRODUCTION_IMAGE_NAME=$REPO_NAME
+
+test_image(){
+    echo "Test Image"
+}
+
+get_build_args(){
+    BUILD_ARGS="--build-arg REPOSITORY_NAME=$REPO_NAME -f Dockerfile -t $TARGET_IMAGE_NAME:latest --target $TARGET ."
+    echo $BUILD_ARGS # Print the 'return value' to stdout
+}
+
+build_image(){
+    echo "Building $TARGET_IMAGE_NAME image!"
+
+    BUILD_ARGS=$(get_build_args)
+    # echo "docker build --network host $BUILD_ARGS"
+    docker build --network host $BUILD_ARGS
+}
+
+get_target_image_name() {
+    TARGET_IMAGE_NAME=${PRODUCTION_IMAGE_NAME}
+    if [[ "$TARGET" == "DEV" ]];
+    then
+        TARGET_IMAGE_NAME=${DEVELOPER_IMAGE_NAME}
+    fi
+    # echo $TARGET_IMAGE_NAME
+}
+
+check_commands(){
+    if [ -z ${COMMAND} ]; then
+        print_help $SCRIPT_NAME
+    fi
+    get_target_image_name
+    case $COMMAND in
+        PULL)
+            # pull_command
+            echo "PULL ${TARGET_IMAGE_NAME} image"
+            ;;
+        PUSH)
+            # push_command
+            echo "PUSH ${TARGET_IMAGE_NAME} image"
+            ;;
+        BUILD)
+            build_image
+            # echo "BUILD ${TARGET_IMAGE_NAME} image"
+            ;;
+        TEST)
+            echo "TEST ${TARGET_IMAGE_NAME} image"
+            # test_command
+            ;;
+        *)
+            print_help $SCRIPT_NAME
+            ;;
+    esac
+}
+
+print_help() {
+    echo -e ""
+    echo -e "Usage:"
+    echo -e "  ${GREEN}bash $1 [command] [target]${NO_COLOR}"
+    echo -e ""
+    echo "Available commands:"
+    echo -e "  ${GREEN}build${NO_COLOR}    BUILD container image"
+    echo -e "  ${GREEN}pull${NO_COLOR}     PULL from registry ($REGISTRY)"
+    echo -e "  ${GREEN}push${NO_COLOR}     PUSH to registry ($REGISTRY)"
+    echo -e "  ${GREEN}test${NO_COLOR}     TEST container image"
+    echo "Available targets:"
+    echo -e "  ${GREEN}dev${NO_COLOR}      Devcontainer image (${DEVELOPER_IMAGE_NAME})"
+    echo -e "  ${GREEN}prod${NO_COLOR}     Production image (${PRODUCTION_IMAGE_NAME})"
+    exit
+}
+
+check_argument() {
+    if [ -z ${TARGET} ]; then
+        print_help $SCRIPT_NAME
+    fi
+    if [[ ! ${TARGET} =~ ^(DEV|PROD)$ ]]; then
+        print_help $SCRIPT_NAME
+    fi
+    check_commands
+}
+
+check_argument

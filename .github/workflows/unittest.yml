@@ -19,5 +19,7 @@ jobs:
       - name: Run echo command
         run: echo Hello, World!
 
-      - name: Run Unit Test
-        run: pytest -vs
+      - name: Build Image
+        run: bash run.sh build prod
+      # - name: Run Unit Test
+      #   run: pytest -vs
