@@ -28,7 +28,8 @@
         "rioj7.command-variable", // Vscode *.json
         "ms-python.black-formatter", // Python linting
         "postman.postman-for-vscode", // POSTMAN
-        "github.vscode-github-actions" // Github Actions
+        "github.vscode-github-actions", // Github Actions
+        "ms-vscode.live-server" // HTML Live Preview
       ]
     }
   }
