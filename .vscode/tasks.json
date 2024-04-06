@@ -70,7 +70,7 @@
                 },
                 "addAsk": false,
                 "showDirs": false,
-                "exclude": "{__init__.py,__pycache__}",
+                "exclude": "{__init__.py,__pycache__,storage}",
                 "keyRemember": "selectedService"
             }
         },
