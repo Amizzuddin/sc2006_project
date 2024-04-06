@@ -56,6 +56,7 @@ repos:
             --namespace-packages,
             --disallow-subclassing-any,
           ]
+        additional_dependencies: ['types-requests', 'types-python-dateutil', 'types-PyYAML']
   - repo: https://github.com/lovesegfault/beautysh
     rev: v6.2.1
     hooks:

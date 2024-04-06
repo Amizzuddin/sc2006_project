@@ -1,52 +1,57 @@
 import traceback
-import yaml
-from datetime import datetime, date
-from dateutil.relativedelta import relativedelta
-from dacite import from_dict, Config
+from dataclasses import asdict, dataclass, field
+from datetime import date, datetime
 from enum import Enum
-from dataclasses import asdict
-from dataclass_csv import DataclassWriter
-from pandas import DataFrame, read_csv, concat
-from typing import Any, Optional
-from pathlib import Path
-
-# adding lines 5 to 9 so that able to import files from parent folder
-import sys
 from os import listdir
-from os.path import dirname, realpath, join, isfile
+from os.path import dirname, isfile, join, realpath
+from pathlib import Path
+from typing import Any, Optional
 
-current_file_dir = dirname(realpath(__file__))
-file_dir = join(current_file_dir, "../../..")
-sys.path.insert(0, file_dir)
+import yaml
+from dacite import Config, from_dict
+from dataclass_csv import DataclassReader, DataclassWriter
+from dataclasses_json import dataclass_json
+from dateutil.relativedelta import relativedelta
+from pandas import DataFrame, concat, read_csv
+from yamldataclassconfig import YamlDataClassConfig
 
-from Workspace.logger import logger
-from Workspace.BackEnd.DataService.config import manifestConfig
-from Workspace.data_type import datasetType, storeyRange, remainingLease, locationTypeCode, flatTypeCode
-from Workspace.common import storey_range_conversion, remaining_lease_conversion, town_conversion, flat_type_conversion
-from Workspace.BackEnd.DataService.data_type import (
-    resalePriceResponse,
-    datasetApiLinks,
-    recordsType,
-    datasetManifest,
-    manifestRangeType,
-    ResponseDataValidationResult,
-)
 from Workspace.BackEnd.DataService.common import get_api_data
+from Workspace.BackEnd.DataService.data_type import (
+    ResponseDataValidationResult,
+    datasetApiLinks,
+    datasetManifest,
+    recordsType,
+    resalePriceResponse,
+)
+from Workspace.common import (
+    flat_type_conversion,
+    remaining_lease_conversion,
+    storey_range_conversion,
+    town_conversion,
+)
+from Workspace.data_type import (
+    flatTypeCode,
+    locationTypeCode,
+    remainingLease,
+    storeyRange,
+)
+from Workspace.logger import logger
 
-if __name__ == "__main__":
-    import logging
+
+# NOTE: Manifest data format
+@dataclass_json
+@dataclass
+class manifestConfig(YamlDataClassConfig):  # type: ignore
+    manifest: list[datasetManifest] = field(default_factory=lambda: [])
 
 
 class DatasetHandler:
 
-    def __init__(self) -> None:
-        self.dataset_search_url: str = "https://data.gov.sg/api/action/datastore_search?resource_id="
+    def __init__(self, storage_folder: Optional[Path] = None) -> None:
+        self.dataset_search_url: str = (
+            "https://data.gov.sg/api/action/datastore_search?resource_id="
+        )
 
-        # self.dataset_urls: list[str] = [
-        #     "d_ea9ed51da2787afaf8e51f827c304208",  # Jan,2015 to Dec,2016 last_link: &offset=37100
-        #     "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",  # Jan,2017 onwards
-        # ]
-        # logger.debug(self.dataset_urls)
         today = datetime.now()
         self.url_to_dataset_mapping: dict[str, tuple[date, date]] = {
             "d_ea9ed51da2787afaf8e51f827c304208": (
@@ -60,70 +65,79 @@ class DatasetHandler:
         }
         logger.debug(self.url_to_dataset_mapping)
 
-        self.storage_folder = Path(f"{current_file_dir}/storage")
+        current_file_dir = dirname(realpath(__file__))
+        self.storage_folder = (
+            Path(f"{current_file_dir}/storage")
+            if storage_folder is None
+            else storage_folder
+        )
         logger.debug(self.storage_folder)
+
         self.storage_folder.mkdir(parents=True, exist_ok=True)
 
-        # Start(1): Generate manifest (with default values) if not exist and load manifest
+        # Generate manifest (with default values) if not exist and load manifest
         manifest_file_name: str = "manifest.yml"
         self.manifest_filepath = Path(join(self.storage_folder, manifest_file_name))
         if not isfile(self.manifest_filepath):
-            logger.warning(f"No manifest file found in '{self.manifest_filepath}' will generate one")
+            logger.warning(
+                f"No manifest file found in '{self.manifest_filepath}' will generate one"
+            )
             self.__write_manifest_file()
         self.manifest_config = manifestConfig(self.manifest_filepath)
         self.manifest_config.load(self.manifest_filepath)
         logger.debug(self.manifest_config)
-        # End (1)
-
-        self.__validate_manifest()
 
     def __write_manifest_file(self, manifest: Optional[manifestConfig] = None) -> None:
 
-        temp = manifestConfig()
+        temp_manifest = manifestConfig()
         if manifest is not None:
-            temp = manifest
+            temp_manifest = manifest
 
         try:
             with open(self.manifest_filepath, "w+") as file:
-                temp = asdict(temp)
-                # logger.debug(temp)
+                temp = asdict(temp_manifest)
                 temp.pop("FILE_PATH")
-                # logger.debug(temp)
                 yaml_output = yaml.dump(temp, default_flow_style=False)
                 file.write(yaml_output)
         except Exception as ex:
             logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
 
-    def __validate_manifest(self) -> manifestConfig:
-        logger.info("Validate Manifests")
+    def __validate_manifest(self) -> None:
+        logger.info("Validate Manifest")
         logger.debug(self.manifest_config.manifest)
 
         # Empty Manifest which happens only when manifest file does not exist in storage folder
         if not self.manifest_config.manifest:
             self.__update_manifest_file()
 
+    def __validate_datasets(self) -> None:
+        logger.info("Validate datasets")
         # if there is missing dataset files
         missing_dataset_files = self.__get_missing_manifest_dataset_files()
         if missing_dataset_files:
-            self.__get_missing_manifests_dataset_files_from_source(missing_manifest_datasets=missing_dataset_files)
-            return
+            self.__get_missing_manifests_dataset_files_from_source(
+                missing_manifest_datasets=missing_dataset_files
+            )
+            if len(missing_dataset_files) == len(self.manifest_config.manifest):
+                return
 
-        self.__validate_manifest_with_source()
+        self.__validate_manifest_and_dataset_with_source()
 
     def __update_manifest_file(self, data: Optional[datasetManifest] = None) -> None:
 
         if data is None:
             self.__generate_template_manifest()
 
-        # else:
-        #     logger.debug(self.manifest_config)
-
         logger.debug(self.manifest_config)
         self.__write_manifest_file(self.manifest_config)
 
     def __generate_template_manifest(self) -> None:
-        first_url_element = self.url_to_dataset_mapping.get(list(self.url_to_dataset_mapping.keys())[0])
-        last_url_element = self.url_to_dataset_mapping.get(list(self.url_to_dataset_mapping.keys())[-1])
+        first_url_element = self.url_to_dataset_mapping.get(
+            list(self.url_to_dataset_mapping.keys())[0]
+        )
+        last_url_element = self.url_to_dataset_mapping.get(
+            list(self.url_to_dataset_mapping.keys())[-1]
+        )
         if first_url_element is None or last_url_element is None:
             raise RuntimeError("Unable to retrieve dictionary member")
         start_date = first_url_element[0]
@@ -135,13 +149,17 @@ class DatasetHandler:
             logger.debug(temp_manifest)
             start_date += relativedelta(years=1)
 
-            if not any(temp_manifest == manifest for manifest in self.manifest_config.manifest):
+            if not any(
+                temp_manifest == manifest for manifest in self.manifest_config.manifest
+            ):
                 self.manifest_config.manifest.append(temp_manifest)
                 continue
 
     def __get_missing_manifest_dataset_files(self) -> list[datasetManifest]:
         files_in_dataset_folder = listdir(self.storage_folder)
-        files_in_dataset_folder = list(dict.fromkeys(files_in_dataset_folder))  # remove duplicates
+        files_in_dataset_folder = list(
+            dict.fromkeys(files_in_dataset_folder)
+        )  # remove duplicates
         logger.debug(f"Files in dataset folder: {files_in_dataset_folder}")
 
         missing_dataset_files: list[datasetManifest] = []
@@ -149,7 +167,10 @@ class DatasetHandler:
         for dataset_manifest in self.manifest_config.manifest:
             logger.debug(dataset_manifest)
 
-            if any(dataset_manifest.file == dataset_file for dataset_file in files_in_dataset_folder):
+            if any(
+                dataset_manifest.file == dataset_file
+                for dataset_file in files_in_dataset_folder
+            ):
                 continue
 
             missing_dataset_files.append(dataset_manifest)
@@ -162,20 +183,16 @@ class DatasetHandler:
         self, missing_manifest_datasets: list[datasetManifest]
     ) -> None:
 
-        # for dataset_url in self.url_to_dataset_mapping.keys():
-        # download_api_url = self.dataset_search_url + dataset_url
-        # first_url_element = self.url_to_dataset_mapping.get()
-        # if first_url_element is None:
-        # raise RuntimeError("Unable to retrieve dictionary member")
-
         start_dataset_url = list(self.url_to_dataset_mapping.keys())[0]
         download_api_url = self.dataset_search_url + start_dataset_url
 
         for missing_manifest_dataset in missing_manifest_datasets.copy():
             logger.debug(f"Retrieving {missing_manifest_dataset} dataset By API")
             logger.debug(download_api_url)
-            retrieved_dataset, download_api_url = self.__get_and_update_manifest_dataset_from_source(
-                api_url=download_api_url, manifest=missing_manifest_dataset
+            retrieved_dataset, download_api_url = (
+                self.__get_and_update_manifest_dataset_from_source(
+                    api_url=download_api_url, manifest=missing_manifest_dataset
+                )
             )
             logger.debug(f"[{len(retrieved_dataset)}] {download_api_url}")
             if len(retrieved_dataset) == 0:
@@ -185,22 +202,26 @@ class DatasetHandler:
     # This retrieve dataset from source
     def __get_and_update_manifest_dataset_from_source(
         self, api_url: str, manifest: datasetManifest
-    ) -> tuple[list[datasetType], str]:
-        temp_dataset: list[recordsType] = list()
-
+    ) -> tuple[list[recordsType], str]:
+        temp_dataset: list[recordsType] = []
+        validation_result: Optional[ResponseDataValidationResult] = None
         while True:
             logger.debug(api_url)
             response_data = get_api_data(api_url)
             # logger.debug(response_data)
 
             if response_data is None:
-                return temp_dataset
+                return temp_dataset, ""
 
-            translated_response_data = self.__translate_response_data(response_data=response_data)
+            translated_response_data = self.__translate_response_data(
+                response_data=response_data
+            )
             # logger.debug(translated_response_data)
 
             validation_result = self.__validate_response_data(
-                data=translated_response_data, manifest=manifest, api_url=api_url
+                data=translated_response_data,
+                manifest=manifest,
+                last_validation_result=validation_result,
             )
             logger.debug(validation_result)
 
@@ -209,12 +230,18 @@ class DatasetHandler:
 
             elif validation_result is ResponseDataValidationResult.SKIP:
                 # Instead of scanning the data, try to search the previous year manifest and retrieve the url
-                current_manifest_config_index = self.manifest_config.manifest.index(manifest)
+                current_manifest_config_index = self.manifest_config.manifest.index(
+                    manifest
+                )
                 logger.debug(current_manifest_config_index)
-                previous_manifest = self.manifest_config.manifest[current_manifest_config_index - 1]
+                previous_manifest = self.manifest_config.manifest[
+                    current_manifest_config_index - 1
+                ]
                 logger.debug(previous_manifest)
 
-                first_url_element = self.url_to_dataset_mapping.get(list(self.url_to_dataset_mapping.keys())[0])
+                first_url_element = self.url_to_dataset_mapping.get(
+                    list(self.url_to_dataset_mapping.keys())[0]
+                )
                 if first_url_element is None:
                     raise RuntimeError("Unable to retrieve dictionary member")
 
@@ -222,12 +249,19 @@ class DatasetHandler:
                     api_url = previous_manifest.end.link
 
                 else:
-                    second_url_element = self.url_to_dataset_mapping.get(list(self.url_to_dataset_mapping.keys())[1])
+                    second_url_element = self.url_to_dataset_mapping.get(
+                        list(self.url_to_dataset_mapping.keys())[1]
+                    )
                     if second_url_element is None:
                         raise RuntimeError("Unable to retrieve dictionary member")
-                    api_url = self.dataset_search_url + list(self.url_to_dataset_mapping.keys())[1]
+                    api_url = (
+                        self.dataset_search_url
+                        + list(self.url_to_dataset_mapping.keys())[1]
+                    )
 
-                if not api_url:  # meaning manifest is template version but it should not happen
+                if (
+                    not api_url
+                ):  # meaning manifest is template version but it should not happen
                     # api_url = self.__get_next_api_url(api_url=api_url, response_data=translated_response_data)
                     logger.error(f"Unable to determine api_url for {manifest}")
                     raise RuntimeError()
@@ -235,39 +269,57 @@ class DatasetHandler:
 
             if validation_result is ResponseDataValidationResult.START:
                 temp_dataset = self.__filter_response_date_based_on_manifest_date_range(
-                    manifest=manifest, datasets=translated_response_data.result.records, process_type=validation_result
+                    manifest=manifest,
+                    datasets=translated_response_data.result.records,
+                    process_type=validation_result,
                 )
                 manifest.start.link = api_url
                 manifest.total = len(temp_dataset)
                 self.__update_manifest_file(manifest)
-                api_url = self.__get_next_api_url(api_url=api_url, response_data=translated_response_data)
+                api_url = self.__get_next_api_url(
+                    api_url=api_url, response_data=translated_response_data
+                )
 
             elif validation_result is ResponseDataValidationResult.CONTINUE:
                 temp_dataset.extend(translated_response_data.result.records)
-                api_url = self.__get_next_api_url(api_url=api_url, response_data=translated_response_data)
+                api_url = self.__get_next_api_url(
+                    api_url=api_url, response_data=translated_response_data
+                )
                 continue
 
             elif validation_result is ResponseDataValidationResult.END:
                 temp_dataset.extend(translated_response_data.result.records)
                 temp_dataset = self.__filter_response_date_based_on_manifest_date_range(
-                    manifest=manifest, datasets=temp_dataset, process_type=validation_result
+                    manifest=manifest,
+                    datasets=temp_dataset,
+                    process_type=validation_result,
                 )
                 manifest.end.link = api_url
                 manifest.total = len(temp_dataset)
                 self.__update_manifest_file(manifest)
-                self.__write_dateset_file(manifest=manifest, dataset=temp_dataset)
+                self.__write_dataset_file(manifest=manifest, dataset=temp_dataset)
                 return temp_dataset, api_url
 
-    def __translate_response_data(self, response_data: dict[str, Any]) -> resalePriceResponse:
+    def __response_data_api_links_conversion(
+        self, data: dict[str, str]
+    ) -> datasetApiLinks:
+        return datasetApiLinks(**data)
+
+    def __translate_response_data(
+        self, response_data: dict[str, Any]
+    ) -> resalePriceResponse:
         return from_dict(
             data_class=resalePriceResponse,
             data=response_data,
             config=Config(
                 cast=[Enum, int],
                 type_hooks={
-                    date: lambda month_str: datetime.strptime(month_str, "%Y-%m").date(),
+                    date: lambda month_str: datetime.strptime(
+                        month_str, "%Y-%m"
+                    ).date(),
                     float: lambda str_input: float(str_input),
-                    datasetApiLinks: lambda _links_dict: datasetApiLinks(**_links_dict),
+                    datasetApiLinks: self.__response_data_api_links_conversion,
+                    # lambda _links_dict: datasetApiLinks(**_links_dict),
                     storeyRange: storey_range_conversion,
                     remainingLease: remaining_lease_conversion,
                     locationTypeCode: town_conversion,
@@ -277,7 +329,10 @@ class DatasetHandler:
         )
 
     def __validate_response_data(
-        self, data: resalePriceResponse, manifest: datasetManifest, api_url: str
+        self,
+        data: resalePriceResponse,
+        manifest: datasetManifest,
+        last_validation_result: Optional[ResponseDataValidationResult],
     ) -> ResponseDataValidationResult:
 
         logger.debug(len(data.result.records))
@@ -287,20 +342,28 @@ class DatasetHandler:
 
         stop_condition = not data.result.records  # no records
 
-        end_condition = (last_data_records.month.month > manifest.end.date.month) or (len(data.result.records) < 100)
-
-        continue_condition = (
-            (first_data_records.month >= manifest.start.date)
-            and (last_data_records.month <= manifest.end.date)
-            and (not end_condition)
-            and (manifest.is_valid_dataset())
+        # Max data retrieve at one time is 100
+        end_condition = (last_data_records.month > manifest.end.date) or (
+            len(data.result.records) < 100
         )
 
         start_condition = (
             (last_data_records.month >= manifest.start.date)
             and (last_data_records.month <= manifest.end.date)
+            and (
+                last_validation_result is None
+                or last_validation_result is ResponseDataValidationResult.SKIP
+            )
+        )
+
+        continue_condition = (
+            (first_data_records.month >= manifest.start.date)
+            and (last_data_records.month <= manifest.end.date)
             and (not end_condition)
-            and (not continue_condition)
+            and (
+                last_validation_result is ResponseDataValidationResult.START
+                or last_validation_result is ResponseDataValidationResult.CONTINUE
+            )
         )
 
         skip_condition = (
@@ -310,9 +373,12 @@ class DatasetHandler:
             and (not start_condition)
         )
 
-        logger.debug(
-            f"{first_data_records.month} VS {manifest.start.date}, {last_data_records.month} VS {manifest.end.date} [{stop_condition}, {skip_condition}, {start_condition}, {continue_condition}, {end_condition}]"
-        )
+        print_message = f"{first_data_records.month} VS {manifest.start.date}, "
+        print_message += f"{last_data_records.month} VS {manifest.end.date} "
+        print_message += f"[{stop_condition}, {skip_condition}, {start_condition}, "
+        print_message += f"{continue_condition}, {end_condition}]"
+        logger.debug(print_message)
+
         if skip_condition:
             return ResponseDataValidationResult.SKIP
 
@@ -327,7 +393,9 @@ class DatasetHandler:
 
         return ResponseDataValidationResult.STOP
 
-    def __get_next_api_url(self, api_url: str, response_data: resalePriceResponse) -> str:
+    def __get_next_api_url(
+        self, api_url: str, response_data: resalePriceResponse
+    ) -> str:
         # logger.debug(response_data.result._links.start)
         logger.debug(api_url)
         logger.debug(response_data.result._links.next)
@@ -340,7 +408,10 @@ class DatasetHandler:
         return new_api_url
 
     def __filter_response_date_based_on_manifest_date_range(
-        self, manifest: datasetManifest, datasets: list[recordsType], process_type: ResponseDataValidationResult
+        self,
+        manifest: datasetManifest,
+        datasets: list[recordsType],
+        process_type: ResponseDataValidationResult,
     ) -> list[recordsType]:
 
         logger.debug(len(datasets))
@@ -365,7 +436,9 @@ class DatasetHandler:
         logger.debug(len(datasets))
         return datasets
 
-    def __write_dateset_file(self, manifest: datasetManifest, dataset: list[recordsType]) -> None:
+    def __write_dataset_file(
+        self, manifest: datasetManifest, dataset: list[recordsType]
+    ) -> None:
         dataset_file_name = manifest.file
         dataset_filepath = Path(join(self.storage_folder, dataset_file_name))
         logger.debug(f"Write dataset file to {dataset_filepath}")
@@ -377,8 +450,24 @@ class DatasetHandler:
         except Exception as ex:
             logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
 
-    def __validate_manifest_with_source(self) -> None:
-        logger.debug("Validate manifest with source")
+    def __read_dataset_file(self, manifest: datasetManifest) -> list[recordsType]:
+        dataset_file_name = manifest.file
+        dataset_filepath = Path(join(self.storage_folder, dataset_file_name))
+        logger.debug(f"Read dataset file to {dataset_filepath}")
+        datasets: list[recordsType] = []
+        try:
+            with open(dataset_filepath) as file:
+                records = DataclassReader(file, recordsType, validate_header=False)
+                record: recordsType
+                for record in records:
+                    datasets.append(record)
+        except Exception as ex:
+            logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
+
+        return datasets
+
+    def __validate_manifest_and_dataset_with_source(self) -> None:
+        logger.debug("Validate manifest and datasets with source")
 
         for dataset_url, date_range in self.url_to_dataset_mapping.items():
 
@@ -386,18 +475,31 @@ class DatasetHandler:
             response_data = get_api_data(api_url)
             if response_data is None:
                 raise RuntimeError("Api response of type `None`")
-            translated_response_data = self.__translate_response_data(response_data=response_data)
+            translated_response_data = self.__translate_response_data(
+                response_data=response_data
+            )
 
-            manifests_in_date_range = self.__get_manifest_within_date_range(date_range=date_range)
+            manifests_in_date_range = self.__get_manifest_within_date_range(
+                date_range=date_range
+            )
 
             while True:
 
-                manifest_total_dataset = self.__get_manifest_total_dataset_and_update_stored_dataset_from_source(
-                    api_url=api_url, date_range=date_range, manifests=manifests_in_date_range
+                manifest_total_dataset, stored_total_datasets = (
+                    self.__get_manifest_and_stored_total_dataset(
+                        api_url=api_url,
+                        date_range=date_range,
+                        manifests=manifests_in_date_range,
+                    )
                 )
 
-                logger.debug(f"{manifest_total_dataset} VS {translated_response_data.result.total}")
-                if translated_response_data.result.total == manifest_total_dataset:
+                logger.debug(
+                    f"{manifest_total_dataset} VS {translated_response_data.result.total} VS {stored_total_datasets}"
+                )
+                if (
+                    translated_response_data.result.total == manifest_total_dataset
+                    and translated_response_data.result.total == stored_total_datasets
+                ):
                     break
 
                 logger.debug("Validate stored dataset with source")
@@ -406,45 +508,63 @@ class DatasetHandler:
                     api_url=lastest_manifest.start.link, manifest=lastest_manifest
                 )
 
-    def __get_manifest_within_date_range(self, date_range: tuple[date, date]) -> list[datasetManifest]:
+    def __get_manifest_within_date_range(
+        self, date_range: tuple[date, date]
+    ) -> list[datasetManifest]:
         start_date = date_range[0]
         end_date = date_range[-1]
 
         return_manifests: list[datasetManifest] = []
         for manifest in self.manifest_config.manifest:
-            if (manifest.start.date.year >= start_date.year) and (manifest.end.date.year <= end_date.year):
+            if (manifest.start.date.year >= start_date.year) and (
+                manifest.end.date.year <= end_date.year
+            ):
                 return_manifests.append(manifest)
         logger.debug(return_manifests)
         return return_manifests
 
     # This search is done in reverse search due to data is arrange in ascending order. meaning new data is at the back
-    def __get_manifest_total_dataset_and_update_stored_dataset_from_source(
-        self, api_url: str, date_range: tuple[date, date], manifests: list[datasetManifest]
-    ) -> int:
+    def __get_manifest_and_stored_total_dataset(
+        self,
+        api_url: str,
+        date_range: tuple[date, date],
+        manifests: list[datasetManifest],
+    ) -> tuple[int, int]:
         start_date = date_range[0]
         end_date = date_range[-1]
         manifest_total_dataset: int = 0
+        dataset_total: int = 0
 
-        logger.debug(f"Validate stored dataset from {start_date} to {end_date}")
+        logger.debug(f"Validate manifest total dataset from {start_date} to {end_date}")
         for manifest in manifests:
 
-            if not manifest.is_valid_dataset():
-                self.__get_and_update_manifest_dataset_from_source(api_url=api_url, manifest=manifest)
+            if not manifest.is_complete_manifest():
+                self.__get_and_update_manifest_dataset_from_source(
+                    api_url=api_url, manifest=manifest
+                )
 
             # logger.debug(
             #     f"{(manifest.start.date.year >= start_date.year) and (manifest.end.date.year <= end_date.year)}"
             # )
-            if (manifest.start.date.year >= start_date.year) and (manifest.end.date.year <= end_date.year):
+            if (manifest.start.date.year >= start_date.year) and (
+                manifest.end.date.year <= end_date.year
+            ):
                 manifest_total_dataset += manifest.total
+                dataset_total += len(self.__read_dataset_file(manifest=manifest))
 
-        return manifest_total_dataset
+        return manifest_total_dataset, dataset_total
+
+    def validate_storage(self) -> None:
+        self.__validate_manifest()
+        self.__validate_datasets()
 
     def get_dataframe(self) -> DataFrame:
         # check if there is any updates of dataset from source
-        self.__validate_manifest_with_source()
+        self.__validate_manifest_and_dataset_with_source()
 
-        stored_dataset_files: list[str] = [
-            Path(join(self.storage_folder, str(dataset_file.file))) for dataset_file in self.manifest_config.manifest
+        stored_dataset_files: list[Path] = [
+            Path(join(self.storage_folder, str(dataset_file.file)))
+            for dataset_file in self.manifest_config.manifest
         ]
         logger.debug(stored_dataset_files)
 
@@ -453,11 +573,3 @@ class DatasetHandler:
         dataframe = concat(dataframe, ignore_index=True)
         logger.debug(dataframe)
         return dataframe
-
-
-if __name__ == "__main__":
-    logger.setLevel(logging.DEBUG)
-    logger.info("Starting Dataset Handler Unit Test")
-
-    datasetHandler = DatasetHandler()
-    datasetHandler.get_dataframe()

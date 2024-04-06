@@ -1,21 +1,12 @@
-from dataclasses import dataclass, field, asdict
-from dataclasses_json import dataclass_json
-from marshmallow import fields
-from dateutil.relativedelta import relativedelta
-from enum import Enum
-from typing import Optional, Union, NewType
 import datetime
+from dataclasses import asdict, dataclass, field
+from enum import Enum
+from typing import NewType, Optional, Union
 
-# adding lines 5 to 9 so that able to import files from parent folder
-import sys
-from os.path import dirname, realpath, join
+from dataclasses_json import dataclass_json
+from dateutil.relativedelta import relativedelta
 
-file_dir = dirname(realpath(__file__))
-file_dir = join(file_dir, "../../..")
-sys.path.insert(0, file_dir)
-
-from Workspace.logger import logger
-from Workspace.data_type import datasetType, weatherInfo, locationName
+from Workspace.data_type import datasetType, locationName, weatherInfo
 
 Filename = NewType("Filename", str)
 
@@ -82,30 +73,20 @@ class resalePriceResponse:
 @dataclass
 class manifestRangeType:
     date: datetime.date = field(
-        metadata={
-            "dataclasses_json": {
-                # "encoder": datetime.datetime.isoformat,
-                # "decoder": datetime.datetime.fromisoformat,
-                "mm_field": datetime.date,
-            }
-        }
+        metadata={"dataclasses_json": {"mm_field": datetime.date}}
     )
     link: str = ""
 
-    # def __init__(self, date: datetime.date, link: Optional[str] = None):
-    #     self.date = date
-    #     self.link = link if link is not None else ""
+    # def __eq__(self, comparand: "manifestRangeType") -> bool:
+    #     comparor_dict = asdict(self)
+    #     comparand_dict = asdict(comparand)
+    #     # for field in comparor_dict.keys():
 
-    def __eq__(self, comparand: "manifestRangeType") -> bool:
-        comparor_dict = asdict(self)
-        comparand_dict = asdict(comparand)
-        for field in comparor_dict.keys():
-            # logger.debug(f"{field} [{type(comparor_dict[field])}] = {isinstance(comparor_dict[field], datetime.date)}")
+    #     #     if comparor_dict[field] != comparand_dict[field]:
+    #     #         return False
 
-            if comparor_dict[field] != comparand_dict[field]:
-                return False
-
-        return True
+    #     # return True
+    #     return all(comparor_dict[key] == comparand_dict[key] for key in comparor_dict.keys())
 
 
 @dataclass_json
@@ -113,7 +94,7 @@ class manifestRangeType:
 class datasetManifest:
     start: manifestRangeType
     end: manifestRangeType
-    file: Filename
+    file: Filename = field(metadata={"dataclasses_json": {"mm_field": Filename}})
     total: int  # indicates total dataset in the file
 
     def __init__(
@@ -123,36 +104,44 @@ class datasetManifest:
         file: Optional[str] = None,
         total: Optional[int] = None,
     ):
-        # logger.debug(type(start))
-        self.start = manifestRangeType(date=start) if isinstance(start, datetime.date) else start
-        self.end = end if end is not None else manifestRangeType(date=start + relativedelta(months=11))
-        self.file = Filename(file if file is not None else f"{self.start.date.year}_dataset.csv")
+
+        self.start = (
+            manifestRangeType(date=start) if isinstance(start, datetime.date) else start
+        )
+        self.end = (
+            manifestRangeType(date=end)
+            if end is not None
+            else manifestRangeType(date=self.start.date + relativedelta(months=11))
+        )
+        self.file = Filename(
+            file if file is not None else f"{self.start.date.year}_dataset.csv"
+        )
         self.total = total if total is not None else 0
 
-    def __eq__(self, comparand: "datasetManifest") -> bool:
-        # logger.debug(f"{self} VS {comparand}")
+    # def __eq__(self, comparand: "datasetManifest") -> bool:
+    #     comparor_dict = asdict(self)
+    #     comparand_dict = asdict(comparand)
+    #     # for field in comparor_dict.keys():
+    #     #     if comparor_dict[field] != comparand_dict[field]:
+    #     #         return False
 
-        comparor_dict = asdict(self)
-        comparand_dict = asdict(comparand)
-        for field in comparor_dict.keys():
-            if comparor_dict[field] != comparand_dict[field]:
-                return False
+    #     # return True
+    #     return all(comparor_dict[key] == comparand_dict[key] for key in comparor_dict.keys())
 
-        return True
-
-    def is_valid_dataset(self) -> bool:
+    def is_complete_manifest(self) -> bool:
 
         fields_and_values = asdict(self)
-        for field in fields_and_values.keys():
-            attribute_value = getattr(self, field)
-            # logger.debug(f"{field}: {attribute_value}")
+        for key in fields_and_values.keys():
+            attribute_value = getattr(self, key)
             if attribute_value is None:
                 return False
 
-            elif isinstance(attribute_value, manifestRangeType) and (not attribute_value.link):
+            if isinstance(attribute_value, manifestRangeType) and (
+                not attribute_value.link
+            ):
                 return False
 
-            elif isinstance(attribute_value, int) and (attribute_value == 0):
+            if isinstance(attribute_value, int) and (attribute_value == 0):
                 return False
 
         return True

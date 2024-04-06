@@ -1,33 +1,22 @@
-import traceback
-from dataclasses import asdict
+from pathlib import Path
+from typing import Optional
 
-if __name__ == "__main__":
-    import sys
-    from os.path import dirname, realpath, join
-    import logging
+from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
+from Workspace.BackEnd.DataService.weather_handler import WeatherHandler
 
-    file_dir = dirname(realpath(__file__))
-    file_dir = join(file_dir, "../../..")
-    sys.path.insert(0, file_dir)
-
-from Workspace.logger import logger
+# import traceback
+# from Workspace.logger import logger
+# from dataclasses import asdict
 
 
 # NOTE: functions of class has to be async
 class DataService:
-    def __init__(self) -> None:
-        pass
+    def __init__(self, dataset_directory: Optional[Path] = None) -> None:
+        self.dataset_handler = DatasetHandler(dataset_directory)
+        self.weather_handler = WeatherHandler()
 
-    def execute(self) -> None:
-        pass
+    def setup(self) -> None:
+        self.dataset_handler.validate_storage()
 
-    def get_weather_forecast() -> weatherInfo:
-        asdict()
-        pass
-
-
-if __name__ == "__main__":
-    logger.setLevel(logging.DEBUG)
-    logger.info("Starting DataService Unit Test")
-
-    dataService = DataService()
+    # def get_weather_forecast(locati) -> weatherInfo:
+    #     pass
