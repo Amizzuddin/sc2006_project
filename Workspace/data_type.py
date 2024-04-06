@@ -3,6 +3,8 @@ from datetime import date, datetime
 from enum import Enum
 from typing import NewType
 
+from dataclass_csv import dateformat
+
 storeyRange = NewType("storeyRange", int)
 remainingLease = NewType("remainingLease", int)
 locationTypeCode = NewType("locationTypeCode", int)
@@ -87,6 +89,7 @@ class predictPriceParameters:  # UML states as inputParameters
     remaining_lease: int
 
 
+@dateformat("%Y-%m-%d")
 @dataclass
 class datasetType:
     month: date
