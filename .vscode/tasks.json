@@ -53,6 +53,31 @@
             }
         },
         {
+            "label": "Generate Coverage Report",
+            "type": "shell",
+            "command": "coverage",
+            "args": [
+                "run",
+                "-m",
+                "pytest",
+                "&&",
+                "coverage",
+                "${input:selectUnitTestType}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Display User Interface",
             "command": "${input:openSimpleBrowser}",
             "problemMatcher": []
