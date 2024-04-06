@@ -100,7 +100,7 @@ class datasetManifest:
     def __init__(
         self,
         start: Union[datetime.date, manifestRangeType],
-        end: Optional[datetime.date] = None,
+        end: Optional[Union[datetime.date, manifestRangeType]] = None,
         file: Optional[str] = None,
         total: Optional[int] = None,
     ):
@@ -108,11 +108,16 @@ class datasetManifest:
         self.start = (
             manifestRangeType(date=start) if isinstance(start, datetime.date) else start
         )
-        self.end = (
-            manifestRangeType(date=end)
-            if end is not None
-            else manifestRangeType(date=self.start.date + relativedelta(months=11))
-        )
+
+        if end is None:
+            self.end = manifestRangeType(
+                date=self.start.date + relativedelta(months=11)
+            )
+        else:
+            if isinstance(end, manifestRangeType):
+                self.end = end
+            else:
+                self.end = manifestRangeType(date=end)
         self.file = Filename(
             file if file is not None else f"{self.start.date.year}_dataset.csv"
         )

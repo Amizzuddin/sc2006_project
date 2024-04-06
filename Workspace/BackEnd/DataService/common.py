@@ -13,7 +13,7 @@ def get_api_data(api_url: str) -> Optional[dict[str, Any]]:
         if response.status_code != 200:
             raise HTTPError(response)
 
-        logger.debug(type(response))
+        # logger.debug(type(response))
         return response.json()
 
     except Exception as ex:

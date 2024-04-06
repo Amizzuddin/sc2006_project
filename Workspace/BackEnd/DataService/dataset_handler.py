@@ -303,6 +303,7 @@ class DatasetHandler:
     def __response_data_api_links_conversion(
         self, data: dict[str, str]
     ) -> datasetApiLinks:
+        # logger.debug(data)
         return datasetApiLinks(**data)
 
     def __translate_response_data(
@@ -513,7 +514,6 @@ class DatasetHandler:
     ) -> list[datasetManifest]:
         start_date = date_range[0]
         end_date = date_range[-1]
-
         return_manifests: list[datasetManifest] = []
         for manifest in self.manifest_config.manifest:
             if (manifest.start.date.year >= start_date.year) and (
