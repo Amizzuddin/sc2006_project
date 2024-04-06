@@ -29,14 +29,14 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     gpg \
     python-landslide
 
-RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmour -o /usr/share/keyrings/chrome-keyring.gpg 
+RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmour -o /usr/share/keyrings/chrome-keyring.gpg
 
-RUN sh -c 'echo "deb [arch=amd64 signed-by=/usr/share/keyrings/chrome-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list' 
+RUN sh -c 'echo "deb [arch=amd64 signed-by=/usr/share/keyrings/chrome-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list'
 
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
     apt-get update && apt-get install -y --no-install-recommends \
-    google-chrome-stable 
+    google-chrome-stable
 
 # install python packages required by application
 COPY requirements.txt .
@@ -65,6 +65,27 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     default-jdk \
     curl
 
+# # Docker packages required by application
+# RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+#     --mount=target=/var/cache/apt,type=cache,id=apt \
+#     apt-get install -y --no-install-recommends \
+#     apt-transport-https \
+#     ca-certificates \
+#     software-properties-common
+
+# RUN curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+# RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
+#     --mount=target=/var/cache/apt,type=cache,id=apt \
+#     apt-get update && apt-get install -y --no-install-recommends \
+#     docker-ce \
+#     docker-ce-cli \
+#     containerd.io \
+#     docker-buildx-plugin \
+#     docker-compose-plugin
+
 # Import Yarn GPG key
 RUN curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor -o /usr/share/keyrings/yarn.gpg
 
@@ -73,6 +94,11 @@ RUN echo "deb [signed-by=/usr/share/keyrings/yarn.gpg] https://dl.yarnpkg.com/de
 
 # Update APT and install Yarn
 RUN apt-get update && apt-get install -y --no-install-recommends yarn
+
+# install python packages required for development
+COPY .devcontainer/requirements.txt devcontainer_requirements.txt
+RUN --mount=type=cache,id=pip,target=/root/.cache \
+    python3 -m pip install --upgrade -r devcontainer_requirements.txt
 
 # Set this for docker devcontainer mounting source code folder from host
 # otherwise there is warning dubious ownership
