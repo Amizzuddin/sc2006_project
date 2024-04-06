@@ -5,7 +5,7 @@ COMMAND_TYPE=$1
 COMMAND=${COMMAND_TYPE^^} # Convert to uppercase
 IMAGE_TYPE=${2:-"dev"}
 TARGET=${IMAGE_TYPE^^} # Convert to uppercase
-REGISTRY="docker.io/amizzuddin/"
+REGISTRY="docker.io/amizzuddin"
 
 # Color code for echo text display
 ORANGE='\033[38;5;214m'
@@ -27,13 +27,18 @@ test_image(){
     echo "Test Image"
 }
 
+push_command(){
+    echo "PUSH $TARGET_IMAGE_NAME image to '$REGISTRY'"
+    docker push $REGISTRY/$TARGET_IMAGE_NAME:latest
+}
+
 get_build_args(){
-    BUILD_ARGS="--build-arg REPOSITORY_NAME=$REPO_NAME -f Dockerfile -t $TARGET_IMAGE_NAME:latest --target $TARGET ."
+    BUILD_ARGS="--build-arg REPOSITORY_NAME=$REPO_NAME -f Dockerfile -t $REGISTRY/$TARGET_IMAGE_NAME:latest -t $TARGET_IMAGE_NAME:latest --target $TARGET ."
     echo $BUILD_ARGS # Print the 'return value' to stdout
 }
 
-build_image(){
-    echo "Building $TARGET_IMAGE_NAME image!"
+build_command(){
+    echo "BUILD $TARGET_IMAGE_NAME image!"
 
     BUILD_ARGS=$(get_build_args)
     # echo "docker build --network host $BUILD_ARGS"
@@ -60,11 +65,11 @@ check_commands(){
             echo "PULL ${TARGET_IMAGE_NAME} image"
             ;;
         PUSH)
-            # push_command
-            echo "PUSH ${TARGET_IMAGE_NAME} image"
+            push_command
+            # echo "PUSH ${TARGET_IMAGE_NAME} image"
             ;;
         BUILD)
-            build_image
+            build_command
             # echo "BUILD ${TARGET_IMAGE_NAME} image"
             ;;
         TEST)

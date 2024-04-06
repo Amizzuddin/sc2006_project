@@ -10,16 +10,17 @@ on:
 
 jobs:
 
-  build:
+  production_pipeline:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout current branch repository
         uses: actions/checkout@v2
 
-      - name: Run echo command
-        run: echo Hello, World!
-
-      - name: Build Image
+      - name: BUILD Production Image
         run: bash run.sh build prod
+
+      - name: PUSH PRODUCTION Push Image to Registry
+        run: bash run.sh push prod
       # - name: Run Unit Test
       #   run: pytest -vs
+      #dckr_pat_1_eeWym58ffM6adu95NhjBqUht0
