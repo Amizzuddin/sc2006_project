@@ -1,0 +1,45 @@
+name: Continuos Integration and Continuos Deployment (CI/CD)
+on:
+  push:
+    branches:
+      - Amiz # main
+
+jobs:
+  initialize_pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current branch repository
+        uses: actions/checkout@v2
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@f4ef78c080cd8ba55a85445d5b36e214a81df20a
+        with:
+          username: amizzuddin
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  coverage_pipeline:
+    needs: initialize_pipeline
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: BUILD DEVELOPMENT Image
+        run: bash run.sh build dev
+
+      - name: TEST DEVELOPMENT Image (WHITELIST TEST)
+        run: bash run.sh test dev
+
+      - name: PUSH DEVELOPMENT Image to Registry
+        run: bash run.sh push dev
+
+  # integration_pipeline:
+  #   needs: initialize_pipeline
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: BUILD Production Image
+  #       run: bash run.sh build prod
+
+  #     - name: TEST PRODUCTION Image
+  #       run: bash run.sh test prod
+
+  #     - name: PUSH PRODUCTION Image to Registry
+  #       run: bash run.sh push prod
