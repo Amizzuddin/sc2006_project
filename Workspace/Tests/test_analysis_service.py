@@ -25,6 +25,10 @@ def mock_predict_price_parameters() -> predictPriceParameters:
     )
 
 
+# @fixture
+# def mock_
+
+
 @fixture
 def mock_analysis_service() -> AnalysisService:
     return AnalysisService()
