@@ -37,7 +37,8 @@ test_command(){
     # echo "docker run --rm --detach --network host --name ${TARGET_IMAGE_NAME}_test $TARGET_IMAGE_NAME:latest"
     if [[ "$TARGET" == "DEV" ]];
     then
-        docker run --detach --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest pytest -vs
+        docker run --rm --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest \
+            /bin/bash -c "coverage run -m pytest -vs && coverage report -m"
     else
         echo "TEST $TARGET Image"
         # docker run --detach --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest
