@@ -23,8 +23,32 @@ REPO_NAME=$(get_repository_name)
 DEVELOPER_IMAGE_NAME="${REPO_NAME}_dev"
 PRODUCTION_IMAGE_NAME=$REPO_NAME
 
-test_image(){
-    echo "Test Image"
+
+test_command(){
+    echo "TEST $TARGET_IMAGE_NAME image"
+    if [ -z "$(docker images -q $TARGET_IMAGE_NAME:latest 2> /dev/null)" ];
+    then
+        echo "Image $TARGET_IMAGE_NAME not found"
+        pull_command
+    fi
+
+    TEST_IMAGE_NAME=${TARGET_IMAGE_NAME}_test
+
+    # echo "docker run --rm --detach --network host --name ${TARGET_IMAGE_NAME}_test $TARGET_IMAGE_NAME:latest"
+    if [[ "$TARGET" == "DEV" ]];
+    then
+        docker run --detach --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest pytest -vs
+    else
+        echo "TEST $TARGET Image"
+        # docker run --detach --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest
+    fi
+}
+
+pull_command(){
+    echo "PULL $TARGET_IMAGE_NAME image from '$REGISTRY'"
+    docker pull $REGISTRY/$TARGET_IMAGE_NAME:latest
+    echo "TAG $REGISTRY/$TARGET_IMAGE_NAME:latest to $TARGET_IMAGE_NAME:latest"
+    docker tag $REGISTRY/$TARGET_IMAGE_NAME:latest $TARGET_IMAGE_NAME:latest
 }
 
 push_command(){
@@ -41,7 +65,6 @@ build_command(){
     echo "BUILD $TARGET_IMAGE_NAME image!"
 
     BUILD_ARGS=$(get_build_args)
-    # echo "docker build --network host $BUILD_ARGS"
     docker build --network host $BUILD_ARGS
 }
 
@@ -51,7 +74,6 @@ get_target_image_name() {
     then
         TARGET_IMAGE_NAME=${DEVELOPER_IMAGE_NAME}
     fi
-    # echo $TARGET_IMAGE_NAME
 }
 
 check_commands(){
@@ -61,20 +83,16 @@ check_commands(){
     get_target_image_name
     case $COMMAND in
         PULL)
-            # pull_command
-            echo "PULL ${TARGET_IMAGE_NAME} image"
+            pull_command
             ;;
         PUSH)
             push_command
-            # echo "PUSH ${TARGET_IMAGE_NAME} image"
             ;;
         BUILD)
             build_command
-            # echo "BUILD ${TARGET_IMAGE_NAME} image"
             ;;
         TEST)
-            echo "TEST ${TARGET_IMAGE_NAME} image"
-            # test_command
+            test_command
             ;;
         *)
             print_help $SCRIPT_NAME

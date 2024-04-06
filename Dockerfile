@@ -1,8 +1,11 @@
 ARG REPOSITORY_NAME
-ARG ROOT_DIRECTORY=/root
+# ARG ROOT_DIRECTORY=/root
 
 ############################################### BASE IMAGE ###############################################
 FROM ubuntu:22.04 as base
+
+ARG REPOSITORY_NAME
+WORKDIR /root/$REPOSITORY_NAME
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -49,6 +52,7 @@ FROM base AS DEV
 # ARG REPOSITORY_NAME
 # ARG ROOT_DIRECTORY=/root
 # ARG WORKSPACE=${ROOT_DIRECTORY}/${REPOSITORY_NAME}
+
 
 # Github related
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
