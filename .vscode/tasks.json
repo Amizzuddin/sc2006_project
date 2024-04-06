@@ -34,26 +34,7 @@
             "problemMatcher": []
         },
         {
-            "label": "Execute Handler Type Unit Test",
-            "type": "shell",
-            "command": "python3",
-            "args": [
-                "${input:selectHandlerType}"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "presentation": {
-                "echo": true,
-                "reveal": "always",
-                "focus": false,
-                "panel": "shared",
-                "showReuseMessage": true,
-                "clear": true
-            }
-        },
-        {
-            "label": "Generate Coverage Report",
+            "label": "Execute and Generate Coverage Report",
             "type": "shell",
             "command": "coverage",
             "args": [
@@ -62,7 +43,9 @@
                 "pytest",
                 "&&",
                 "coverage",
-                "${input:selectUnitTestType}"
+                "report",
+                "--show-missing",
+                "--format=markdown"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -95,6 +78,7 @@
                 },
                 "addAsk": false,
                 "showDirs": false,
+                "include": "{test_*.py}",
                 "exclude": "{__init__.py,__pycache__,storage}",
                 "keyRemember": "selectedService"
             }
