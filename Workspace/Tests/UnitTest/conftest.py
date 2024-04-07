@@ -37,4 +37,5 @@ def mock_dataset_handler() -> DatasetHandler:
 
 @fixture
 def mock_analysis_handler() -> AnalysisHandler:
-    return AnalysisHandler()
+    storage_directory = Path(f"{current_file_dir}/storage")
+    return AnalysisHandler(storage_directory)

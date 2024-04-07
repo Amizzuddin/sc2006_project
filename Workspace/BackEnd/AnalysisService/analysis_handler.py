@@ -13,6 +13,7 @@ import traceback
 from dataclasses import asdict, fields
 from os.path import dirname, realpath
 from pathlib import Path
+from typing import Optional
 
 import numpy
 from pandas import DataFrame
@@ -26,9 +27,13 @@ from Workspace.data_type import predictPriceParameters
 
 
 class AnalysisHandler:
-    def __init__(self) -> None:
+    def __init__(self, storage_folder: Optional[Path] = None) -> None:
         current_file_dir = dirname(realpath(__file__))
-        storage_folder = f"{current_file_dir}/storage"
+        storage_folder = (
+            Path(f"{current_file_dir}/storage")
+            if storage_folder is None
+            else storage_folder
+        )
         self.scaler_filepath = Path(f"{storage_folder}/scaler.sav")
         self.model_filepath = Path(f"{storage_folder}/hdbknn.sav")
         logger.debug(f"{self.scaler_filepath}, {self.model_filepath}")
@@ -59,10 +64,25 @@ class AnalysisHandler:
         logger.debug(dataframe.dtypes)
         return dataframe
 
+    def __save_train_files(
+        self, knn: KNeighborsRegressor, s_scaler: StandardScaler
+    ) -> None:
+        logger.info("Saving Training Files...")
+        try:
+            with open(self.model_filepath, "wb") as file:
+                pickle.dump(knn, file)
+
+            with open(self.scaler_filepath, "wb") as file:
+                pickle.dump(s_scaler, file)
+
+        except Exception:
+            raise RuntimeError(
+                f"Unable to save training files.\n{traceback.format_exc()}"
+            )
+
     def train(self, dataframe: DataFrame) -> None:
 
         dataframe = self.__clean_up_data(dataframe)
-        dataframe = dataframe.copy()
 
         X = dataframe.drop([recordsTypeLabels.RESALE_PRICE.value], axis=1)
         y = dataframe[recordsTypeLabels.RESALE_PRICE.value]
@@ -77,66 +97,56 @@ class AnalysisHandler:
         X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=0.3, random_state=101
         )
-        # logger.debug(f"{type(X_train)}, {type(X_test)}, {type(y_train)}, {type(y_test)}")
         s_scaler = StandardScaler()
         X_train = s_scaler.fit_transform(X_train.astype(numpy.float64))
         X_test = s_scaler.transform(X_test.astype(numpy.float64))
 
         knn = KNeighborsRegressor(algorithm="brute")
-
         knn.fit(X_train, y_train)
 
-        # save model
-        filename = "hdbknn.sav"
-        scalername = "scaler.sav"
-        # pickle.dump(knn, open(filename, "wb"))
-        # pickle.dump(s_scaler, open(scalername, "wb"))
-        with open(filename, "wb") as file:
-            pickle.dump(knn, file)
+        result = knn.score(X_test, y_test)
+        logger.debug(f"Model Score: {result}")
 
-        with open(scalername, "wb") as file:
-            pickle.dump(s_scaler, file)
+        try:
+            self.__save_train_files(knn=knn, s_scaler=s_scaler)
+        except Exception as ex:
+            logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
 
-        # loaded_model = pickle.load(open(filename, "rb"))
-        with open(filename, "rb") as file:
-            loaded_model = pickle.load(file)
+    def __load_training_files(
+        self,
+    ) -> Optional[tuple[KNeighborsRegressor, StandardScaler]]:
+        logger.info("Load Training Files..")
 
-        logger.debug(type(loaded_model))
-        result = loaded_model.score(X_test, y_test)
-
-        print(result)
+        try:
+            with open(self.model_filepath, "rb") as file:
+                loaded_model: KNeighborsRegressor = pickle.load(file)
+            with open(self.scaler_filepath, "rb") as file:
+                s_scaler: StandardScaler = pickle.load(file)
+                return loaded_model, s_scaler
+        except Exception:
+            raise RuntimeError(
+                f"Unable to save training files.\n{traceback.format_exc()}"
+            )
 
     def predictPrice(self, parameters: predictPriceParameters) -> numpy.float64:
+        logger.debug(parameters)
 
-        logger.debug(f"Input: {parameters}")
-        # feature_values = list(asdict(parameters).values())
-        # logger.debug(feature_values)
         dataframe = DataFrame.from_records([asdict(parameters)])
         logger.debug(dataframe)
 
         data = dataframe.values
         logger.debug(data)
 
-        try:
-            with open(self.scaler_filepath, "rb") as file:
-                s_scaler: StandardScaler = pickle.load(file)
-                # logger.debug(type(s_scaler))
-        except Exception as ex:
-            logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
+        load_result = self.__load_training_files()
+        if load_result is None:
+            raise RuntimeError("Unable to load training files")
+        model = load_result[0]
+        s_scaler = load_result[1]
 
         scaler_result = s_scaler.transform(data.astype(numpy.float64))
         logger.debug(scaler_result)
 
-        try:
-            with open(self.model_filepath, "rb") as file:
-                model: KNeighborsRegressor = pickle.load(file)
-                # logger.debug(type(model))
-
-        except Exception as ex:
-            logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
-
         prediction: numpy.ndarray = model.predict(scaler_result)
-        # logger.debug(type(prediction))
         logger.debug(prediction)
         logger.debug(type(prediction[0]))
 
