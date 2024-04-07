@@ -1,15 +1,13 @@
+"""
+@File    :   ~/sc2006_project/Workspace/data_type.py
+@Time    :   2024/04/07 21:34:11
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Common Data types shared among FrontEnd and Backend
+"""
+
 from dataclasses import dataclass
-from datetime import date, datetime
 from enum import Enum
 from typing import NewType
-
-from dataclass_csv import dateformat
-
-storeyRange = NewType("storeyRange", int)
-remainingLease = NewType("remainingLease", int)
-locationTypeCode = NewType("locationTypeCode", int)
-flatTypeCode = NewType("flatTypeCode", int)
-locationName = NewType("locationName", str)
 
 EnumMemberCode = NewType("EnumMemberCode", int)
 
@@ -18,7 +16,7 @@ class GenericEnumBase(Enum):
 
     @classmethod
     def from_enum_code(cls, enum_member_index: int) -> "GenericEnumBase":
-        from Workspace.common import logger
+        from Workspace.BackEnd.common import logger
 
         logger.debug(f"{enum_member_index}, {type(enum_member_index)}")
 
@@ -31,7 +29,7 @@ class GenericEnumBase(Enum):
         return index_enum_members[enum_member_index - 1]
 
     def to_enum_code(self) -> EnumMemberCode:
-        from Workspace.common import logger
+        from Workspace.BackEnd.common import logger
 
         for index, enum_member in enumerate(type(self), start=1):
             logger.debug(f"[{self}] {index}: {enum_member}")
@@ -87,39 +85,3 @@ class predictPriceParameters:  # UML states as inputParameters
     storey_range: int
     floor_area_sqm: int
     remaining_lease: int
-
-
-@dateformat("%Y-%m-%d")
-@dataclass
-class datasetType:
-    month: date
-    town: locationTypeCode  # locationType
-    flat_type: flatTypeCode  # flatType
-    block: str  # can be either numeric or alphanumberic
-    street_name: str
-    storey_range: storeyRange
-    floor_area_sqm: float  # int # there seems to have 60.3
-    flat_model: str
-    lease_commence_date: int
-    remaining_lease: remainingLease
-    resale_price: float  # found one with float type
-
-
-@dataclass
-class locationWeatherInfo:
-    area: locationType
-    forecast: str
-
-
-@dataclass
-class validType:
-    start: datetime
-    end: datetime
-
-
-@dataclass
-class weatherInfo:
-    update_timestamp: datetime
-    timestamp: datetime
-    valid_period: validType
-    forecasts: list[locationWeatherInfo]

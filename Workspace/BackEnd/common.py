@@ -1,14 +1,21 @@
+"""
+@File    :   ~/sc2006_project/Workspace/BackEnd/common.py
+@Time    :   2024/04/07 21:35:17
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Common methods shared between DataService and AnalysisService
+"""
+
 from re import findall
 from typing import Union
 
-from Workspace.data_type import (
-    flatType,
+from Workspace.BackEnd.data_type import (
     flatTypeCode,
     locationType,
     locationTypeCode,
     remainingLease,
     storeyRange,
 )
+from Workspace.data_type import flatType
 from Workspace.logger import logger
 
 

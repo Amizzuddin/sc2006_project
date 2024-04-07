@@ -1,3 +1,10 @@
+"""
+@File    :   ~/sc2006_project/Workspace/BackEnd/DataService/common.py
+@Time    :   2024/04/07 22:06:08
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Common methods shared among handlers in DataService
+"""
+
 import traceback
 from typing import Any, Optional
 

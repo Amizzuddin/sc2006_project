@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""
+@File    :   ~/sc2006_project/Workspace/Tests/test_analysis_service.py
+@Time    :   2024/04/07 22:02:58
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Unittest for Analysis Handler
+"""
+
+from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
+from Workspace.BackEnd.backend import BackendService
+from Workspace.BackEnd.common import logger
+from Workspace.data_type import predictPriceParameters
+
+# from pytest import LogCaptureFixture, fixture
+
+
+# @fixture
+# def mock_
+
+
+def test_prediction(
+    mock_predict_price_parameters: predictPriceParameters,
+    mock_analysis_handler: AnalysisHandler,
+) -> None:
+    logger.debug(mock_predict_price_parameters)
+    result = mock_analysis_handler.predictPrice(
+        parameters=mock_predict_price_parameters
+    )
+    logger.debug(result)
+
+
+def test_train(
+    mock_analysis_handler: AnalysisHandler, mock_data_service: BackendService
+) -> None:
+    mock_dataframe = mock_data_service.get_dataframe()
+    # logger.debug(mock_dataframe)
+    mock_analysis_handler.train(mock_dataframe)

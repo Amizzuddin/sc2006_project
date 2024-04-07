@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pytest import fixture
 
-from Workspace.BackEnd.DataService.data_service import DataService
+from Workspace.BackEnd.backend import BackendService
 
 # from Workspace.common import logger
 
@@ -13,12 +13,12 @@ current_file_dir = dirname(realpath(__file__))
 
 
 @fixture
-def mock_data_service() -> DataService:
+def mock_data_service() -> BackendService:
     storage_directory = Path(f"{current_file_dir}/storage")
-    return DataService(storage_directory)
+    return BackendService(storage_directory)
 
 
-def test_setup(mock_data_service: DataService) -> None:
+def test_setup(mock_data_service: BackendService) -> None:
     mock_data_service.setup()
 
 

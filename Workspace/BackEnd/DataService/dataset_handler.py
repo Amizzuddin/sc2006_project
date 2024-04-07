@@ -1,3 +1,16 @@
+"""
+@File    :   ~/sc2006_project/Workspace/BackEnd/DataService/dataset_handler.py
+@Time    :   2024/04/07 21:38:01
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Handles Datasets with the following actions:
+            1) Retrieving datasets from source (API)
+            2) Convert Response dataset into common dataclass
+            3) Store datasets locally (.csv) based on year
+            4) Validate and Update local stored dataset with source (API)
+            5) Keeps tracks of dataset information (by year) using manifest.yaml
+            6) Provide interface method for retrieval of datasets (pandas.Dataframe) for prediction
+"""
+
 import traceback
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
@@ -15,6 +28,18 @@ from dateutil.relativedelta import relativedelta
 from pandas import DataFrame, concat, read_csv
 from yamldataclassconfig import YamlDataClassConfig
 
+from Workspace.BackEnd.common import (
+    flat_type_conversion,
+    remaining_lease_conversion,
+    storey_range_conversion,
+    town_conversion,
+)
+from Workspace.BackEnd.data_type import (
+    flatTypeCode,
+    locationTypeCode,
+    remainingLease,
+    storeyRange,
+)
 from Workspace.BackEnd.DataService.common import get_api_data
 from Workspace.BackEnd.DataService.data_type import (
     ResponseDataValidationResult,
@@ -23,18 +48,7 @@ from Workspace.BackEnd.DataService.data_type import (
     recordsType,
     resalePriceResponse,
 )
-from Workspace.common import (
-    flat_type_conversion,
-    remaining_lease_conversion,
-    storey_range_conversion,
-    town_conversion,
-)
-from Workspace.data_type import (
-    flatTypeCode,
-    locationTypeCode,
-    remainingLease,
-    storeyRange,
-)
+from Workspace.data_type import EnumMemberCode, GenericEnumBase
 from Workspace.logger import logger
 
 
@@ -309,6 +323,7 @@ class DatasetHandler:
     def __translate_response_data(
         self, response_data: dict[str, Any]
     ) -> resalePriceResponse:
+        logger.debug(response_data)
         return from_dict(
             data_class=resalePriceResponse,
             data=response_data,
@@ -325,6 +340,7 @@ class DatasetHandler:
                     remainingLease: remaining_lease_conversion,
                     locationTypeCode: town_conversion,
                     flatTypeCode: flat_type_conversion,
+                    EnumMemberCode: GenericEnumBase.to_enum_code,
                 },
             ),
         )
@@ -571,5 +587,5 @@ class DatasetHandler:
         dataframe = [read_csv(file) for file in stored_dataset_files]
         logger.debug(dataframe)
         dataframe = concat(dataframe, ignore_index=True)
-        logger.debug(dataframe)
+        # logger.debug(dataframe)
         return dataframe

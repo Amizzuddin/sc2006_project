@@ -1,3 +1,10 @@
+"""
+@File    :   ~/sc2006_project/Workspace/BackEnd/DataService/data_type.py
+@Time    :   2024/04/07 21:37:16
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Data types shared among DataService handlers
+"""
+
 import datetime
 from dataclasses import asdict, dataclass, field
 from enum import Enum
@@ -6,7 +13,12 @@ from typing import NewType, Optional, Union
 from dataclasses_json import dataclass_json
 from dateutil.relativedelta import relativedelta
 
-from Workspace.data_type import datasetType, locationName, weatherInfo
+from Workspace.BackEnd.data_type import (
+    datasetType,
+    locationName,
+    locationWeatherInfo,
+    recordsTypeLabels,
+)
 
 Filename = NewType("Filename", str)
 
@@ -17,21 +29,6 @@ class ResponseDataValidationResult(Enum):
     START = 2
     CONTINUE = 3
     END = 4
-
-
-class recordsTypeLabels(Enum):
-    MONTH: str = "month"
-    TOWN: str = "town"
-    FLAT_TYPE: str = "flat_type"
-    BLOCK: str = "block"
-    STREET_NAME: str = "street_name"
-    STOREY_RANGE: str = "storey_range"
-    FLOOR_AREA_SQM: str = "floor_area_sqm"
-    FLAT_MODEL: str = "flat_model"
-    LEASE_COMMENCE_DATE: str = "lease_commence_date"
-    REMAINING_LEASE: str = "remaining_lease"
-    RESALE_PRICE: str = "resale_price"
-    ID: str = "_id"
 
 
 @dataclass
@@ -150,6 +147,20 @@ class datasetManifest:
                 return False
 
         return True
+
+
+@dataclass
+class validType:
+    start: datetime.datetime
+    end: datetime.datetime
+
+
+@dataclass
+class weatherInfo:
+    update_timestamp: datetime.datetime
+    timestamp: datetime.datetime
+    valid_period: validType
+    forecasts: list[locationWeatherInfo]
 
 
 @dataclass

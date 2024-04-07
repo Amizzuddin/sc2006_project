@@ -1,12 +1,22 @@
+"""
+@File    :   ~/sc2006_project/Workspace/BackEnd/DataService/weather_handler.py
+@Time    :   2024/04/07 21:55:54
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Handles Weather data with the following actions:
+            1) Retrieving data from source (API)
+            2) Convert into common dataclass
+            3) Provide interface method to request for weather information
+"""
+
 import traceback
 from datetime import datetime
 from typing import Any, Optional
 
 from dacite import Config, from_dict
 
+from Workspace.BackEnd.data_type import locationName
 from Workspace.BackEnd.DataService.common import get_api_data
-from Workspace.BackEnd.DataService.data_type import weatherInfoResponse
-from Workspace.data_type import locationName, weatherInfo
+from Workspace.BackEnd.DataService.data_type import weatherInfo, weatherInfoResponse
 from Workspace.logger import logger
 
 # from dataclasses import dataclass

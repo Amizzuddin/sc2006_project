@@ -1,24 +1,15 @@
-from flask import Flask, render_template, Response, request
+from flask import Flask, Response, render_template, request
 from flask_bootstrap import Bootstrap
 
-
-import sys
-from os import listdir
-from os.path import dirname, realpath, join, isfile
-
-current_file_dir = dirname(realpath(__file__))
-file_dir = join(current_file_dir, "../../..")
-sys.path.insert(0, file_dir)
-
-from Workspace.common import logger
-from Workspace.data_type import locationType, flatType
+from Workspace.data_type import flatType, locationType
+from Workspace.logger import logger
 
 app = Flask(__name__)
 Bootstrap(app)
 
 
 @app.route("/")
-def home_page():
+def home_page() -> str:
     logger.debug("home_page")
     return render_template("home.html")
 
