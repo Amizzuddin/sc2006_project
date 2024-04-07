@@ -7,8 +7,14 @@
   "customizations": {
     "vscode": {
       "settings": {
+        "files.associations": {
+          "**/*.code-snippets": "jsonc"
+        },
         "workbench.colorTheme": "Default Dark+",
-        "terminal.integrated.scrollback": 2000
+        "terminal.integrated.scrollback": 2000,
+        "[jsonc]": {
+          "editor.tabSize": 2
+        }
       },
       "extensions": [
         "visualstudioexptteam.vscodeintellicode",
