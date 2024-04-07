@@ -12,13 +12,10 @@ from typing import NewType
 
 from dataclass_csv import dateformat
 
-from Workspace.data_type import locationType
+from Workspace.data_type import enumMemberCode, locationType
 
-locationTypeCode = NewType("locationTypeCode", int)
-flatTypeCode = NewType("flatTypeCode", int)
 remainingLease = NewType("remainingLease", int)
 locationName = NewType("locationName", str)
-
 storeyRange = NewType("storeyRange", int)
 WeatherForecast = NewType("WeatherForecast", str)
 
@@ -43,12 +40,12 @@ class recordsTypeLabels(Enum):
 @dataclass
 class datasetType:
     month: date
-    town: locationTypeCode  # locationType
-    flat_type: flatTypeCode  # flatType
+    town: enumMemberCode  # locationType
+    flat_type: enumMemberCode  # flatType
     block: str  # can be either numeric or alphanumberic
     street_name: str
     storey_range: storeyRange
-    floor_area_sqm: float  # int # there seems to have 60.3
+    floor_area_sqm: float  # there seems to have 60.3 which is not int type
     flat_model: str
     lease_commence_date: int
     remaining_lease: remainingLease

@@ -12,6 +12,7 @@ from typing import NewType, Optional, Union
 
 from dataclasses_json import dataclass_json
 from dateutil.relativedelta import relativedelta
+from yamldataclassconfig import YamlDataClassConfig
 
 from Workspace.BackEnd.data_type import (
     datasetType,
@@ -147,6 +148,13 @@ class datasetManifest:
                 return False
 
         return True
+
+
+# NOTE: Manifest data format
+@dataclass_json
+@dataclass
+class manifestConfig(YamlDataClassConfig):  # type: ignore
+    manifest: list[datasetManifest] = field(default_factory=lambda: [])
 
 
 @dataclass

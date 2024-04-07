@@ -12,7 +12,7 @@
 """
 
 import traceback
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict
 from datetime import date, datetime
 from enum import Enum
 from os import listdir
@@ -23,40 +23,25 @@ from typing import Any, Optional
 import yaml
 from dacite import Config, from_dict
 from dataclass_csv import DataclassReader, DataclassWriter
-from dataclasses_json import dataclass_json
 from dateutil.relativedelta import relativedelta
 from pandas import DataFrame, concat, read_csv
-from yamldataclassconfig import YamlDataClassConfig
 
-from Workspace.BackEnd.common import (
-    flat_type_conversion,
-    remaining_lease_conversion,
-    storey_range_conversion,
-    town_conversion,
+from Workspace.BackEnd.common import remaining_lease_conversion, storey_range_conversion
+from Workspace.BackEnd.data_type import remainingLease, storeyRange
+from Workspace.BackEnd.DataService.common import (
+    get_api_data,
+    response_data_api_links_conversion,
 )
-from Workspace.BackEnd.data_type import (
-    flatTypeCode,
-    locationTypeCode,
-    remainingLease,
-    storeyRange,
-)
-from Workspace.BackEnd.DataService.common import get_api_data
 from Workspace.BackEnd.DataService.data_type import (
     ResponseDataValidationResult,
     datasetApiLinks,
     datasetManifest,
+    manifestConfig,
     recordsType,
     resalePriceResponse,
 )
-from Workspace.data_type import EnumMemberCode, GenericEnumBase
+from Workspace.data_type import GenericEnumBase, enumMemberCode
 from Workspace.logger import logger
-
-
-# NOTE: Manifest data format
-@dataclass_json
-@dataclass
-class manifestConfig(YamlDataClassConfig):  # type: ignore
-    manifest: list[datasetManifest] = field(default_factory=lambda: [])
 
 
 class DatasetHandler:
@@ -314,16 +299,10 @@ class DatasetHandler:
                 self.__write_dataset_file(manifest=manifest, dataset=temp_dataset)
                 return temp_dataset, api_url
 
-    def __response_data_api_links_conversion(
-        self, data: dict[str, str]
-    ) -> datasetApiLinks:
-        # logger.debug(data)
-        return datasetApiLinks(**data)
-
     def __translate_response_data(
         self, response_data: dict[str, Any]
     ) -> resalePriceResponse:
-        logger.debug(response_data)
+        # logger.debug(response_data)
         return from_dict(
             data_class=resalePriceResponse,
             data=response_data,
@@ -334,13 +313,12 @@ class DatasetHandler:
                         month_str, "%Y-%m"
                     ).date(),
                     float: lambda str_input: float(str_input),
-                    datasetApiLinks: self.__response_data_api_links_conversion,
-                    # lambda _links_dict: datasetApiLinks(**_links_dict),
+                    datasetApiLinks: response_data_api_links_conversion,
                     storeyRange: storey_range_conversion,
                     remainingLease: remaining_lease_conversion,
-                    locationTypeCode: town_conversion,
-                    flatTypeCode: flat_type_conversion,
-                    EnumMemberCode: GenericEnumBase.to_enum_code,
+                    enumMemberCode: lambda str_input: GenericEnumBase.response_to_enum_code(
+                        member_value=str_input
+                    ),
                 },
             ),
         )

@@ -11,6 +11,7 @@ from typing import Any, Optional
 import requests
 from requests.exceptions import HTTPError
 
+from Workspace.BackEnd.DataService.data_type import datasetApiLinks
 from Workspace.logger import logger
 
 
@@ -27,3 +28,8 @@ def get_api_data(api_url: str) -> Optional[dict[str, Any]]:
         logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
 
     return None
+
+
+def response_data_api_links_conversion(data: dict[str, str]) -> datasetApiLinks:
+    # logger.debug(data)
+    return datasetApiLinks(**data)
