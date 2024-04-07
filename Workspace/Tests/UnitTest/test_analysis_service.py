@@ -7,15 +7,19 @@
 """
 
 from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
-from Workspace.BackEnd.backend import BackendService
 from Workspace.BackEnd.common import logger
+from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
 from Workspace.data_type import predictPriceParameters
 
 # from pytest import LogCaptureFixture, fixture
 
 
-# @fixture
-# def mock_
+def test_train(
+    mock_analysis_handler: AnalysisHandler, mock_dataset_handler: DatasetHandler
+) -> None:
+    mock_dataframe = mock_dataset_handler.get_dataframe()
+    # logger.debug(mock_dataframe)
+    mock_analysis_handler.train(mock_dataframe)
 
 
 def test_prediction(
@@ -27,11 +31,3 @@ def test_prediction(
         parameters=mock_predict_price_parameters
     )
     logger.debug(result)
-
-
-def test_train(
-    mock_analysis_handler: AnalysisHandler, mock_data_service: BackendService
-) -> None:
-    mock_dataframe = mock_data_service.get_dataframe()
-    # logger.debug(mock_dataframe)
-    mock_analysis_handler.train(mock_dataframe)

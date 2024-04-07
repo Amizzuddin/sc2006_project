@@ -93,8 +93,8 @@ class flatType(GenericEnumBase):
 
 @dataclass
 class predictPriceParameters:  # UML states as inputParameters
-    location_type_code: enumMemberCode
-    flat_type_code: enumMemberCode
+    town: enumMemberCode
+    flat_type: enumMemberCode
     storey_range: int
     floor_area_sqm: int
     remaining_lease: int

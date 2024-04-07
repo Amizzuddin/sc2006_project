@@ -23,7 +23,7 @@ def get_int_from_str(data: str) -> list[int]:
     return [int(number_string) for number_string in findall(r"\b\d+\b", data)]
 
 
-# not required
+# need to replace from from CODE based to taking the first value instead
 def storey_range_conversion(storey_range: Union[str, int]) -> Union[storeyRange, str]:
 
     if isinstance(storey_range, str):

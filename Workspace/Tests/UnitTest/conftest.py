@@ -1,25 +1,38 @@
+from os.path import dirname, realpath
+from pathlib import Path
+
 from pytest import fixture
 
 from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
-from Workspace.BackEnd.common import logger
+from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
 from Workspace.data_type import flatType, locationType, predictPriceParameters
+
+# from Workspace.BackEnd.common import logger
+
+current_file_dir = dirname(realpath(__file__))
 
 
 @fixture
 def mock_predict_price_parameters() -> predictPriceParameters:
-    location = locationType.BEDOK
-    location_code = location.to_enum_code()
-    logger.debug(location_code)
-    flat_type = flatType.FIVE_ROOM
-    flat_type_code = flat_type.to_enum_code()
-    logger.debug(flat_type_code)
+    mock_location = locationType.BEDOK
+    mock_location_code = mock_location.to_enum_code()
+    # logger.debug(location_code)
+    mock_flat_type = flatType.FIVE_ROOM
+    mock_flat_type_code = mock_flat_type.to_enum_code()
+    # logger.debug(flat_type)
     return predictPriceParameters(
-        location_type_code=location_code,
-        flat_type_code=flat_type_code,
+        town=mock_location_code,
+        flat_type=mock_flat_type_code,
         storey_range=5,
         floor_area_sqm=60,
         remaining_lease=50,
     )
+
+
+@fixture
+def mock_dataset_handler() -> DatasetHandler:
+    storage_directory = Path(f"{current_file_dir}/storage")
+    return DatasetHandler(storage_directory)
 
 
 @fixture

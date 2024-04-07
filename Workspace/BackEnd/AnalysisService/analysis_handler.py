@@ -10,7 +10,7 @@
 
 import pickle
 import traceback
-from dataclasses import asdict
+from dataclasses import asdict, fields
 from os.path import dirname, realpath
 from pathlib import Path
 
@@ -21,6 +21,7 @@ from sklearn.neighbors._regression import KNeighborsRegressor
 from sklearn.preprocessing._data import StandardScaler
 
 from Workspace.BackEnd.common import logger
+from Workspace.BackEnd.data_type import recordsTypeLabels
 from Workspace.data_type import predictPriceParameters
 
 
@@ -33,15 +34,38 @@ class AnalysisHandler:
         logger.debug(f"{self.scaler_filepath}, {self.model_filepath}")
 
     def __clean_up_data(self, dataframe: DataFrame) -> DataFrame:
-        logger.debug("Clean up data for analysis")
+        logger.info("Clean up data for analysis")
+        logger.debug(dataframe.dtypes)
+
+        """
+        town                     int64
+        flat_type                int64
+        block                   object
+        street_name             object
+        storey_range             int64
+        floor_area_sqm         float64
+        flat_model              object
+        lease_commence_date      int64
+        remaining_lease          int64
+        resale_price           float64
+        _id                      int64
+        """
+
+        keep_columns = [label.name for label in fields(predictPriceParameters)] + [
+            recordsTypeLabels.RESALE_PRICE.value
+        ]
+        logger.debug(keep_columns)
+        dataframe = dataframe[dataframe.columns.intersection(keep_columns)]
+        logger.debug(dataframe.dtypes)
+        return dataframe
 
     def train(self, dataframe: DataFrame) -> None:
 
+        dataframe = self.__clean_up_data(dataframe)
         dataframe = dataframe.copy()
 
-        X = dataframe.drop(["resale_price", "month", "block", "street_name"], axis=1)
-        logger.debug(X)
-        y = dataframe["resale_price"]
+        X = dataframe.drop([recordsTypeLabels.RESALE_PRICE.value], axis=1)
+        y = dataframe[recordsTypeLabels.RESALE_PRICE.value]
         X = X.values
         y = y.values
 

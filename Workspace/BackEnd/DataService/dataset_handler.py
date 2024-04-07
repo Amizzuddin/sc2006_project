@@ -27,7 +27,7 @@ from dateutil.relativedelta import relativedelta
 from pandas import DataFrame, concat, read_csv
 
 from Workspace.BackEnd.common import remaining_lease_conversion, storey_range_conversion
-from Workspace.BackEnd.data_type import remainingLease, storeyRange
+from Workspace.BackEnd.data_type import locationType, remainingLease, storeyRange
 from Workspace.BackEnd.DataService.common import (
     get_api_data,
     response_data_api_links_conversion,
@@ -313,6 +313,7 @@ class DatasetHandler:
                         month_str, "%Y-%m"
                     ).date(),
                     float: lambda str_input: float(str_input),
+                    locationType: lambda str_input: locationType(str_input).value,
                     datasetApiLinks: response_data_api_links_conversion,
                     storeyRange: storey_range_conversion,
                     remainingLease: remaining_lease_conversion,
