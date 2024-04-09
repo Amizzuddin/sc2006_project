@@ -12,12 +12,11 @@ from typing import NewType
 
 from dataclass_csv import dateformat
 
-from Workspace.data_type import enumMemberCode, locationType
+from Workspace.data_type import enumMemberCode
 
 remainingLease = NewType("remainingLease", int)
 locationName = NewType("locationName", str)
 storeyRange = NewType("storeyRange", int)
-WeatherForecast = NewType("WeatherForecast", str)
 
 
 ##### Dataset Data #####
@@ -50,10 +49,3 @@ class datasetType:
     lease_commence_date: int
     remaining_lease: remainingLease
     resale_price: float  # found one with float type
-
-
-##### Weather Data #####
-@dataclass
-class locationWeatherInfo:
-    area: locationType
-    forecast: WeatherForecast  # str

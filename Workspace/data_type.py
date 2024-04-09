@@ -9,7 +9,11 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import NewType, Optional
 
+from extendableenum import copy_enum_members
+
 enumMemberCode = NewType("enumMemberCode", int)
+WeatherForecast = NewType("WeatherForecast", str)
+PredictedResaleValue = NewType("PredictedResaleValue", float)
 
 
 class GenericEnumBase(Enum):
@@ -52,6 +56,7 @@ class GenericEnumBase(Enum):
         raise RuntimeError(f"Unable to retrieve code for {self}")
 
 
+# @inheritable_enum
 class locationType(GenericEnumBase):
     ANG_MO_KIO: str = "ANG MO KIO"
     BEDOK: str = "BEDOK"
@@ -91,6 +96,57 @@ class flatType(GenericEnumBase):
     MULTI_GENERATION: str = "MULTI-GENERATION"
 
 
+@copy_enum_members(locationType)
+class locationWeatherType(Enum):
+    # class locationWeatherType(locationType):
+    # class additionWeatherLocationType(Enum):
+    BOON_LAY: str = "BOON LAY"
+    CENTRAL_WATER_CATCHMENT: str = "CENTRAL WATER CATCHMENT"
+    CHANGI: str = "CHANGI"
+    # CENTRAL_AREA: str = "CITY"  #
+    CITY: str = "CITY"
+    JALAN_BAHAR: str = "JALAN BAHAR"
+    JURONG_ISLAND: str = "JURONG ISLAND"
+    # KALLANG_WHAMPOA: str = "KALLANG"  #
+    KALLANG: str = "KALLANG"
+    LIM_CHU_KANG: str = "LIM CHU KANG"
+    MANDAI: str = "MANDAI"
+    NOVENA: str = "NOVENA"
+    PAYA_LEBAR: str = "PAYA LEBAR"
+    PIONEER: str = "PIONEER"
+    PULAU_TEKONG: str = "PULAU TEKONG"
+    PULAU_UBIN: str = "PULAU UBIN"
+    SELETAR: str = "SELETAR"
+    SENTOSA: str = "SENTOSA"
+    SOUTHERN_ISLANDS: str = "SOUTHERN ISLANDS"
+    SUNGEI_KADUT: str = "SUNGEI KADUT"
+    TANGLIN: str = "TANGLIN"
+    TENGAH: str = "TENGAH"
+    TUAS: str = "TUAS"
+    WESTERN_ISLANDS: str = "WESTERN ISLANDS"
+    WESTERN_WATER_CATCHMENT: str = "WESTERN WATER CATCHMENT"
+
+    # def __init__(self):
+    #     super.__init__()
+    #     del GenericEnumBase.from_enum_code
+    #     del GenericEnumBase.to_enum_code
+    #     del GenericEnumBase.response_to_enum_code
+
+    # TODO: need to merge some of the area according to location as per URA (like mapping)
+
+
+# def merge_enum(enum_name: str, parent: Enum, child: Enum) -> Enum:
+#     if not (issubclass(parent, Enum) and issubclass(child, Enum)):
+#         raise TypeError(f"parent type:{type(parent)} or child type: {type(child)} is not type Enum!!!")
+
+#     else:
+#         attrs = {attr.name: attr.value for attr in set(chain(parent, child))}
+#         return result_type(enum_name, attrs, module=__name__)
+
+
+# weatherLocationType = merge_enum(locationType, additionWeatherLocationType)
+
+
 @dataclass
 class predictPriceParameters:  # UML states as inputParameters
     town: enumMemberCode
@@ -98,3 +154,9 @@ class predictPriceParameters:  # UML states as inputParameters
     storey_range: int
     floor_area_sqm: int
     remaining_lease: int
+
+
+@dataclass
+class locationWeatherInfo:
+    area: locationWeatherType
+    forecast: WeatherForecast  # str
