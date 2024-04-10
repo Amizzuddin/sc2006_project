@@ -9,8 +9,6 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import NewType, Optional
 
-from extendableenum import copy_enum_members
-
 enumMemberCode = NewType("enumMemberCode", int)
 WeatherForecast = NewType("WeatherForecast", str)
 PredictedResaleValue = NewType("PredictedResaleValue", float)
@@ -95,43 +93,71 @@ class flatType(GenericEnumBase):
     MULTI_GENERATION: str = "MULTI-GENERATION"
 
 
-@copy_enum_members(locationType)
+# NOTE: Some issue extendableenum (copy_enum_members & inheritable_enum) method or attributes not recognize
 class weatherLocationType(Enum):
-    # class locationWeatherType(locationType):
-    # class additionWeatherLocationType(Enum):
+    ANG_MO_KIO: str = "ANG MO KIO"
+    BEDOK: str = "BEDOK"
+    BISHAN: str = "BISHAN"
     BOON_LAY: str = "BOON LAY"
+    BUKIT_BATOK: str = "BUKIT BATOK"
+    BUKIT_MERAH: str = "BUKIT MERAH"
+    BUKIT_PANJANG: str = "BUKIT PANJANG"
+    BUKIT_TIMAH: str = "BUKIT TIMAH"
     CENTRAL_WATER_CATCHMENT: str = "CENTRAL WATER CATCHMENT"
     CHANGI: str = "CHANGI"
-    # CENTRAL_AREA: str = "CITY"  #
+    CHOA_CHU_KANG: str = "CHOA CHU KANG"
+    CLEMENTI: str = "CLEMENTI"
     CITY: str = "CITY"
+    GEYLANG: str = "GEYLANG"
+    HOUGANG: str = "HOUGANG"
     JALAN_BAHAR: str = "JALAN BAHAR"
+    JURONG_EAST: str = "JURONG EAST"
     JURONG_ISLAND: str = "JURONG ISLAND"
-    # KALLANG_WHAMPOA: str = "KALLANG"  #
+    JURONG_WEST: str = "JURONG WEST"
     KALLANG: str = "KALLANG"
     LIM_CHU_KANG: str = "LIM CHU KANG"
     MANDAI: str = "MANDAI"
+    MARINE_PARADE: str = "MARINE PARADE"
     NOVENA: str = "NOVENA"
+    PASIR_RIS: str = "PASIR RIS"
     PAYA_LEBAR: str = "PAYA LEBAR"
     PIONEER: str = "PIONEER"
     PULAU_TEKONG: str = "PULAU TEKONG"
     PULAU_UBIN: str = "PULAU UBIN"
+    PUNGGOL: str = "PUNGGOL"
+    QUEENSTOWN: str = "QUEENSTOWN"
     SELETAR: str = "SELETAR"
+    SEMBAWANG: str = "SEMBAWANG"
+    SENGKANG: str = "SENGKANG"
     SENTOSA: str = "SENTOSA"
+    SERANGOON: str = "SERANGOON"
     SOUTHERN_ISLANDS: str = "SOUTHERN ISLANDS"
     SUNGEI_KADUT: str = "SUNGEI KADUT"
+    TAMPINES: str = "TAMPINES"
     TANGLIN: str = "TANGLIN"
     TENGAH: str = "TENGAH"
+    TOA_PAYOH: str = "TOA PAYOH"
     TUAS: str = "TUAS"
     WESTERN_ISLANDS: str = "WESTERN ISLANDS"
     WESTERN_WATER_CATCHMENT: str = "WESTERN WATER CATCHMENT"
+    WOODLANDS: str = "WOODLANDS"
+    YISHUN: str = "YISHUN"
 
-    # def __init__(self):
-    #     super.__init__()
-    #     del GenericEnumBase.from_enum_code
-    #     del GenericEnumBase.to_enum_code
-    #     del GenericEnumBase.response_to_enum_code
+    @classmethod
+    def location_type_mapping(cls, location: locationType) -> "weatherLocationType":
+        # from Workspace.logger import logger
 
-    # TODO: need to merge some of the area according to location as per URA (like mapping)
+        enum_mapping: dict[locationType, "weatherLocationType"] = {
+            locationType.CENTRAL_AREA: weatherLocationType.CITY,
+            locationType.KALLANG_WHAMPOA: weatherLocationType.KALLANG,
+        }
+
+        translated_enum = enum_mapping.get(location)
+
+        if translated_enum is not None:
+            return translated_enum
+
+        return weatherLocationType(location.value)
 
 
 @dataclass

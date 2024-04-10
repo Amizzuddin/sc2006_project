@@ -32,17 +32,15 @@ class WeatherHandler:
         )
 
     def get_weather_info(self, location: locationType) -> locationWeatherInfo:
-
         logger.debug(location)
+
         weather_data_from_source = self.__get_weather_data_from_source()
 
         weather_info = self.__extract_weather_info_by_location_type(
             response_weather_info=weather_data_from_source, location=location
         )
         if weather_info is None:
-            raise RuntimeError(
-                f"Unable to retrieve weather info for location:{location}"
-            )
+            raise RuntimeError(f"Unable to retrieve weather info for {location}")
 
         return weather_info
 
@@ -63,7 +61,10 @@ class WeatherHandler:
     def __extract_weather_info_by_location_type(
         self, response_weather_info: weatherInfoResponse, location: locationType
     ) -> Optional[locationWeatherInfo]:
-        translated_weather_location_type = weatherLocationType(location.value)
+        translated_weather_location_type = weatherLocationType.location_type_mapping(
+            location
+        )
+
         for weather_info in response_weather_info.items:
             for location_weather_forcast in weather_info.forecasts:
                 if location_weather_forcast.area is translated_weather_location_type:

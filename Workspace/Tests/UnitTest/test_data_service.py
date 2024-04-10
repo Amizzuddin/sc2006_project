@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-#  sys
 from inspect import stack
 
 from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
@@ -15,8 +14,10 @@ def test_validate_storage(mock_dataset_handler: DatasetHandler) -> None:
 
 
 def test_get_weather_info(
-    mock_weather_handler: WeatherHandler, mock_location: locationType
+    mock_weather_handler: WeatherHandler, mock_locations: list[locationType]
 ) -> None:
     log_test_name(function_name=stack()[0].function)
-    weather_info = mock_weather_handler.get_weather_info(mock_location)
-    logger.debug(weather_info)
+
+    for mock_location in mock_locations:
+        weather_info = mock_weather_handler.get_weather_info(mock_location)
+        logger.debug(weather_info)

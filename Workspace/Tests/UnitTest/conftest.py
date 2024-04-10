@@ -51,6 +51,10 @@ def mock_predict_price_parameters() -> predictPriceParameters:
 
 
 @fixture
-def mock_location() -> locationType:
-    mock_location = locationType.BEDOK
-    return mock_location
+def mock_locations() -> list[locationType]:
+    mock_locations = [
+        locationType.BEDOK,
+        locationType.CENTRAL_AREA,
+        locationType.KALLANG_WHAMPOA,
+    ]
+    return mock_locations
