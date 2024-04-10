@@ -70,12 +70,12 @@ manifest:
   start:
     date: 2023-01-01
     link: https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&offset=143300
-  total: 25765
+  total: 25762
 - end:
     date: 2024-12-01
-    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&offset=175400
+    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&offset=176700
   file: 2024_dataset.csv
   start:
     date: 2024-01-01
     link: https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&offset=169100
-  total: 6314
+  total: 7579
