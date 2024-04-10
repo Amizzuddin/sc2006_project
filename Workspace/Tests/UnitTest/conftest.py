@@ -1,12 +1,15 @@
 from os.path import dirname, realpath
 from pathlib import Path
 
+from flask import Flask
+from flask.testing import FlaskClient
 from pytest import fixture
 
 from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
 from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
 from Workspace.BackEnd.DataService.weather_handler import WeatherHandler
 from Workspace.data_type import flatType, locationType, predictPriceParameters
+from Workspace.FrontEnd.user_interface_handler import app
 from Workspace.logger import logger
 
 current_file_dir = dirname(realpath(__file__))
@@ -58,3 +61,13 @@ def mock_locations() -> list[locationType]:
         locationType.KALLANG_WHAMPOA,
     ]
     return mock_locations
+
+
+@fixture
+def mock_user_interface_handler() -> Flask:
+    yield app
+
+
+@fixture
+def mock_user_interface_client(mock_user_interface_handler: Flask) -> FlaskClient:
+    return mock_user_interface_handler.test_client()

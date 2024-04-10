@@ -10,16 +10,17 @@ Bootstrap(app)
 
 @app.route("/")
 def home_page() -> str:
-    logger.debug("home_page")
     return render_template("home.html")
 
 
 @app.route("/browse", methods=["POST", "GET"])
 def browse_page() -> Response:
-    logger.debug("browse_page")
     selection = dict(**request.form)
-    logger.debug(selection)
-    # selection1 = request.form.get("location_types_str")
+
+    if selection:  # not empty request
+        logger.debug(selection)
+
+    # selection1 = request.form.get("calculate")
     # logger.debug(selection1)
     return render_template(
         "browse.html",
