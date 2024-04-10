@@ -8,8 +8,6 @@
 
 from flask.testing import FlaskClient
 
-# from Workspace.logger import logger
-
 
 def test_home_page(mock_user_interface_client: FlaskClient) -> None:
     result = mock_user_interface_client.get("/")
@@ -19,8 +17,15 @@ def test_home_page(mock_user_interface_client: FlaskClient) -> None:
 def test_browse_page(mock_user_interface_client: FlaskClient) -> None:
     get_result = mock_user_interface_client.get("/browse")
     assert get_result.status_code == 200
-    # logger.debug(get_result)
 
-    post_result = mock_user_interface_client.post("/browse")
+    post_result = mock_user_interface_client.post(
+        "/browse",
+        data={
+            "flat_type": "1 ROOM",
+            "town": "ANG MO KIO",
+            "storey_range": "1",
+            "remaining_lease": "1",
+            "floor_area_sqm": "31",
+        },
+    )
     assert post_result.status_code == 200
-    # logger.debug(post_result)
