@@ -27,7 +27,7 @@ from dateutil.relativedelta import relativedelta
 from pandas import DataFrame, concat, read_csv
 
 from Workspace.BackEnd.common import remaining_lease_conversion, storey_range_conversion
-from Workspace.BackEnd.data_type import locationType, remainingLease, storeyRange
+from Workspace.BackEnd.data_type import remainingLease, storeyRange
 from Workspace.BackEnd.DataService.common import (
     get_api_data,
     response_data_api_links_conversion,
@@ -40,7 +40,7 @@ from Workspace.BackEnd.DataService.data_type import (
     recordsType,
     resalePriceResponse,
 )
-from Workspace.data_type import GenericEnumBase, enumMemberCode
+from Workspace.data_type import GenericEnumBase, enumMemberCode, locationType
 from Workspace.logger import logger
 
 
