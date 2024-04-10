@@ -2,7 +2,7 @@
 @File    :   ~/sc2006_project/Workspace/data_type.py
 @Time    :   2024/04/07 21:34:11
 @Author  :   Amizzuddin Amin Chan
-@Desc    :   Common Data types shared among FrontEnd and Backend
+@Desc    :   Common Data types shared among FrontEnd and BackEnd
 """
 
 from dataclasses import dataclass
@@ -56,7 +56,6 @@ class GenericEnumBase(Enum):
         raise RuntimeError(f"Unable to retrieve code for {self}")
 
 
-# @inheritable_enum
 class locationType(GenericEnumBase):
     ANG_MO_KIO: str = "ANG MO KIO"
     BEDOK: str = "BEDOK"
@@ -97,7 +96,7 @@ class flatType(GenericEnumBase):
 
 
 @copy_enum_members(locationType)
-class locationWeatherType(Enum):
+class weatherLocationType(Enum):
     # class locationWeatherType(locationType):
     # class additionWeatherLocationType(Enum):
     BOON_LAY: str = "BOON LAY"
@@ -135,18 +134,6 @@ class locationWeatherType(Enum):
     # TODO: need to merge some of the area according to location as per URA (like mapping)
 
 
-# def merge_enum(enum_name: str, parent: Enum, child: Enum) -> Enum:
-#     if not (issubclass(parent, Enum) and issubclass(child, Enum)):
-#         raise TypeError(f"parent type:{type(parent)} or child type: {type(child)} is not type Enum!!!")
-
-#     else:
-#         attrs = {attr.name: attr.value for attr in set(chain(parent, child))}
-#         return result_type(enum_name, attrs, module=__name__)
-
-
-# weatherLocationType = merge_enum(locationType, additionWeatherLocationType)
-
-
 @dataclass
 class predictPriceParameters:  # UML states as inputParameters
     town: enumMemberCode
@@ -158,5 +145,5 @@ class predictPriceParameters:  # UML states as inputParameters
 
 @dataclass
 class locationWeatherInfo:
-    area: locationWeatherType
+    area: weatherLocationType
     forecast: WeatherForecast  # str

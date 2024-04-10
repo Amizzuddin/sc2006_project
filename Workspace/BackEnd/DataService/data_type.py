@@ -15,7 +15,7 @@ from dateutil.relativedelta import relativedelta
 from yamldataclassconfig import YamlDataClassConfig
 
 from Workspace.BackEnd.data_type import datasetType, recordsTypeLabels
-from Workspace.data_type import locationWeatherInfo, locationWeatherType
+from Workspace.data_type import locationWeatherInfo, weatherLocationType
 
 Filename = NewType("Filename", str)
 
@@ -175,7 +175,7 @@ class locationCoordinates:
 
 @dataclass
 class areaMetadata:
-    name: locationWeatherType
+    name: weatherLocationType
     label_location: locationCoordinates
 
 
