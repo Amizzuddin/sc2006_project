@@ -34,6 +34,7 @@ def browse_page() -> Response:
         "browse.html",
         locations=[location_type.value for location_type in locationType],
         flat_types=[flat_type.value for flat_type in flatType],
+        weather_res= 'Humid'
     )
 
 

@@ -14,50 +14,55 @@
     * {
       box-sizing: border-box;
     }
-    
+
     .column {
       float: left;
       width: 33.33%;
       padding: 5px;
     }
-    
+
     /* Clearfix (clear floats) */
     .row::after {
       content: "";
       clear: both;
       display: table;
     }
-    
+
     /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
     @media screen and (max-width: 500px) {
       .column {
         width: 100%;
       }
     }
-    </style>
+  </style>
 </head>
 
 <body>
-  <nav class="navbar navbar-expand-sm border-bottom border-dark" >
+  <nav class="navbar navbar-expand-sm border-bottom border-dark">
     <div class="container-fluid">
       <a class="navbar-brand" href="#">
-          <img src="{{ url_for('static', filename='real-estate.png') }}" style="width: 10%;">
+        <img src="{{ url_for('static', filename='real-estate.png') }}" style="width: 10%;">
       </a>
       <ul class="navbar-nav">
         <li class="nav-item active">
           <b> <a class="nav-link" href="{{ url_for('home_page') }}" style="color:#86654B;">HOME</a> </b>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{{ url_for('browse_page') }}">BROWSE</a>
+          <b> <a class="nav-link" href="{{ url_for('browse_page') }}">BROWSE</a> </b>
         </li>
       </ul>
     </div>
   </nav>
 
-  
-  <img src="{{ url_for('static', filename='home 1.png') }}" style="position: relative; left: 100px; width: 90%; margin-top: 1%;">
-  <b><p style="width: 45%; position: relative; top: 65px; left: 100px; font-style: italic; color: #86654B;"> Uncover the allure of your future sanctuary! 🏡✨ Explore estimated resale prices that paint a picture of your dream home's worth. Every number tells a story; let's write yours. 🌟💰 #HomeEconomics #ResaleRevelation #DreamHomeValue</p></b>
- 
+
+  <img src="{{ url_for('static', filename='home 1.png') }}"
+    style="position: relative; left: 100px; width: 90%; margin-top: 1%;">
+  <b>
+    <p style="width: 45%; position: relative; top: 65px; left: 100px; font-style: italic; color: #86654B;"> Uncover the
+      allure of your future sanctuary! 🏡✨ Explore estimated resale prices that paint a picture of your dream home's
+      worth. Every number tells a story; let's write yours. 🌟💰 #HomeEconomics #ResaleRevelation #DreamHomeValue</p>
+  </b>
+
   <div class="row" style="float: right; margin-right: 6%;">
     <div class="column">
       <img src="{{ url_for('static', filename='home 2.png') }}" alt="Snow" style="width:100%">
