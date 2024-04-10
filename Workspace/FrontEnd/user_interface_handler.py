@@ -1,3 +1,6 @@
+import sys
+from queue import Queue
+
 from flask import Flask, Response, render_template, request
 from flask_bootstrap import Bootstrap
 
@@ -6,6 +9,7 @@ from Workspace.logger import logger
 
 app = Flask(__name__)
 Bootstrap(app)
+request_queue: Queue = Queue()
 
 
 @app.route("/")
@@ -15,13 +19,15 @@ def home_page() -> str:
 
 @app.route("/browse", methods=["POST", "GET"])
 def browse_page() -> Response:
-    selection = dict(**request.form)
+    user_request = dict(**request.form)
 
-    if selection:  # not empty request
-        logger.debug(selection)
+    if request.method == "POST":  # not empty request
+        logger.debug(user_request)
 
-    # selection1 = request.form.get("calculate")
-    # logger.debug(selection1)
+        if "Workspace.Tests.UnitTest" not in sys.modules.keys():
+            request_queue.put(user_request)
+            logger.debug(request_queue.qsize())
+
     return render_template(
         "browse.html",
         locations=[location_type.value for location_type in locationType],

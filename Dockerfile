@@ -1,5 +1,4 @@
 ARG REPOSITORY_NAME
-# ARG ROOT_DIRECTORY=/root
 
 ############################################### BASE IMAGE ###############################################
 FROM ubuntu:22.04 as base
@@ -10,7 +9,6 @@ WORKDIR /root/$REPOSITORY_NAME
 ARG DEBIAN_FRONTEND=noninteractive
 
 SHELL ["/bin/bash", "-c"]
-# ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Using RUN cache to speed up and prevent fetch all of your packages from the internet each time
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
@@ -49,11 +47,6 @@ RUN --mount=type=cache,id=pip,target=/root/.cache \
 ############################################### DEVELOPMENT IMAGE ###############################################
 FROM base AS DEV
 
-# ARG REPOSITORY_NAME
-# ARG ROOT_DIRECTORY=/root
-# ARG WORKSPACE=${ROOT_DIRECTORY}/${REPOSITORY_NAME}
-
-
 # Github related
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
@@ -68,27 +61,6 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     default-jre \
     default-jdk \
     curl
-
-# # Docker packages required by application
-# RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
-#     --mount=target=/var/cache/apt,type=cache,id=apt \
-#     apt-get install -y --no-install-recommends \
-#     apt-transport-https \
-#     ca-certificates \
-#     software-properties-common
-
-# RUN curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-
-# RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-# RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
-#     --mount=target=/var/cache/apt,type=cache,id=apt \
-#     apt-get update && apt-get install -y --no-install-recommends \
-#     docker-ce \
-#     docker-ce-cli \
-#     containerd.io \
-#     docker-buildx-plugin \
-#     docker-compose-plugin
 
 # Import Yarn GPG key
 RUN curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor -o /usr/share/keyrings/yarn.gpg
@@ -112,5 +84,8 @@ RUN git config --global --add safe.directory "*"
 FROM base as PROD
 
 ARG REPOSITORY_NAME
-ARG ROOT_DIRECTORY=/root
-ARG WORKSPACE=${ROOT_DIRECTORY}/${REPOSITORY_NAME}
+WORKDIR /root/$REPOSITORY_NAME
+
+COPY . .
+
+CMD python3 main.py

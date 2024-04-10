@@ -37,11 +37,14 @@ test_command(){
     # echo "docker run --rm --detach --network host --name ${TARGET_IMAGE_NAME}_test $TARGET_IMAGE_NAME:latest"
     if [[ "$TARGET" == "DEV" ]];
     then
+        # UnitTest
         docker run --rm --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest \
-            /bin/bash -c "coverage run -m pytest -vs && coverage report --show-missing --format=markdown > coverage.md"
+            /bin/bash -c "coverage run -m pytest Workspace/Tests/UnitTest -vs && coverage report --show-missing --format=markdown > unit_test_coverage.md"
     else
-        echo "TEST $TARGET Image"
         # docker run --detach --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest
+        # UnitTest
+        docker run --rm --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest \
+            /bin/bash -c "coverage run -m pytest Workspace/Tests/IntegrationTest -vs && coverage report --show-missing --format=markdown > integration_test_coverage.md"
     fi
 }
 

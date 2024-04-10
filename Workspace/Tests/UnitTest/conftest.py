@@ -71,3 +71,14 @@ def mock_user_interface_handler() -> Flask:
 @fixture
 def mock_user_interface_client(mock_user_interface_handler: Flask) -> FlaskClient:
     return mock_user_interface_handler.test_client()
+
+
+@fixture
+def mock_browse_page_post() -> dict[str, str]:
+    return {
+        "flat_type": "1 ROOM",
+        "town": "ANG MO KIO",
+        "storey_range": "1",
+        "remaining_lease": "1",
+        "floor_area_sqm": "31",
+    }

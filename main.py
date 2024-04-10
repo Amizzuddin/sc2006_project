@@ -1,49 +1,62 @@
-from Workspace.logger import logger, LoggerColor
 import trio
-import time
+
+from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
+from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
+from Workspace.BackEnd.DataService.weather_handler import WeatherHandler
+from Workspace.FrontEnd.user_interface_handler import app, request_queue
+from Workspace.logger import logger
 
 
-async def frontend_app() -> None:
-    while True:
-        logger.debug(f"{LoggerColor.RED.value}User making frontend request{LoggerColor.RESET.value}")
-        backend_prediction()
-        await trio.sleep(1.0)
+class MainApplication:
+    def __init__(self) -> None:
+        self.user_interface = app
+        self.user_request_queue = request_queue
+        self.dataset_handler = DatasetHandler()
+        self.weather_handler = WeatherHandler()
+        self.analysis_handler = AnalysisHandler()
 
+    # async def __run_frontend(self) -> None:
+    #     await trio.to_thread.run_sync(lambda: self.user_interface.run(), cancellable=True)
 
-def backend_prediction() -> None:
-    logger.debug("Prediction process in progress")
-    time.sleep(1.0)
-    logger.debug(f"{LoggerColor.GREEN.value}prediction completed! return result{LoggerColor.RESET.value}")
+    # async def __run_backend(self) -> None:
+    #     while True:
+    #         user_request = await trio.to_thread.run_sync(self.user_request_queue.get(), cancellable=True)
+    #         logger.info(f"Execute request: {user_request}")
 
+    async def async_process(self) -> None:
+        async with trio.open_nursery() as nursery:
 
-async def backend_api() -> None:
-    logger.debug("Backend retrieve data from data.gov.sg")
-    await trio.sleep(1.0)
-    logger.debug(f"{LoggerColor.RED.value}Backend received new dataset!!!{LoggerColor.RESET.value}")
-    backend_train()
+            async def __run_frontend() -> None:
+                await trio.to_thread.run_sync(
+                    lambda: self.user_interface.run(), abandon_on_cancel=True
+                )
 
+            nursery.start_soon(__run_frontend)
 
-def backend_train() -> None:
-    logger.debug("Training process in progress")
-    time.sleep(1.0)
-    logger.debug(f"{LoggerColor.GREEN.value}Training process completed{LoggerColor.RESET.value}")
+            async def __run_backend() -> None:
+                while True:
+                    user_request = await trio.to_thread.run_sync(
+                        self.user_request_queue.get(), abandon_on_cancel=True
+                    )
+                    logger.info(f"Execute request: {user_request}")
+
+            nursery.start_soon(__run_backend)
+
+            # nursery.start_soon(self.__run_frontend)
+            # nursery.start_soon(self.__run_backend)
+
+    def run(self) -> None:
+        self.dataset_handler.validate_storage()
+
+        # self.user_interface.run()
+        logger.info("start running")
+        # trio.run(self.__async_process)
 
 
 if __name__ == "__main__":
     logger.info("Run Main application")
 
-    async def execute(duration: float = 10.0) -> None:
-        logger.debug("Starting applications")
-
-        timeout_scope = trio.move_on_after(duration)
-        with timeout_scope:
-            async with trio.open_nursery() as nursery:
-                nursery.start_soon(frontend_app)
-                nursery.start_soon(backend_api)
-
-            if timeout_scope.cancel_called:
-                logger.debug("Exceed duration")
-
-        logger.debug("Terminating applications")
-
-    trio.run(execute, 10.0)
+    main_application = MainApplication()
+    main_application.run()
+    # main_application.execute()
+    trio.run(main_application.async_process)
