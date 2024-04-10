@@ -5,11 +5,13 @@
 @Author  :   Amizzuddin Amin Chan
 @Desc    :   Unittest for Analysis Handler
 """
+from inspect import stack
 
 from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
-from Workspace.BackEnd.common import logger
 from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
 from Workspace.data_type import predictPriceParameters
+from Workspace.logger import logger
+from Workspace.Tests.UnitTest.conftest import log_test_name
 
 # from pytest import LogCaptureFixture, fixture
 
@@ -17,8 +19,9 @@ from Workspace.data_type import predictPriceParameters
 def test_train(
     mock_analysis_handler: AnalysisHandler, mock_dataset_handler: DatasetHandler
 ) -> None:
+    log_test_name(function_name=stack()[0].function)
     mock_dataframe = mock_dataset_handler.get_dataframe()
-    # logger.debug(mock_dataframe)
+    logger.debug(mock_dataframe)
     mock_analysis_handler.train(mock_dataframe)
 
 
@@ -26,6 +29,7 @@ def test_prediction(
     mock_predict_price_parameters: predictPriceParameters,
     mock_analysis_handler: AnalysisHandler,
 ) -> None:
+    log_test_name(function_name=stack()[0].function)
     logger.debug(mock_predict_price_parameters)
     result = mock_analysis_handler.predictPrice(
         parameters=mock_predict_price_parameters
