@@ -1,21 +1,21 @@
-from dataclasses import dataclass, field, asdict
-from dataclasses_json import dataclass_json
-from marshmallow import fields
-from dateutil.relativedelta import relativedelta
-from enum import Enum
-from typing import Optional, Union, NewType
+"""
+@File    :   ~/sc2006_project/Workspace/BackEnd/DataService/data_type.py
+@Time    :   2024/04/07 21:37:16
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Data types shared among DataService handlers
+"""
+
 import datetime
+from dataclasses import asdict, dataclass, field
+from enum import Enum
+from typing import NewType, Optional, Union
 
-# adding lines 5 to 9 so that able to import files from parent folder
-import sys
-from os.path import dirname, realpath, join
+from dataclasses_json import dataclass_json
+from dateutil.relativedelta import relativedelta
+from yamldataclassconfig import YamlDataClassConfig
 
-file_dir = dirname(realpath(__file__))
-file_dir = join(file_dir, "../../..")
-sys.path.insert(0, file_dir)
-
-from Workspace.logger import logger
-from Workspace.data_type import datasetType, weatherInfo, locationName
+from Workspace.BackEnd.data_type import datasetType, recordsTypeLabels
+from Workspace.data_type import locationWeatherInfo, weatherLocationType
 
 Filename = NewType("Filename", str)
 
@@ -26,21 +26,6 @@ class ResponseDataValidationResult(Enum):
     START = 2
     CONTINUE = 3
     END = 4
-
-
-class recordsTypeLabels(Enum):
-    MONTH: str = "month"
-    TOWN: str = "town"
-    FLAT_TYPE: str = "flat_type"
-    BLOCK: str = "block"
-    STREET_NAME: str = "street_name"
-    STOREY_RANGE: str = "storey_range"
-    FLOOR_AREA_SQM: str = "floor_area_sqm"
-    FLAT_MODEL: str = "flat_model"
-    LEASE_COMMENCE_DATE: str = "lease_commence_date"
-    REMAINING_LEASE: str = "remaining_lease"
-    RESALE_PRICE: str = "resale_price"
-    ID: str = "_id"
 
 
 @dataclass
@@ -82,30 +67,20 @@ class resalePriceResponse:
 @dataclass
 class manifestRangeType:
     date: datetime.date = field(
-        metadata={
-            "dataclasses_json": {
-                # "encoder": datetime.datetime.isoformat,
-                # "decoder": datetime.datetime.fromisoformat,
-                "mm_field": datetime.date,
-            }
-        }
+        metadata={"dataclasses_json": {"mm_field": datetime.date}}
     )
     link: str = ""
 
-    # def __init__(self, date: datetime.date, link: Optional[str] = None):
-    #     self.date = date
-    #     self.link = link if link is not None else ""
+    # def __eq__(self, comparand: "manifestRangeType") -> bool:
+    #     comparor_dict = asdict(self)
+    #     comparand_dict = asdict(comparand)
+    #     # for field in comparor_dict.keys():
 
-    def __eq__(self, comparand: "manifestRangeType") -> bool:
-        comparor_dict = asdict(self)
-        comparand_dict = asdict(comparand)
-        for field in comparor_dict.keys():
-            # logger.debug(f"{field} [{type(comparor_dict[field])}] = {isinstance(comparor_dict[field], datetime.date)}")
+    #     #     if comparor_dict[field] != comparand_dict[field]:
+    #     #         return False
 
-            if comparor_dict[field] != comparand_dict[field]:
-                return False
-
-        return True
+    #     # return True
+    #     return all(comparor_dict[key] == comparand_dict[key] for key in comparor_dict.keys())
 
 
 @dataclass_json
@@ -113,49 +88,83 @@ class manifestRangeType:
 class datasetManifest:
     start: manifestRangeType
     end: manifestRangeType
-    file: Filename
+    file: Filename = field(metadata={"dataclasses_json": {"mm_field": Filename}})
     total: int  # indicates total dataset in the file
 
     def __init__(
         self,
         start: Union[datetime.date, manifestRangeType],
-        end: Optional[datetime.date] = None,
+        end: Optional[Union[datetime.date, manifestRangeType]] = None,
         file: Optional[str] = None,
         total: Optional[int] = None,
     ):
-        # logger.debug(type(start))
-        self.start = manifestRangeType(date=start) if isinstance(start, datetime.date) else start
-        self.end = end if end is not None else manifestRangeType(date=start + relativedelta(months=11))
-        self.file = Filename(file if file is not None else f"{self.start.date.year}_dataset.csv")
+
+        self.start = (
+            manifestRangeType(date=start) if isinstance(start, datetime.date) else start
+        )
+
+        if end is None:
+            self.end = manifestRangeType(
+                date=self.start.date + relativedelta(months=11)
+            )
+        else:
+            if isinstance(end, manifestRangeType):
+                self.end = end
+            else:
+                self.end = manifestRangeType(date=end)
+        self.file = Filename(
+            file if file is not None else f"{self.start.date.year}_dataset.csv"
+        )
         self.total = total if total is not None else 0
 
-    def __eq__(self, comparand: "datasetManifest") -> bool:
-        # logger.debug(f"{self} VS {comparand}")
+    # def __eq__(self, comparand: "datasetManifest") -> bool:
+    #     comparor_dict = asdict(self)
+    #     comparand_dict = asdict(comparand)
+    #     # for field in comparor_dict.keys():
+    #     #     if comparor_dict[field] != comparand_dict[field]:
+    #     #         return False
 
-        comparor_dict = asdict(self)
-        comparand_dict = asdict(comparand)
-        for field in comparor_dict.keys():
-            if comparor_dict[field] != comparand_dict[field]:
-                return False
+    #     # return True
+    #     return all(comparor_dict[key] == comparand_dict[key] for key in comparor_dict.keys())
 
-        return True
-
-    def is_valid_dataset(self) -> bool:
+    def is_complete_manifest(self) -> bool:
 
         fields_and_values = asdict(self)
-        for field in fields_and_values.keys():
-            attribute_value = getattr(self, field)
-            # logger.debug(f"{field}: {attribute_value}")
+        for key in fields_and_values.keys():
+            attribute_value = getattr(self, key)
             if attribute_value is None:
                 return False
 
-            elif isinstance(attribute_value, manifestRangeType) and (not attribute_value.link):
+            if isinstance(attribute_value, manifestRangeType) and (
+                not attribute_value.link
+            ):
                 return False
 
-            elif isinstance(attribute_value, int) and (attribute_value == 0):
+            if isinstance(attribute_value, int) and (attribute_value == 0):
                 return False
 
         return True
+
+
+# NOTE: Manifest data format
+@dataclass_json
+@dataclass
+class manifestConfig(YamlDataClassConfig):  # type: ignore
+    manifest: list[datasetManifest] = field(default_factory=lambda: [])
+
+
+@dataclass
+class validType:
+    start: datetime.datetime
+    end: datetime.datetime
+
+
+@dataclass
+class weatherInfo:
+    update_timestamp: datetime.datetime
+    timestamp: datetime.datetime
+    valid_period: validType
+    forecasts: list[locationWeatherInfo]
 
 
 @dataclass
@@ -166,7 +175,7 @@ class locationCoordinates:
 
 @dataclass
 class areaMetadata:
-    name: locationName
+    name: weatherLocationType
     label_location: locationCoordinates
 
 

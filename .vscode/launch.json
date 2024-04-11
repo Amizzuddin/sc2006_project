@@ -10,7 +10,8 @@
             "request": "launch",
             "module": "flask",
             "env": {
-                "FLASK_APP": "Workspace/FrontEnd/app.py",
+                // "FLASK_APP": "Workspace/FrontEnd/user_interface_handler.py",
+                "FLASK_APP": "main.py",
                 "FLASK_DEBUG": "1"
             },
             "args": [

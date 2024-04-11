@@ -13,11 +13,12 @@
             }
         },
         {
-            "label": "Execute Service Type Unit Test",
+            "label": "Execute Unit Test",
             "type": "shell",
-            "command": "python3",
+            "command": "pytest",
             "args": [
-                "${input:selectServiceType}"
+                "-vs",
+                "${input:selectUnitTestType}"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -29,14 +30,16 @@
                 "panel": "shared",
                 "showReuseMessage": true,
                 "clear": true
-            }
+            },
+            "problemMatcher": []
         },
         {
-            "label": "Execute Handler Type Unit Test",
+            "label": "Execute Integration Test",
             "type": "shell",
-            "command": "python3",
+            "command": "pytest",
             "args": [
-                "${input:selectHandlerType}"
+                "Workspace/Tests/IntegrationTest",
+                "-vs",
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -48,7 +51,35 @@
                 "panel": "shared",
                 "showReuseMessage": true,
                 "clear": true
-            }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Execute and Generate Coverage Report",
+            "type": "shell",
+            "command": "coverage",
+            "args": [
+                "run",
+                "-m",
+                "pytest",
+                "&&",
+                "coverage",
+                "report",
+                "--show-missing",
+                "--format=markdown"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
         },
         {
             "label": "Display User Interface",
@@ -58,18 +89,18 @@
     ],
     "inputs": [
         {
-            "id": "selectServiceType",
+            "id": "selectUnitTestType",
             "type": "command",
             "command": "extension.commandvariable.file.pickFile",
             "args": {
                 "description": "Select Type of Application",
                 "fromFolder": {
-                    "fixed": "${workspaceFolder}"
+                    "fixed": "${workspaceFolder}/Workspace/Tests/UnitTest"
                 },
                 "addAsk": false,
                 "showDirs": false,
-                "include": "{**/*.py}",
-                "exclude": "{**/dummy.py,**/logger.py,**/*_handler.py,**/common.py,**/*_type.py}",
+                "include": "{test_*.py}",
+                "exclude": "{__init__.py,__pycache__,storage}",
                 "keyRemember": "selectedService"
             }
         },
@@ -97,16 +128,5 @@
                 "http://127.0.0.1:5000"
             ]
         }
-        // {
-        //     "id": "serviceScript",
-        //     "type": "command",
-        //     "command": "extension.commandvariable.remember",
-        //     "args": {
-        //         "transform": {
-        //             "text": "${remember:selectedService}",
-        //             "find": "([^\/]+$)"
-        //         }
-        //     }
-        // }
     ]
 }

@@ -1,52 +1,80 @@
-import traceback
+"""
+@File    :   ~/sc2006_project/Workspace/BackEnd/DataService/weather_handler.py
+@Time    :   2024/04/07 21:55:54
+@Author  :   Amizzuddin Amin Chan
+@Desc    :   Handles Weather data with the following actions:
+            1) Retrieving data from source (API)
+            2) Convert into common dataclass
+            3) Provide interface method to request for weather information
+"""
+
 from datetime import datetime
-from typing import Any
-from dacite import from_dict, Config
-from dataclasses import dataclass
+from typing import Any, Optional
 
+from dacite import Config, from_dict
 
-import sys
-from os import listdir
-from os.path import dirname, realpath, join, isfile
-
-current_file_dir = dirname(realpath(__file__))
-file_dir = join(current_file_dir, "../../..")
-sys.path.insert(0, file_dir)
-
-from Workspace.logger import logger
-from Workspace.data_type import weatherInfo, locationType, locationName
-from Workspace.BackEnd.DataService.data_type import weatherInfoResponse
 from Workspace.BackEnd.DataService.common import get_api_data
-
-if __name__ == "__main__":
-    import logging
+from Workspace.BackEnd.DataService.data_type import (
+    locationWeatherInfo,
+    weatherInfoResponse,
+)
+from Workspace.data_type import locationType, weatherLocationType
+from Workspace.logger import logger
 
 
 class WeatherHandler:
     def __init__(self) -> None:
-        # self.prefix_weather_url: str = "https://api.data.gov.sg/v1/environment/24-hour-weather-forecast?date=" # 24 hour data
-        self.prefix_weather_url: str = "https://api.data.gov.sg/v1/environment/2-hour-weather-forecast"  # 2 hour data
+        # 24 hour data
+        # self.prefix_weather_url: str = "https://api.data.gov.sg/v1/environment/24-hour-weather-forecast?date="
+        # 2 hour data
+        self.prefix_weather_url: str = (
+            "https://api.data.gov.sg/v1/environment/2-hour-weather-forecast"
+        )
 
-    def get_weather_info(self) -> weatherInfo:
-        # today_date = datetime.now()
-        # logger.debug(f"{today_date} VS {today_date.date()}")
-        # api_url = f"{self.prefix_weather_url}{today_date.date()}"
-        # logger.debug(api_url)
+    def get_weather_info(self, location: locationType) -> locationWeatherInfo:
+        logger.debug(location)
 
-        api_url = self.prefix_weather_url
-        logger.debug(api_url)
+        weather_data_from_source = self.__get_weather_data_from_source()
 
-        try:
-            response_date = get_api_data(api_url=api_url)
-            logger.debug(response_date)
-            translated_data = self.__translate_response_data(response_data=response_date)
-            logger.debug(translated_data)
-            return translated_data
+        weather_info = self.__extract_weather_info_by_location_type(
+            response_weather_info=weather_data_from_source, location=location
+        )
+        if weather_info is None:
+            raise RuntimeError(f"Unable to retrieve weather info for {location}")
 
-        except Exception as ex:
-            logger.error(f"{type(ex)}:\n{traceback.format_exc()}")
+        return weather_info
 
-    def __translate_response_data(self, response_data: dict[str, Any]) -> weatherInfo:
+    def __get_weather_data_from_source(self) -> weatherInfoResponse:
+        logger.debug(self.prefix_weather_url)
+
+        response_date = get_api_data(api_url=self.prefix_weather_url)
+        logger.debug(response_date)
+
+        if response_date is None:
+            raise RuntimeError("Invalid response data of type 'None'")
+
+        translated_data = self.__translate_response_data(response_data=response_date)
+        logger.debug(translated_data)
+        return translated_data
+
+    # NOTE: Only Extract first item of weatherInfoResponse.items
+    def __extract_weather_info_by_location_type(
+        self, response_weather_info: weatherInfoResponse, location: locationType
+    ) -> Optional[locationWeatherInfo]:
+        translated_weather_location_type = weatherLocationType.location_type_mapping(
+            location
+        )
+
+        for weather_info in response_weather_info.items:
+            for location_weather_forcast in weather_info.forecasts:
+                if location_weather_forcast.area is translated_weather_location_type:
+                    return location_weather_forcast
+
+        return None
+
+    def __translate_response_data(
+        self, response_data: dict[str, Any]
+    ) -> weatherInfoResponse:
         return from_dict(
             data_class=weatherInfoResponse,
             data=response_data,
@@ -54,16 +82,9 @@ class WeatherHandler:
                 cast=[float, str],
                 type_hooks={
                     datetime: lambda timestamp: datetime.fromisoformat(timestamp),
-                    weatherInfo: lambda _weather_info: weatherInfo(**_weather_info),
-                    locationName: lambda _location_type: locationName(str(_location_type).upper()),
+                    weatherLocationType: lambda _location_type: weatherLocationType(
+                        str(_location_type).upper()
+                    ),
                 },
             ),
         )
-
-
-if __name__ == "__main__":
-    logger.setLevel(logging.DEBUG)
-    logger.info("Starting Dataset Handler Unit Test")
-
-    weatherHandler = WeatherHandler()
-    weatherHandler.get_weather_info()

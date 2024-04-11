@@ -1,13 +1,14 @@
 ARG REPOSITORY_NAME
-ARG ROOT_DIRECTORY=/root
 
 ############################################### BASE IMAGE ###############################################
 FROM ubuntu:22.04 as base
 
+ARG REPOSITORY_NAME
+WORKDIR /root/$REPOSITORY_NAME
+
 ARG DEBIAN_FRONTEND=noninteractive
 
 SHELL ["/bin/bash", "-c"]
-# ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Using RUN cache to speed up and prevent fetch all of your packages from the internet each time
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
@@ -29,14 +30,14 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     gpg \
     python-landslide
 
-RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmour -o /usr/share/keyrings/chrome-keyring.gpg 
+RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmour -o /usr/share/keyrings/chrome-keyring.gpg
 
-RUN sh -c 'echo "deb [arch=amd64 signed-by=/usr/share/keyrings/chrome-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list' 
+RUN sh -c 'echo "deb [arch=amd64 signed-by=/usr/share/keyrings/chrome-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list'
 
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
     --mount=target=/var/cache/apt,type=cache,id=apt \
     apt-get update && apt-get install -y --no-install-recommends \
-    google-chrome-stable 
+    google-chrome-stable
 
 # install python packages required by application
 COPY requirements.txt .
@@ -45,10 +46,6 @@ RUN --mount=type=cache,id=pip,target=/root/.cache \
 
 ############################################### DEVELOPMENT IMAGE ###############################################
 FROM base AS DEV
-
-# ARG REPOSITORY_NAME
-# ARG ROOT_DIRECTORY=/root
-# ARG WORKSPACE=${ROOT_DIRECTORY}/${REPOSITORY_NAME}
 
 # Github related
 RUN --mount=target=/var/lib/apt/lists,type=cache,id=apt \
@@ -74,6 +71,11 @@ RUN echo "deb [signed-by=/usr/share/keyrings/yarn.gpg] https://dl.yarnpkg.com/de
 # Update APT and install Yarn
 RUN apt-get update && apt-get install -y --no-install-recommends yarn
 
+# install python packages required for development
+COPY .devcontainer/requirements.txt devcontainer_requirements.txt
+RUN --mount=type=cache,id=pip,target=/root/.cache \
+    python3 -m pip install --upgrade -r devcontainer_requirements.txt
+
 # Set this for docker devcontainer mounting source code folder from host
 # otherwise there is warning dubious ownership
 RUN git config --global --add safe.directory "*"
@@ -82,5 +84,12 @@ RUN git config --global --add safe.directory "*"
 FROM base as PROD
 
 ARG REPOSITORY_NAME
-ARG ROOT_DIRECTORY=/root
-ARG WORKSPACE=${ROOT_DIRECTORY}/${REPOSITORY_NAME}
+WORKDIR /root/$REPOSITORY_NAME
+
+COPY . .
+
+# ENV FLASK_APP=WORKDIR/main.py
+EXPOSE 5000
+
+ENTRYPOINT python3 main.py
+# CMD flask run --host 0.0.0.0

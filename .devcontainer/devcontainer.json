@@ -3,11 +3,18 @@
   "service": "development",
   "remoteUser": "root",
   "workspaceFolder": "/root/sc2006_project",
+  "postStartCommand": ".devcontainer/post_start.sh",
   "customizations": {
     "vscode": {
       "settings": {
+        "files.associations": {
+          "**/*.code-snippets": "jsonc"
+        },
         "workbench.colorTheme": "Default Dark+",
-        "terminal.integrated.scrollback": 2000
+        "terminal.integrated.scrollback": 2000,
+        "[jsonc]": {
+          "editor.tabSize": 2
+        }
       },
       "extensions": [
         "visualstudioexptteam.vscodeintellicode",
@@ -26,7 +33,10 @@
         "GrapeCity.gc-excelviewer", // Excel/CSVC viewer
         "rioj7.command-variable", // Vscode *.json
         "ms-python.black-formatter", // Python linting
-        "postman.postman-for-vscode" // POSTMAN
+        "postman.postman-for-vscode", // POSTMAN
+        "github.vscode-github-actions", // Github Actions
+        "ms-vscode.live-server", // HTML Live Preview
+        "redhat.vscode-xml" // XML Preview
       ]
     }
   }
