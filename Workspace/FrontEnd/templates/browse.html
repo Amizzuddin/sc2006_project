@@ -159,12 +159,13 @@
         </div>
         <div class="mb-3 row w-100 p-3 center-block text-center" id="result"
             style="color: #f6f4f3; position: relative; top: 20px;">
-            <h3>Estimated Sale Value is S$200,000</h3>
+            <h3>Estimated Sale Value is</h3>
+            <h5 style="position: relative; top: 20px;">{{ predicted_price }}</h5>
         </div>
         <div style="height: 120px; background: #e4d8ce;" id="weatherDispaly">
             <div style="position: relative; left: 105px; top: 25px;">
                 <h6> TODAY'S WEATHER FORECAST</h6>
-                <h5 style="position: relative; top: 20px;"> {{ weather_res }} </h5>
+                <h5 style="position: relative; top: 20px;">{{ weather_forecast }}</h5>
             </div>
         </div>
     </form>

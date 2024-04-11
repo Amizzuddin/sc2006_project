@@ -499,9 +499,9 @@ class DatasetHandler:
                     break
 
                 logger.debug("Validate stored dataset with source")
-                lastest_manifest = manifests_in_date_range[-1]
+                latest_manifest = manifests_in_date_range[-1]
                 self.__get_and_update_manifest_dataset_from_source(
-                    api_url=lastest_manifest.start.link, manifest=lastest_manifest
+                    api_url=latest_manifest.start.link, manifest=latest_manifest
                 )
 
     def __get_manifest_within_date_range(

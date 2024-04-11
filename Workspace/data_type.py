@@ -173,3 +173,9 @@ class predictPriceParameters:  # UML states as inputParameters
 class locationWeatherInfo:
     area: weatherLocationType
     forecast: WeatherForecast  # str
+
+
+@dataclass
+class ResponseResult:
+    predicted_resale_price: float
+    location_weather_forecast: WeatherForecast

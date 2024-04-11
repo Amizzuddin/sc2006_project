@@ -73,9 +73,9 @@ manifest:
   total: 25762
 - end:
     date: 2024-12-01
-    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&offset=176700
+    link: https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&offset=176800
   file: 2024_dataset.csv
   start:
     date: 2024-01-01
     link: https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&offset=169100
-  total: 7579
+  total: 7691

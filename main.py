@@ -1,93 +1,92 @@
-import trio
+from enum import Enum
+from threading import Thread
+from typing import cast
+
+from dacite import Config, from_dict
 
 from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
 from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
 from Workspace.BackEnd.DataService.weather_handler import WeatherHandler
-from Workspace.FrontEnd.user_interface_handler import app, request_queue
+from Workspace.data_type import (
+    GenericEnumBase,
+    ResponseResult,
+    enumMemberCode,
+    locationType,
+    predictPriceParameters,
+)
+from Workspace.FrontEnd.user_interface_handler import app, request_queue, response_queue
 from Workspace.logger import logger
 
-# class MainApplication:
-#     def __init__(self) -> None:
-#         self.user_interface = app
-#         self.user_request_queue = request_queue
-#         self.dataset_handler = DatasetHandler()
-#         self.weather_handler = WeatherHandler()
-#         self.analysis_handler = AnalysisHandler()
 
-#     # async def __run_frontend(self) -> None:
-#     #     await trio.to_thread.run_sync(lambda: self.user_interface.run(), cancellable=True)
+class MainApplication:
+    def __init__(self) -> None:
+        self.user_interface = app
+        self.user_request_queue = request_queue
+        self.response_queue = response_queue
+        self.dataset_handler = DatasetHandler()
+        self.weather_handler = WeatherHandler()
+        self.analysis_handler = AnalysisHandler()
 
-#     # async def __run_backend(self) -> None:
-#     #     while True:
-#     #         user_request = await trio.to_thread.run_sync(self.user_request_queue.get(), cancellable=True)
-#     #         logger.info(f"Execute request: {user_request}")
+    def setup(self) -> None:
+        self.dataset_handler.validate_storage()
 
-#     async def async_process(self) -> None:
-#         async with trio.open_nursery() as nursery:
+    def __translate_request(self, request: dict[str, str]) -> predictPriceParameters:
+        return from_dict(
+            data_class=predictPriceParameters,
+            data=request,
+            config=Config(
+                cast=[Enum, int],
+                type_hooks={
+                    enumMemberCode: lambda str_input: GenericEnumBase.response_to_enum_code(
+                        member_value=str_input
+                    ),
+                    int: lambda str_input: int(str_input),
+                },
+            ),
+        )
 
-#             async def run_frontend() -> None:
-#                 await trio.to_thread.run_sync(lambda: self.user_interface.run(), abandon_on_cancel=True)
+    def __run_backend(self) -> None:
+        while True:
+            # Continuously process items from the queue
+            request = self.user_request_queue.get()
+            # Do something with the item (e.g., print it)
+            logger.debug(f"Processing item: {request}")
+            translated_request = self.__translate_request(request=request)
+            logger.debug(translated_request)
 
-#             nursery.start_soon(run_frontend)
+            # Portion to check if there is new dataset
 
-#             async def run_backend() -> None:
-#                 while True:
-#                     user_request = await trio.to_thread.run_sync(self.user_request_queue.get(),
-# abandon_on_cancel=True)
-#                     logger.info(f"Execute request: {user_request}")
+            predicted_resale_price = self.analysis_handler.predictPrice(
+                parameters=translated_request
+            )
+            logger.debug(predicted_resale_price)
 
-#             nursery.start_soon(run_backend)
+            location_weather_info = self.weather_handler.get_weather_info(
+                location=cast(
+                    locationType, locationType.from_enum_code(translated_request.town)
+                )
+            )
+            logger.debug(location_weather_info)
 
-#             # nursery.start_soon(self.__run_frontend)
-#             # nursery.start_soon(self.__run_backend)
+            self.response_queue.put(
+                ResponseResult(
+                    predicted_resale_price=predicted_resale_price,
+                    location_weather_forecast=location_weather_info.forecast,
+                )
+            )
 
-#     def run(self) -> None:
-#         self.dataset_handler.validate_storage()
-
-#         # self.user_interface.run()
-#         logger.info("start running")
-#         # trio.run(self.__async_process)
+    def run(self) -> None:
+        logger.info("Application running")
+        # Start the external function in a separate thread
+        self.external_thread = Thread(target=self.__run_backend)
+        self.external_thread.daemon = True
+        self.external_thread.start()
+        self.user_interface.run()
 
 
 if __name__ == "__main__":
     logger.info("Run Main application")
 
-    # main_application = MainApplication()
-    # main_application.run()
-    # # main_application.execute()
-    # trio.run(main_application.async_process)
-
-    user_interface = app
-    user_request_queue = request_queue
-    dataset_handler = DatasetHandler()
-    weather_handler = WeatherHandler()
-    analysis_handler = AnalysisHandler()
-
-    async def async_process() -> None:
-        async with trio.open_nursery() as nursery:
-
-            # @async_restart_on_error
-            async def run_frontend() -> None:
-                await trio.to_thread.run_sync(
-                    lambda: user_interface.run(), abandon_on_cancel=True
-                )
-
-            nursery.start_soon(run_frontend)
-
-            # @async_restart_on_error
-            async def run_backend() -> None:
-                while True:
-                    user_request = await trio.to_thread.run_sync(
-                        user_request_queue.get(), abandon_on_cancel=True
-                    )
-                    logger.info(f"Execute request: {user_request}")
-
-            nursery.start_soon(run_backend)
-
-            # nursery.start_soon(self.__run_frontend)
-            # nursery.start_soon(self.__run_backend)
-
-        # self.dataset_handler.validate_storage()
-
-    logger.info("start running")
-    trio.run(async_process)
+    main_application = MainApplication()
+    # main_application.setup()
+    main_application.run()
