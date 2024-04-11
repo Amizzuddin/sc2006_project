@@ -30,6 +30,12 @@ jobs:
       - name: PUSH DEVELOPMENT Image to Registry
         run: bash run.sh push dev
 
+      - name: BUILD PRODUCTION Image
+        run: bash run.sh build prod
+
+      - name: PUSH PRODUCTION Image to Registry
+        run: bash run.sh push dev
+
   # integration_pipeline:
   #   needs: initialize_pipeline
   #   runs-on: ubuntu-latest
