@@ -49,6 +49,15 @@
                     data: $('form').serialize(),
                     success: function () {
 
+                        $("#calculate").on('click', function () {
+                            $('#result').css('color', 'black');
+                            $('#weatherDispaly').show();
+                        });
+
+                        $("#resetPrediction").on('click', function () {
+                            $('#result').css('color', '#f6f4f3');
+                            $('#weatherDispaly').hide();
+                        });
                     }
                 });
             });
@@ -159,8 +168,8 @@
         </div>
         <div class="mb-3 row w-100 p-3 center-block text-center" id="result"
             style="color: #f6f4f3; position: relative; top: 20px;">
-            <h3>Estimated Sale Value is</h3>
-            <h5 style="position: relative; top: 20px;">{{ predicted_price }}</h5>
+            <h3>Estimated Sale Value is {{ predicted_price }}</h3>
+            <!-- <h3 style="position: relative; top: 20px;">{{ predicted_price }}</h3> -->
         </div>
         <div style="height: 120px; background: #e4d8ce;" id="weatherDispaly">
             <div style="position: relative; left: 105px; top: 25px;">
