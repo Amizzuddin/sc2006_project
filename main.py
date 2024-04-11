@@ -54,8 +54,8 @@ class MainApplication:
             translated_request = self.__translate_request(request=request)
             logger.debug(translated_request)
 
-            dataframe = self.dataset_handler.get_dataframe()
-            self.analysis_handler.train(dataframe=dataframe)
+            # dataframe = self.dataset_handler.get_dataframe()
+            # self.analysis_handler.train(dataframe=dataframe)
             predicted_resale_price = self.analysis_handler.predictPrice(
                 parameters=translated_request
             )
@@ -65,14 +65,14 @@ class MainApplication:
                     locationType, locationType.from_enum_code(translated_request.town)
                 )
             )
-            logger.info(location_weather_info)
+            logger.debug(location_weather_info)
 
             user_request_response = ResponseResult(
                 predicted_resale_price=predicted_resale_price,
                 location_weather_info=location_weather_info,
             )
 
-            logger.info(user_request_response)
+            logger.info(f"Result: {user_request_response}")
 
             self.response_queue.put(user_request_response)
 

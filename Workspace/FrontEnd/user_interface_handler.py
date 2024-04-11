@@ -40,15 +40,14 @@ def browse_page() -> Response:
                 "browse.html",
                 locations=[location_type.value for location_type in locationType],
                 flat_types=[flat_type.value for flat_type in flatType],
-                predicted_price=response.predicted_resale_price,
-                location=response.location_weather_info.area.value,
-                weather_forecast=response.location_weather_info.forecast,
+                response=response,
             )
 
     return render_template(
         "browse.html",
         locations=[location_type.value for location_type in locationType],
         flat_types=[flat_type.value for flat_type in flatType],
+        response=None,
     )
 
 

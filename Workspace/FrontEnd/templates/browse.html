@@ -163,7 +163,7 @@
         </div>
         <div class="container" role="main" id="buttons" style="position: relative; top: 20px;">
             <div class="center-block text-center">
-                <button class="btn btn-primary" type="reset" id="resetPrediction">Reset</button>
+                <!-- <button class="btn btn-primary" type="reset" id="resetPrediction">Reset</button> -->
                 <button class="btn btn-primary" type="submit" id="calculate">Get Quotation</button>
             </div>
         </div>
@@ -185,16 +185,19 @@
         </div>
     </form> -->
 
-    <form name="user_input_response" method="POST" actions="/browse" id="user_request_response">
+
+    <form name="user_input_response" method="POST|GET" actions="/browse" id="user_request_response">
+        {% if response != None %}
         <div style="height: 130px; background: #e4d8ce;" id="weatherDispaly">
             <div style="position: relative; left: 105px; top: 20px;">
-                <h3>Estimated Sale Value is {{ predicted_price }}</h3>
-            </div>
-            <div style="position: relative; left: 105px; top: 20px;">
-                <h3>{{ location }} Weather Forecast is '{{ weather_forecast }}'</h3>
+                <h3>Estimated Sale Value is {{ response.predicted_resale_price }}</h3>
+                <h3>{{ response.location_weather_info.area.value }} Weather Forecast is '{{
+                    response.location_weather_info.forecast }}'</h3>
             </div>
         </div>
+        {% endif %}
     </form>
+
     <hr style="height:2px;">
 
 </body>
