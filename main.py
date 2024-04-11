@@ -15,7 +15,7 @@ from Workspace.data_type import (
     predictPriceParameters,
 )
 from Workspace.FrontEnd.user_interface_handler import app, request_queue, response_queue
-from Workspace.logger import logger
+from Workspace.logger import handler, logger, logging
 
 
 class MainApplication:
@@ -54,26 +54,27 @@ class MainApplication:
             translated_request = self.__translate_request(request=request)
             logger.debug(translated_request)
 
-            # Portion to check if there is new dataset
-
+            dataframe = self.dataset_handler.get_dataframe()
+            self.analysis_handler.train(dataframe=dataframe)
             predicted_resale_price = self.analysis_handler.predictPrice(
                 parameters=translated_request
             )
-            logger.debug(predicted_resale_price)
 
             location_weather_info = self.weather_handler.get_weather_info(
                 location=cast(
                     locationType, locationType.from_enum_code(translated_request.town)
                 )
             )
-            logger.debug(location_weather_info)
+            logger.info(location_weather_info)
 
-            self.response_queue.put(
-                ResponseResult(
-                    predicted_resale_price=predicted_resale_price,
-                    location_weather_forecast=location_weather_info.forecast,
-                )
+            user_request_response = ResponseResult(
+                predicted_resale_price=predicted_resale_price,
+                location_weather_info=location_weather_info,
             )
+
+            logger.info(user_request_response)
+
+            self.response_queue.put(user_request_response)
 
     def run(self) -> None:
         logger.info("Application running")
@@ -85,8 +86,9 @@ class MainApplication:
 
 
 if __name__ == "__main__":
+    handler.setLevel(logging.INFO)
     logger.info("Run Main application")
 
     main_application = MainApplication()
-    # main_application.setup()
+    main_application.setup()
     main_application.run()

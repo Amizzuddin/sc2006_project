@@ -27,7 +27,7 @@
 </head>
 
 <body>
-    <script>
+    <!-- <script>
         $(document).ready(function () {
             $('#weatherDispaly').hide();
 
@@ -63,7 +63,7 @@
             });
 
         });
-    </script>
+    </script> -->
 
     <nav class="navbar navbar-expand-sm border-bottom border-dark">
         <div class="container-fluid">
@@ -90,7 +90,8 @@
             </p>
         </div>
     </div>
-    <form name="location_type_request" method="POST" actions="/browse">
+
+    <form name="user_input_request" method="POST" actions="/browse">
         <div class="card-group">
             <div class="card">
                 <img src="{{ url_for('static', filename='HDBType.jpeg') }}" class="card-img-top" alt="..."
@@ -166,15 +167,31 @@
                 <button class="btn btn-primary" type="submit" id="calculate">Get Quotation</button>
             </div>
         </div>
+    </form>
+
+    <!-- <h3>Estimated Sale Value is {{ predicted_price }}</h3>method="GET"  -->
+
+    <!-- <form name="user_input_response" actions="/browse">
         <div class="mb-3 row w-100 p-3 center-block text-center" id="result"
             style="color: #f6f4f3; position: relative; top: 20px;">
             <h3>Estimated Sale Value is {{ predicted_price }}</h3>
-            <!-- <h3 style="position: relative; top: 20px;">{{ predicted_price }}</h3> -->
+            <h3 style="position: relative; top: 20px;">{{ predicted_price }}</h3>
         </div>
         <div style="height: 120px; background: #e4d8ce;" id="weatherDispaly">
             <div style="position: relative; left: 105px; top: 25px;">
                 <h6> TODAY'S WEATHER FORECAST</h6>
                 <h5 style="position: relative; top: 20px;">{{ weather_forecast }}</h5>
+            </div>
+        </div>
+    </form> -->
+
+    <form name="user_input_response" method="POST" actions="/browse" id="user_request_response">
+        <div style="height: 130px; background: #e4d8ce;" id="weatherDispaly">
+            <div style="position: relative; left: 105px; top: 20px;">
+                <h3>Estimated Sale Value is {{ predicted_price }}</h3>
+            </div>
+            <div style="position: relative; left: 105px; top: 20px;">
+                <h3>{{ location }} Weather Forecast is '{{ weather_forecast }}'</h3>
             </div>
         </div>
     </form>

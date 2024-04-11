@@ -178,4 +178,4 @@ class locationWeatherInfo:
 @dataclass
 class ResponseResult:
     predicted_resale_price: float
-    location_weather_forecast: WeatherForecast
+    location_weather_info: locationWeatherInfo
