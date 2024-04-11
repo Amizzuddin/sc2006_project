@@ -120,7 +120,7 @@ class DatasetHandler:
             if len(missing_dataset_files) == len(self.manifest_config.manifest):
                 return
 
-        self.__validate_manifest_and_dataset_with_source()
+        self.validate_manifest_and_dataset_with_source()
 
     def __update_manifest_file(self, data: Optional[datasetManifest] = None) -> None:
 
@@ -462,7 +462,7 @@ class DatasetHandler:
 
         return datasets
 
-    def __validate_manifest_and_dataset_with_source(self) -> None:
+    def validate_manifest_and_dataset_with_source(self) -> bool:
         logger.debug("Validate manifest and datasets with source")
 
         for dataset_url, date_range in self.url_to_dataset_mapping.items():
@@ -496,13 +496,15 @@ class DatasetHandler:
                     translated_response_data.result.total == manifest_total_dataset
                     and translated_response_data.result.total == stored_total_datasets
                 ):
-                    break
+                    return True
 
                 logger.debug("Validate stored dataset with source")
                 latest_manifest = manifests_in_date_range[-1]
                 self.__get_and_update_manifest_dataset_from_source(
                     api_url=latest_manifest.start.link, manifest=latest_manifest
                 )
+
+        return False
 
     def __get_manifest_within_date_range(
         self, date_range: tuple[date, date]
@@ -555,7 +557,7 @@ class DatasetHandler:
 
     def get_dataframe(self) -> DataFrame:
         # check if there is any updates of dataset from source
-        self.__validate_manifest_and_dataset_with_source()
+        # self.validate_manifest_and_dataset_with_source()
 
         stored_dataset_files: list[Path] = [
             Path(join(self.storage_folder, str(dataset_file.file)))

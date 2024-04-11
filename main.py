@@ -54,8 +54,9 @@ class MainApplication:
             translated_request = self.__translate_request(request=request)
             logger.debug(translated_request)
 
-            dataframe = self.dataset_handler.get_dataframe()
-            self.analysis_handler.train(dataframe=dataframe)
+            if not self.dataset_handler.validate_manifest_and_dataset_with_source():
+                dataframe = self.dataset_handler.get_dataframe()
+                self.analysis_handler.train(dataframe=dataframe)
             predicted_resale_price = self.analysis_handler.predictPrice(
                 parameters=translated_request
             )

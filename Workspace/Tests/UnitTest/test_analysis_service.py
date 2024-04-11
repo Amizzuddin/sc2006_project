@@ -20,6 +20,7 @@ def test_train(
     mock_analysis_handler: AnalysisHandler, mock_dataset_handler: DatasetHandler
 ) -> None:
     log_test_name(function_name=stack()[0].function)
+    mock_dataset_handler.validate_manifest_and_dataset_with_source()
     mock_dataframe = mock_dataset_handler.get_dataframe()
     logger.debug(mock_dataframe)
     mock_analysis_handler.train(mock_dataframe)

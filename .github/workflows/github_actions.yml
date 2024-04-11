@@ -2,7 +2,11 @@ name: Continuos Integration and Continuos Deployment (CI/CD)
 on:
   push:
     branches:
-      - Amiz # main
+      - Amiz
+  pull_request:
+    branches:
+      - '**'
+      - '!main'
 
 jobs:
   coverage_pipeline:
@@ -34,7 +38,7 @@ jobs:
         run: bash run.sh build prod
 
       - name: PUSH PRODUCTION Image to Registry
-        run: bash run.sh push dev
+        run: bash run.sh push prod
 
   # integration_pipeline:
   #   needs: initialize_pipeline
