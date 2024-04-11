@@ -83,7 +83,7 @@ class MainApplication:
         self.external_thread = Thread(target=self.__run_backend)
         self.external_thread.daemon = True
         self.external_thread.start()
-        self.user_interface.run()
+        self.user_interface.run(host="0.0.0.0")
 
 
 if __name__ == "__main__":

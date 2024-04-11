@@ -88,4 +88,8 @@ WORKDIR /root/$REPOSITORY_NAME
 
 COPY . .
 
-CMD python3 main.py
+# ENV FLASK_APP=WORKDIR/main.py
+EXPOSE 5000
+
+ENTRYPOINT python3 main.py
+# CMD flask run --host 0.0.0.0

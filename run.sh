@@ -43,8 +43,9 @@ test_command(){
     else
         # docker run --detach --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest
         # UnitTest
-        docker run --rm --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest \
-            /bin/bash -c "coverage run -m pytest Workspace/Tests/IntegrationTest -vs && coverage report --show-missing --format=markdown > integration_test_coverage.md"
+        # docker run --rm --network host -v $PWD:/root/$REPO_NAME/ --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest \
+            #     /bin/bash -c "coverage run -m pytest Workspace/Tests/IntegrationTest -vs && coverage report --show-missing --format=markdown > integration_test_coverage.md"
+        docker run --rm -p 5000:5000 --name $TEST_IMAGE_NAME $TARGET_IMAGE_NAME:latest
     fi
 }
 

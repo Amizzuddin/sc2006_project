@@ -12,10 +12,11 @@ from flask import Flask
 from flask.testing import FlaskClient
 from pytest import fixture
 
-from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
-from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
-from Workspace.BackEnd.DataService.weather_handler import WeatherHandler
+from main import MainApplication
 
+# from Workspace.BackEnd.AnalysisService.analysis_handler import AnalysisHandler
+# from Workspace.BackEnd.DataService.dataset_handler import DatasetHandler
+# from Workspace.BackEnd.DataService.weather_handler import WeatherHandler
 # from Workspace.data_type import flatType, locationType, predictPriceParameters
 from Workspace.FrontEnd.user_interface_handler import app
 from Workspace.logger import logger
@@ -43,26 +44,19 @@ def mock_browse_page_post() -> dict[str, str]:
 
 
 @fixture
-def mock_dataset_handler() -> DatasetHandler:
+def mock_main_application() -> MainApplication:
     # storage_directory = Path("Workspace/BackEnd/DataService/storage")
     # return DatasetHandler(storage_directory)
-    return DatasetHandler()
-
-
-@fixture
-def mock_analysis_handler() -> AnalysisHandler:
-    # storage_directory = Path("Workspace/BackEnd/AnalysisService/storage")
-    # return AnalysisHandler(storage_directory)
-    return AnalysisHandler()
-
-
-@fixture
-def mock_weather_handler() -> WeatherHandler:
-    return WeatherHandler()
+    return MainApplication()
 
 
 def test_integration(
-    mock_user_interface_client: FlaskClient, mock_browse_page_post: dict[str, str]
+    mock_user_interface_client: FlaskClient,
+    mock_browse_page_post: dict[str, str],
+    mock_main_application: MainApplication,
 ) -> None:
     logger.debug("Execute Integration Test")
+
+    mock_main_application.setup()
+    mock_main_application.run()
     mock_user_interface_client.post("/browse", data=mock_browse_page_post)
