@@ -108,7 +108,7 @@ At the same time, our team feels that this product should be open to public and 
 ## 1.2 Document Conventions
 **Software Requirements Specification Format**: This document follows IEEE standard. Priorities of higher level requirements are inherited by detailed level requirements
 **Font**: Arial
-**Main Header**: Size 40, Bold 
+**Main Header**: Size 40, Bold
 **Subsection Header**: Size 25, Bold
 **Content**: Size 15
 Further conventions on the terms used could be found at [Appendix A – Data Dictionary Section](#appendix-a-data-dictionary)
@@ -126,7 +126,7 @@ The application will be web based application which include a UI interface that 
 # 2. Overall Description
 
 ## 2.1 Product Perspective
-PropertyPredictiveApplication is a must one-stop application for any one who have interest in the property market. It is simple to use and more importantly fuss-free. User who are new to the property market can use this application as a steping stone to learn the market. In addition, in order to avoid user from getting into bad weather which can ruin the experience. The application provides realtime weather forecast. 
+PropertyPredictiveApplication is a must one-stop application for any one who have interest in the property market. It is simple to use and more importantly fuss-free. User who are new to the property market can use this application as a steping stone to learn the market. In addition, in order to avoid user from getting into bad weather which can ruin the experience. The application provides realtime weather forecast.
 
 ## 2.2 Product Functions
 PropertyPredictiveApplication has only one functions:
@@ -142,10 +142,10 @@ Nil
 Section lists the operating environment for both production and developments of PropertyPredictiveApplication
 
 ### 2.4.1 Production
-Application is containerized (docker) and deployed in any cloud services. 
+Application is containerized (docker) and deployed in any cloud services.
 
 ### 2.4.2 Development
-The base development environment is based on devcontainer. This is to ensure all developers are having the same environment and tools. 
+The base development environment is based on devcontainer. This is to ensure all developers are having the same environment and tools.
 | Development                                  | Description                                                           |
 | -------------------------------------------- | --------------------------------------------------------------------- |
 | Front-end: Bootstrap and Flask               | python modules that supports CSS framework                            |
@@ -156,7 +156,7 @@ The base development environment is based on devcontainer. This is to ensure all
 
 ## 2.5 Design and Implementation Constraints
 1. This application requires cloud like service to work for web hosting.
-2. for ease of integration and development, application is containerized 
+2. for ease of integration and development, application is containerized
 
 ## 2.6 User Documentation
 No documentation required due to simplistic web UI.
@@ -175,22 +175,27 @@ No documentation required due to simplistic web UI.
 
 ## 3.1 User Interfaces
 
-The user interface of PredictivePropertyApplication is simple and user-friendly. At the same time, the layouts of the web UI is kept simple to allow future extensions
+The user interface of PredictivePropertyApplication is simple and user-friendly. At the same time, the layouts of the web UI is kept simple to allow for future extensions.
 
 ### <u>3.1.1-Home Page</u>
-![HomePage](/Workspace/Documentation/Lab1/mockups/HomePage.png)
+![HomePage](/Workspace/Documentation/Lab5/images/HomePage.png)
 
 <!-- pagebreak -->
 
-### <u>3.1.2-Enquire Page</u>
-![SearchPage](/Workspace/Documentation/Lab1/mockups/EnquirePage.png)
+### <u>3.1.2-Browse Page</u>
+![SearchPage](/Workspace/Documentation/Lab5/images/BrowsePage.png)
+
+<!-- pagebreak -->
+
+### <u>3.1.2-Results Page</u>
+![SearchPage](/Workspace/Documentation/Lab5/images/ResultsPage.png)
 
 <!-- pagebreak -->
 
 ## 3.2 Hardware Interfaces
 
-The PredictivePropertyApplicatrion supports all devices that: 
-- supports web browser
+The PredictivePropertyApplicatrion supports all devices that:
+- Supports web browser
 - Must have internet connectivity capability to connect to server web UI
 
 ## 3.3 Software Interfaces
@@ -218,7 +223,7 @@ The communication between front-end and back-end is done via function calls. Thi
 ## 4.1 Home
 
 ### 4.1.1 Description
-First time user can read about the services provided by PropertyPredictiveApplication. 
+First time user can read about the services provided by PropertyPredictiveApplication.
 
 ### 4.1.2 Use Case
 |                |              |                    |              |
