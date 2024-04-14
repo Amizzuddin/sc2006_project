@@ -1,0 +1,174 @@
+<mxfile host="65bd71144e" scale="1" border="10">
+    <diagram id="X32ybF82Jiwq0e-dGaWd" name="Page-1">
+        <mxGraphModel dx="3533" dy="941" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="80" value="Alt" style="shape=umlFrame;whiteSpace=wrap;html=1;fontSize=12;width=25;height=30;" vertex="1" parent="1">
+                    <mxGeometry x="5" y="420" width="1155" height="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" value="&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;User&lt;/span&gt;" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;size=50;" parent="1" vertex="1">
+                    <mxGeometry x="35" y="80" width="20" height="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fontSize=12;" parent="5" vertex="1">
+                    <mxGeometry x="5" y="70" width="10" height="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="GUI" style="shape=umlLifeline;participant=umlBoundary;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;labelBackgroundColor=#FFFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="235" y="90" width="50" height="600" as="geometry"/>
+                </mxCell>
+                <mxCell id="14" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fontSize=12;" parent="6" vertex="1">
+                    <mxGeometry x="20" y="64.5" width="10" height="495.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;Choose location type, flat type,&lt;br&gt;remaining lease,&amp;nbsp;floor area (sqm)&lt;br&gt;&amp;nbsp;and storey range&lt;br&gt;&lt;/span&gt;" style="html=1;verticalAlign=bottom;endArrow=block;entryX=-0.033;entryY=0.133;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.141;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1" target="14" source="13">
+                    <mxGeometry x="0.0486" y="1" width="80" relative="1" as="geometry">
+                        <mxPoint x="50" y="220" as="sourcePoint"/>
+                        <mxPoint x="375" y="220" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="18" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;Send all inputted information&lt;br&gt;&lt;/span&gt;" style="html=1;verticalAlign=bottom;endArrow=block;exitX=0.867;exitY=0.134;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.042;entryY=0.119;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" target="87" source="14">
+                    <mxGeometry x="-0.0419" width="80" relative="1" as="geometry">
+                        <mxPoint x="445" y="220" as="sourcePoint"/>
+                        <mxPoint x="455.0999999999999" y="220" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="22" value="Obtain the latest data" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;entryX=-0.086;entryY=0.138;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1.017;exitY=0.389;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1" target="53" source="68">
+                    <mxGeometry x="-0.4438" width="80" relative="1" as="geometry">
+                        <mxPoint x="715" y="220" as="sourcePoint"/>
+                        <mxPoint x="895" y="220" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="25" value="No Updated Dataset" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;exitX=-0.133;exitY=0.199;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.044;entryY=0.557;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" target="68" source="53">
+                    <mxGeometry x="-0.514" relative="1" as="geometry">
+                        <mxPoint x="945" y="330" as="sourcePoint"/>
+                        <mxPoint x="715" y="249" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="52" value="API" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" parent="1" vertex="1">
+                    <mxGeometry x="1115" y="85" width="20" height="605" as="geometry"/>
+                </mxCell>
+                <mxCell id="53" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;" parent="52" vertex="1">
+                    <mxGeometry x="5" y="65" width="10" height="505" as="geometry"/>
+                </mxCell>
+                <mxCell id="67" value="DatasetHandler" style="shape=umlLifeline;participant=umlBoundary;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+                    <mxGeometry x="675" y="90" width="50" height="589" as="geometry"/>
+                </mxCell>
+                <mxCell id="68" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fontSize=12;" vertex="1" parent="67">
+                    <mxGeometry x="20" y="60" width="10" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="78" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fontSize=12;" vertex="1" parent="67">
+                    <mxGeometry x="20" y="340" width="10" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="69" value="Make prediction based on last&lt;br&gt;model" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;entryX=0.081;entryY=0.411;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1.044;exitY=0.94;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="68" target="90">
+                    <mxGeometry x="-0.0017" y="-1" width="80" relative="1" as="geometry">
+                        <mxPoint x="715" y="329" as="sourcePoint"/>
+                        <mxPoint x="894.8899999999999" y="320.36" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="72" value="Check updated dataset at source" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;exitX=1.075;exitY=0.119;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.041;entryY=0.386;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="87" target="68">
+                    <mxGeometry x="-0.0013" width="80" relative="1" as="geometry">
+                        <mxPoint x="464.1399999999999" y="219.5" as="sourcePoint"/>
+                        <mxPoint x="690" y="220" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="26" value="Output predicted price based on input" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;exitX=0.002;exitY=0.862;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1" source="90">
+                    <mxGeometry x="-0.5137" relative="1" as="geometry">
+                        <mxPoint x="894.4000000000001" y="370.64" as="sourcePoint"/>
+                        <mxPoint x="465" y="370" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="47" value="Display predicted price" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;entryX=1;entryY=0.44;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.435;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1" target="13" source="14">
+                    <mxGeometry x="-0.0137" y="-1" relative="1" as="geometry">
+                        <mxPoint x="255" y="369" as="sourcePoint"/>
+                        <mxPoint x="265" y="370" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="73" value="There is updated Dataset" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;exitX=-0.086;exitY=0.593;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.986;entryY=0.105;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="53" target="78">
+                    <mxGeometry x="-0.514" relative="1" as="geometry">
+                        <mxPoint x="1118.3300000000004" y="450" as="sourcePoint"/>
+                        <mxPoint x="715" y="449" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="16" value="Train new model based on &lt;br&gt;updated Dataset" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;entryX=0.002;entryY=0.175;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.99;exitY=0.705;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1" target="91" source="78">
+                    <mxGeometry width="80" relative="1" as="geometry">
+                        <mxPoint x="705" y="570" as="sourcePoint"/>
+                        <mxPoint x="895.4100000000003" y="549.7" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="77" value="Send predicted resale price" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;entryX=1.033;entryY=0.436;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.105;exitY=0.438;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" target="14">
+                    <mxGeometry x="-0.0137" y="-1" relative="1" as="geometry">
+                        <mxPoint x="456.0500000000002" y="369" as="sourcePoint"/>
+                        <mxPoint x="245.00000000000017" y="390.00000000000017" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="79" value="Update Database Dataset &lt;br&gt;and Manifest" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;exitX=1.176;exitY=0.784;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;entryX=0.819;entryY=0.464;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="78">
+                    <mxGeometry x="-0.2267" width="80" relative="1" as="geometry">
+                        <mxPoint x="704.9999999999998" y="491.1200000000001" as="sourcePoint"/>
+                        <mxPoint x="740" y="510" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="705" y="490"/>
+                            <mxPoint x="800" y="490"/>
+                            <mxPoint x="800" y="509"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="81" value="Output predicted price based on input" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;exitX=0.002;exitY=0.813;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.969;entryY=0.977;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="91">
+                    <mxGeometry x="-0.5137" relative="1" as="geometry">
+                        <mxPoint x="894.6199999999999" y="639.29" as="sourcePoint"/>
+                        <mxPoint x="464.6899999999996" y="638.5" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="82" value="Send predicted resale price" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;entryX=1.033;entryY=0.981;entryDx=0;entryDy=0;entryPerimeter=0;exitX=-0.067;exitY=0.979;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" target="14">
+                    <mxGeometry x="-0.0137" y="-1" relative="1" as="geometry">
+                        <mxPoint x="454.3299999999999" y="639.5" as="sourcePoint"/>
+                        <mxPoint x="219.99999999999994" y="641.538" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="83" value="Display predicted price" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=12;entryX=0.967;entryY=0.979;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.033;exitY=0.98;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="14" target="13">
+                    <mxGeometry x="-0.0137" y="-1" relative="1" as="geometry">
+                        <mxPoint x="225" y="580.0425" as="sourcePoint"/>
+                        <mxPoint x="20" y="580" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="84" value="Make prediction based on last&lt;br&gt;model" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=12;entryX=0.002;entryY=0.457;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.989;exitY=0.94;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="78" target="91">
+                    <mxGeometry x="-0.0017" width="80" relative="1" as="geometry">
+                        <mxPoint x="910" y="610" as="sourcePoint"/>
+                        <mxPoint x="895.4399999999996" y="589.8199999999999" as="targetPoint"/>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="88" value="" style="group" vertex="1" connectable="0" parent="1">
+                    <mxGeometry x="420" y="90" width="82.5" height="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="86" value="&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;MainApplication&lt;/span&gt;" style="shape=umlLifeline;participant=umlControl;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="88">
+                    <mxGeometry x="21.25" y="2.5" width="40" height="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="87" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fontSize=12;" vertex="1" parent="88">
+                    <mxGeometry x="36.25" y="69.5" width="10" height="495.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="89" value="&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;AnalysisHandler&lt;/span&gt;" style="shape=umlLifeline;participant=umlControl;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="1">
+                    <mxGeometry x="880" y="85" width="40" height="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="90" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fontSize=12;" vertex="1" parent="89">
+                    <mxGeometry x="15" y="190" width="10" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="91" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;fontSize=12;" vertex="1" parent="89">
+                    <mxGeometry x="15" y="440" width="10" height="140.5" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
