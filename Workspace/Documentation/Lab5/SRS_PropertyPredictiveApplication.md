@@ -8,7 +8,7 @@ puppeteer:
   <!-- # headerTemplate: "<span STYLE='font-size:100'>This is header</span>"
   # footerTemplate: "<span>This is footer</span>" -->
 ---
-# <div style="text-align: right">Software Requirements Specification <br/> for <br/> Property Predictive Application</div> {ignore=true}
+# <div style="text-align: right">Software Requirements Specification <br/> for <br/> Property Predictive Application</div>
 <br/>
 <br/>
 <br/>
@@ -30,13 +30,13 @@ puppeteer:
 <br/>
 <br/>
 
-<div style="text-align: right">Version 1.0 approved</div>
+<div style="text-align: right">Version 1.2 approved</div>
 
 <div style="text-align: right">Prepared by Fanru, Amizzuddin</div>
 
 <div style="text-align: right">Team 5</div>
 
-<div style="text-align: right">4th Feb 2024</div>
+<div style="text-align: right">14th Apr 2024</div>
 
 <!-- pagebreak -->
 
@@ -90,7 +90,9 @@ puppeteer:
 
 | Name       | Date               | Reason For Change    | Version |
 | ---------- | ------------------ | -------------------- | ------- |
-| Amizzuddin | 28th February 2024 | Add missing sections | 1.1.0   |
+| Amizzuddin | 28th February 2024 | Add missing sections | 1.0   |
+| Fanru | 27th March 2024 | Update use case description | 1.1   |
+| Fanru | 14th April 2024 | Refine document and update analysis models  | 1.2   |
 
 <!-- pagebreak -->
 
@@ -99,7 +101,7 @@ puppeteer:
 ## 1.1 Purpose
 Housing is essential for everyone, especially in Singapore, a popular destination for foreigners working require accommodation, while workers may choose to purchase a HDB resale house if their families relocate with them. Additionally, locals including young couples that are either not eligible to purchase BTO flat or unwilling for the long wait time for BTO flats to be built, may seek for HDB resale options.
 
-Our team is in the process of developing a platform to assist home buyers to plan their finance on purchasing HDB resale flat. The platform will not only provide estimated HDB resale value based on location, HDB type, remaining lease years and lease commence year; but will also offer information such as location map as well as the weather forecast assuming potential buyer wish to experience the ambience and the neighbour vibes in the selected area.
+Our team is in the process of developing a platform to assist home buyers to plan their finance on purchasing HDB resale flat. The platform will not only provide estimated HDB resale value based on location, HDB type, storey range, floor area and remaining lease years; but will also offer information such as weather forecast assuming potential buyer wish to know the weather in the selected area before viewing the house.
 
 At the same time, our team feels that this product should be open to public and fuss-free. In other words, there is no need for any login required. Thus, user's personal information is not vulnerable to data breach since there is no user's data stored.
 
@@ -124,12 +126,12 @@ The application will be web based application which include a UI interface that 
 # 2. Overall Description
 
 ## 2.1 Product Perspective
-PropertyPredictiveApplication is a must one-stop application for any one who have interest in the property market. It is simple to use and more importantly fuss-free. User who are new to the property market can use this application as a steping stone to learn the market. At the same time, keeping in mind for potential new house owners, the application provides map location to encourage potential buyer to pay a visit to the selected location to experience the surrounding. In addition, in order to avoid user from getting into bad weather which can ruin the experience. The application provides realtime weather forecast. 
+PropertyPredictiveApplication is a must one-stop application for any one who have interest in the property market. It is simple to use and more importantly fuss-free. User who are new to the property market can use this application as a steping stone to learn the market. In addition, in order to avoid user from getting into bad weather which can ruin the experience. The application provides realtime weather forecast. 
 
 ## 2.2 Product Functions
 PropertyPredictiveApplication has only one functions:
 - Estimates HDB reslae price based on User inputs
-- Displays the location map and weather forecast
+- Displays the weather forecast
 
 ## 2.3 User Classes and Characteristics
 Nil
@@ -163,8 +165,7 @@ No documentation required due to simplistic web UI.
 1. Application depends on external APIS to obtain informations:
   a. [HDB Resale dataset (2015-2016)](https://beta.data.gov.sg/datasets/d_ea9ed51da2787afaf8e51f827c304208/view)
   b. [HDB Resale dataset (2017-onwards)](https://beta.data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view)
-  c. [Town location (Master Plan 2019)](https://beta.data.gov.sg/datasets/d_6c6d7361dd826d97b91bac914ca6b2ac/view)
-  d. [Weather Forecast](https://beta.data.gov.sg/datasets/d_50d2bbe678607d78d74a0fe6e8b5b6dd/view)
+  c. [Weather Forecast](https://beta.data.gov.sg/datasets/d_50d2bbe678607d78d74a0fe6e8b5b6dd/view)
 2. It is assumed all datas obtained are update to date and accurate
 3. Application assumes user have internet connection
 
@@ -260,21 +261,21 @@ User must select the parameters in order to make HDB resale price prediction alo
 | -------------- | ------------ | ------------------ | ------------- |
 | Use Case ID:   | E2           |                    |               |
 | Use Case Name: | Enquire Page |                    |               |
-| Created By:    | Amizzuddin   | Last Updated By:   | Amizzuddin    |
-| Date Created:  | 8th Feb 2024 | Date Last Updated: | 29th Feb 2024 |
+| Created By:    | Amizzuddin   | Last Updated By:   | Fanru    |
+| Date Created:  | 8th Feb 2024 | Date Last Updated: | 27th Mar 2024 |
 
 |                       |                                                                                                        |
 | --------------------- | ------------------------------------------------------------------------------------------------------ |
 | Actor:                | Users                                                                                                  |
 | Description:          | Make HDB resale price prediction                                                                       |
 | Precondition:         | User fulfill 5 inputs parameters                                                                       |
-| Postconditions:       | System displays the predicted HDB resale flat, map of selected location and weather forecast           |
+| Postconditions:       | System displays the predicted HDB resale flat and weather forecast           |
 | Priority:             | High                                                                                                   |
 | Frequency of Use:     | High                                                                                                   |
-| Flow Of Events:       | 1. User selects 5 inputs `location`, `type`, `floor area`, `remaining lease` and `year lease commence` |
+| Flow Of Events:       | 1. User selects 5 inputs `location`, `type`, `floor area`, `remaining lease` and `storey range` |
 |                       | 2. System execute prediction process based on latest model (dataset retrieval is done periodically)    |
-|                       | 3. System retrieve from API for location area boundary and weather forecast                            |
-|                       | 4. System displays the price prediction, location map and weather forecast                             |
+|                       | 3. System retrieve from API for  weather forecast                            |
+|                       | 4. System displays the price prediction and weather forecast                             |
 | Alternative Flows:    | E2-AF-S2 If incomplete input                                                                           |
 |                       | 1. System Display "Incomplete input"                                                                   |
 |                       | 2. System returns to Step 1                                                                            |
@@ -288,14 +289,12 @@ User must select the parameters in order to make HDB resale price prediction alo
 
 1. User be able to select the inputs parameters:
   1.1. System must display inputs the following:
-    1.1.1. Droplist selection for `Location`, `Type` and `Fllor Area`
-    1.1.2. Slider election for `Remaining lease years` and `Year lease commence`
-  1.2 System must display `Enquire` button  for user to confirm their inputs
-    1.2.1. `Enquire` button should "unlock" when all 5 inputs fulfilled else disable
-  1.3 After `Enquire` button is pressed, System must display the following:
-    1.3.1 Selection 5 inputs by user  
-    1.3.2 Predicted Price along with weather forecast on the bottom of the web UI
-    1.3.3 Map of the selected `location`
+    1.1.1. Droplist selection for `Location`and `Type`
+    1.1.2. Slider election for `Remaining lease years`, `Floor Area` and `Storey Range`
+  1.2 System must display `Get Quotation` button  for user to confirm their inputs
+    1.2.1. `Get Quotation` button should "unlock" when all 5 inputs fulfilled else disable
+  1.3 After `Get Quotation` button is pressed, System must display the following:
+    1.3.1 Predicted Price along with weather forecast on the bottom of the web UI
   1.4 After displaying result, User should be able to make the next enquery.
     1.4.1 System should lock all inputs until result is displayed
 
@@ -339,14 +338,35 @@ To prevent any security breach, application is containerised
 | Real-time API        | Real-time exchange data between backend and external source                                                         |
 | User                 | Refers to anyone that uses application                                                                              |
 | Database             | A spreadsheet that includes the predicted price of the property                                                     |
-| Property Price       | Predicted price of the property based on requirement ("Location", "Price" and "Year of Lease")                      |
+| Property Price       | Predicted price of the property based on requirement ("Location", "HDB Type", "Floor Area", "Storey Range" and "Remaining Year of Lease")                      |
 | Location of property | Location of the property (example: AngMoKio, Bishan, Bedok, etc.)                                                   |
 | Type of property     | HDB Types (example: 2-room, 3-room, and 5-room, etc)                                                                |
-| Year of lease        | Remaining year of the lease.                                                                                        |
+| Year of lease        | Remaining year of the lease
+| Storey Range       | The number of storeys
+| Floor Area        | The floor area of the property                                                                                    |
 
 <!-- pagebreak -->
 
 # Appendix B: Analysis Models
 
 Use Case diagram
-![UseCaseModel](/Workspace/Documentation/Lab1/UseCaseDiagram.png)
+![UseCaseModel](/Workspace/Documentation/Lab5/UseCaseDiagram.png)
+
+Dialog Map (State Machine Diagram)
+![DialogMap](/Workspace/Documentation/Lab5/DialogMap.png)
+
+UML Class Diagram
+![EntityClassDiagram](/Workspace/Documentation/Lab5/EntityClassDiagram.png)
+
+Key boundary Classes and Control Classes
+![KeyBoundaryAndControlClasses](/Workspace/Documentation/Lab5/KeyBoundaryAndControlClasses.png)
+
+Sequence Diagram: Predict Resale Price
+![PredictResalePrice](/Workspace/Documentation/Lab5/sequence_diagrams/PredictResalePrice.png)
+
+Sequence Diagram: Display Weather Forecast
+![DisplayWeatherForecast](/Workspace/Documentation/Lab5/sequence_diagrams/DisplayWeatherForecast.png)
+
+System Architecture
+
+![SystemArchitecture](/Workspace/Documentation/Lab5/SystemArchitecture.png)
