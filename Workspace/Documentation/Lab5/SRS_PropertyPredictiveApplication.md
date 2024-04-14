@@ -8,7 +8,7 @@ puppeteer:
   <!-- # headerTemplate: "<span STYLE='font-size:100'>This is header</span>"
   # footerTemplate: "<span>This is footer</span>" -->
 ---
-# <div style="text-align: right">Software Requirements Specification <br/> for <br/> Property Predictive Application</div>
+# <div style="text-align: right">Software Requirements Specification <br/> for <br/> Property Predictive Application</div> {ignore=true}
 <br/>
 <br/>
 <br/>
@@ -64,7 +64,8 @@ puppeteer:
 - [3. External Interface Requirements](#3-external-interface-requirements)
   - [3.1 User Interfaces](#31-user-interfaces)
     - [3.1.1-Home Page](#u311-home-pageu)
-    - [3.1.2-Enquire Page](#u312-enquire-pageu)
+    - [3.1.2-Browse Page](#u312-browse-pageu)
+    - [3.1.2-Results Page](#u312-results-pageu)
   - [3.2 Hardware Interfaces](#32-hardware-interfaces)
   - [3.3 Software Interfaces](#33-software-interfaces)
   - [3.4 Communication Interfaces](#34-communication-interfaces)
@@ -85,6 +86,13 @@ puppeteer:
   - [5.5 Security](#55-security)
 - [Appendix A: Data Dictionary](#appendix-a-data-dictionary)
 - [Appendix B: Analysis Models](#appendix-b-analysis-models)
+  - [Use Case diagram](#use-case-diagram)
+  - [Dialog Map (State Machine Diagram)](#dialog-map-state-machine-diagram)
+  - [UML Class Diagram](#uml-class-diagram)
+  - [Key boundary Classes and Control Classes](#key-boundary-classes-and-control-classes)
+  - [Sequence Diagram: Predict Resale Price](#sequence-diagram-predict-resale-price)
+  - [Sequence Diagram: Display Weather Forecast](#sequence-diagram-display-weather-forecast)
+  - [System Architecture](#system-architecture)
 
 <!-- /code_chunk_output -->
 
@@ -135,8 +143,6 @@ PropertyPredictiveApplication has only one functions:
 
 ## 2.3 User Classes and Characteristics
 Nil
-
-<!-- pagebreak -->
 
 ## 2.4 Operating Environment
 Section lists the operating environment for both production and developments of PropertyPredictiveApplication
@@ -354,24 +360,29 @@ To prevent any security breach, application is containerised
 
 # Appendix B: Analysis Models
 
-Use Case diagram
+## Use Case diagram
 ![UseCaseModel](/Workspace/Documentation/Lab5/UseCaseDiagram.png)
+<!-- pagebreak -->
 
-Dialog Map (State Machine Diagram)
+## Dialog Map (State Machine Diagram)
 ![DialogMap](/Workspace/Documentation/Lab5/DialogMap.png)
+<!-- pagebreak -->
 
-UML Class Diagram
+## UML Class Diagram
 ![EntityClassDiagram](/Workspace/Documentation/Lab5/EntityClassDiagram.png)
+<!-- pagebreak -->
 
-Key boundary Classes and Control Classes
+## Key boundary Classes and Control Classes
 ![KeyBoundaryAndControlClasses](/Workspace/Documentation/Lab5/KeyBoundaryAndControlClasses.png)
+<!-- pagebreak -->
 
-Sequence Diagram: Predict Resale Price
+## Sequence Diagram: Predict Resale Price
 ![PredictResalePrice](/Workspace/Documentation/Lab5/sequence_diagrams/PredictResalePrice.png)
+<!-- pagebreak -->
 
-Sequence Diagram: Display Weather Forecast
+## Sequence Diagram: Display Weather Forecast
 ![DisplayWeatherForecast](/Workspace/Documentation/Lab5/sequence_diagrams/DisplayWeatherForecast.png)
+<!-- pagebreak -->
 
-System Architecture
-
+## System Architecture
 ![SystemArchitecture](/Workspace/Documentation/Lab5/SystemArchitecture.png)
